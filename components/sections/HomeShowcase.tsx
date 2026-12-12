@@ -66,13 +66,6 @@ export function HomeShowcase() {
             >
               YOUR BRAND, CENTER STAGE.
             </h2>
-            <p
-              aria-hidden="true"
-              className="water-reflection-text mx-auto hidden font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-highlight/80 md:block md:whitespace-nowrap"
-              style={{ fontSize: "clamp(2.1rem, 5.1vw, 4.8rem)" }}
-            >
-              YOUR BRAND, CENTER STAGE.
-            </p>
           </div>
 
           <HomeSponsorMarquee />
