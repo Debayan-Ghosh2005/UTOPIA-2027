@@ -13,15 +13,21 @@ const MYSTERY_ATTRACTIONS = [
   {
     id: "day-1-attraction",
     dayLabel: "Day 01 · 29 Jan 2027",
+    categoryLabel: "Guest Artist",
     title: "Artist Announcing Soon",
+    subtitle: "One Guest Artist · Identity Undisclosed",
     image: "/images/art/artist-day1-silhouette.jpg",
+    alt: "Day 01 guest artist silhouette",
     accentHex: "#d9381e",
   },
   {
     id: "day-2-attraction",
     dayLabel: "Day 02 · 30 Jan 2027",
-    title: "Artist Announcing Soon",
+    categoryLabel: "Band & DJ",
+    title: "Band & DJ Announcing Soon",
+    subtitle: "One Musical Band & One DJ · Identities Undisclosed",
     image: "/images/art/artist-day2-silhouette.jpg",
+    alt: "Day 02 band and DJ silhouette",
     accentHex: "#f5b841",
   },
 ] as const;
@@ -94,7 +100,7 @@ export function LineupReveal() {
             >
               <Image
                 src={item.image}
-                alt={`${item.dayLabel} artist silhouette`}
+                alt={item.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
@@ -111,15 +117,21 @@ export function LineupReveal() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070910] via-[#070910]/20 to-[#070910]/40"
               />
 
-              <div className="relative z-10 flex items-center justify-between">
+              <div className="relative z-10 flex items-center justify-between gap-2">
                 <span className="rounded-full border border-[#fcf6ea]/25 bg-[#07090f]/80 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-highlight backdrop-blur-md">
                   {item.dayLabel}
+                </span>
+                <span className="rounded-full border border-highlight/40 bg-highlight/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea] backdrop-blur-md">
+                  {item.categoryLabel}
                 </span>
               </div>
 
               <div className="relative z-10 border-t border-[#fcf6ea]/15 pt-4">
                 <p className="font-display text-2xl font-bold tracking-tight text-[#fcf6ea] sm:text-3xl">
                   {item.title}
+                </p>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#fcf6ea]/70">
+                  {item.subtitle}
                 </p>
               </div>
             </div>

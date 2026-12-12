@@ -428,6 +428,38 @@ html[data-layer-grain="off"] .paper-grain-overlay {
   animation-play-state: paused;
 }
 
+/* 3D mechanical split-flap countdown animations */
+@keyframes utopia-flip-top {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes utopia-flip-bottom {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.flip-flap-top {
+  transform-origin: bottom center;
+  backface-visibility: hidden;
+  animation: utopia-flip-top 240ms cubic-bezier(0.37, 0.01, 0.94, 0.35) forwards;
+}
+
+.flip-flap-bottom {
+  transform-origin: top center;
+  backface-visibility: hidden;
+  transform: rotateX(90deg);
+  animation: utopia-flip-bottom 240ms cubic-bezier(0.15, 0.45, 0.28, 1) 240ms forwards;
+}
+
 /* Gentle volumetric concert beam sway */
 @keyframes utopia-beam-sway {
   0%,

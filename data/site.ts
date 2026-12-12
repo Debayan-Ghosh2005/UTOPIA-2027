@@ -67,19 +67,19 @@ export const SITE_CONFIG = {
   headliners: [
     {
       night: "Day 01 · 29 Jan 2027",
-      artist: "BAND PERFORMANCE",
-      genre: "One Musical Band · Identity Undisclosed (Announcing Soon)",
-      stage: "Main Stage · MCKVIE Campus",
-      time: "Announcing Soon",
-      image: "/images/art/hero-courtyard.jpg",
-    },
-    {
-      night: "Day 02 · 30 Jan 2027 · Singer",
       artist: "ARTIST PERFORMANCE",
       genre: "One Guest Artist · Identity Undisclosed (Announcing Soon)",
       stage: "Main Stage · MCKVIE Campus",
       time: "Announcing Soon",
       image: "/images/art/music-alaap.jpg",
+    },
+    {
+      night: "Day 02 · 30 Jan 2027 · Band",
+      artist: "BAND PERFORMANCE",
+      genre: "One Musical Band · Identity Undisclosed (Announcing Soon)",
+      stage: "Main Stage · MCKVIE Campus",
+      time: "Announcing Soon",
+      image: "/images/art/hero-courtyard.jpg",
     },
     {
       night: "Day 02 · 30 Jan 2027 · DJ",
