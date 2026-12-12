@@ -11,21 +11,12 @@ import {
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { MotionConfig } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import {
-  ShatterPageTransition,
-  ShatterTransitionRequest,
-} from "@/components/motion/ShatterPageTransition";
 import { useSkin } from "@/components/skins/SkinProvider";
-import {
-  audioEngine,
-  beatClock,
-  useDeviceCapabilities,
-} from "@/lib/motion";
-import { captureViewportCanvas } from "@/lib/motion/captureViewport";
+import { audioEngine, beatClock, useDeviceCapabilities } from "@/lib/motion";
 
 export type MistPhase = "idle" | "entering" | "leaving";
 
@@ -82,39 +73,42 @@ export function useMotionSystem() {
 const SESSION_PRELOADER_KEY = "utopia27_press_seen";
 const SESSION_SOUND_KEY = "utopia27_audio_optin";
 
+/**
+ * Clean, zero-delay smooth route dissolve (zero capture delay, zero sticky-breaking transforms).
+ */
 export function PageTransitionStage({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  const pathname = usePathname();
+  const { prefersReducedMotion } = useDeviceCapabilities();
+
+  if (prefersReducedMotion) {
+    return <>{children}</>;
+  }
+
+  return (
+    <motion.div
+      key={pathname}
+      initial={{ opacity: 0.78 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { skin } = useSkin();
-  const {
-    tier,
-    enableLenis,
-    prefersReducedMotion,
-    isLowEnd,
-    hydrated,
-  } = useDeviceCapabilities();
+  const { enableLenis, prefersReducedMotion, isLowEnd, hydrated } =
+    useDeviceCapabilities();
 
   const [preloaderDone, setPreloaderDoneState] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [mistPhase, setMistPhase] = useState<MistPhase>("idle");
-  const [shatterRequest, setShatterRequest] = useState<ShatterTransitionRequest>({
-    id: 0,
-    fromCanvas: null,
-    toCanvas: null,
-    active: false,
-  });
   const [layers, setLayers] = useState<MotionLayersState>(DEFAULT_LAYERS);
 
   const lenisRef = useRef<Lenis | null>(null);
-  const pushTimerRef = useRef<number | null>(null);
-  const clearTimerRef = useRef<number | null>(null);
   const routeArrivedRef = useRef<string>(pathname);
-  const shatterActiveRef = useRef<boolean>(false);
-  const navSessionRef = useRef<number>(0);
   const lastSoundBeatRef = useRef<number>(0);
 
   const setPreloaderDone = useCallback((done: boolean) => {
@@ -128,7 +122,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Configure & run BeatClock synced to active ThemeSkin tempo + capability tier
   useEffect(() => {
     beatClock.configure({
       bpm: skin.motion.beatClock.bpm,
@@ -161,9 +154,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     try {
       if (window.sessionStorage.getItem(SESSION_PRELOADER_KEY) === "1") {
         setPreloaderDoneState(true);
-      }
-      if (window.sessionStorage.getItem(SESSION_SOUND_KEY) === "on") {
-        setSoundEnabled(false);
       }
     } catch {
       // Ignore
@@ -201,7 +191,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
   }, [soundEnabled, prefersReducedMotion, enterWithSound, enterWithoutSound]);
 
-  // Reflect layer debug flags to HTML data attributes
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-layer-grain", layers.grain ? "on" : "off");
@@ -213,25 +202,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
   }, []);
 
-  const completeShatter = useCallback(() => {
-    if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
-    shatterActiveRef.current = false;
-    setMistPhase("idle");
-    setShatterRequest((prev) => ({ ...prev, active: false }));
-  }, []);
-
-  // Track browser Back/Forward cleanly
-  useEffect(() => {
-    const onPopState = () => {
-      if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
-      if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
-      completeShatter();
-    };
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, [completeShatter]);
-
-  // Lenis smooth scroll strictly on capable desktop devices
   useEffect(() => {
     if (!enableLenis) {
       lenisRef.current?.destroy();
@@ -262,45 +232,20 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     };
   }, [enableLenis]);
 
-  // Set the destination scroll position before capturing the incoming page.
   useEffect(() => {
     if (pathname === routeArrivedRef.current) return;
     routeArrivedRef.current = pathname;
 
-    const hashTarget = document.getElementById(window.location.hash.slice(1));
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(hashTarget ?? 0, { immediate: true });
-    } else if (hashTarget) {
-      hashTarget.scrollIntoView({ block: "start", behavior: "instant" });
+      lenisRef.current.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
     ScrollTrigger.refresh();
-
-    if (!shatterActiveRef.current) return;
-    let cancelled = false;
-    setMistPhase("leaving");
-
-    const timer = window.setTimeout(() => {
-      requestAnimationFrame(() => {
-        void captureViewportCanvas().then((inCanvas) => {
-          if (cancelled || !shatterActiveRef.current) return;
-          setShatterRequest((prev) => ({
-            ...prev,
-            toCanvas: inCanvas,
-          }));
-        });
-      });
-    }, 90);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
   }, [pathname]);
 
   const navigateWithTransition = useCallback(
-    async (href: string) => {
+    (href: string) => {
       if (!href) return;
       const cleanPath = href.split("#")[0].split("?")[0] || "/";
       if (cleanPath === pathname && !href.includes("?")) return;
@@ -310,82 +255,10 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (prefersReducedMotion || tier === "reduced") {
-        router.push(href);
-        return;
-      }
-
-      if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
-      if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
-
-      const session = ++navSessionRef.current;
-      setMistPhase("entering");
-
-      // 1. Capture live viewport bitmap of current Page A before navigating
-      const outCanvas = await captureViewportCanvas();
-      if (navSessionRef.current !== session) return;
-
-      shatterActiveRef.current = true;
-      setShatterRequest((prev) => ({
-        id: prev.id + 1,
-        fromCanvas: outCanvas,
-        toCanvas: null,
-        active: true,
-      }));
-
-      // 2. Navigate silently beneath WebGL shatter overlay after frame mounts
-      pushTimerRef.current = window.setTimeout(() => {
-        router.push(href);
-      }, 18);
-
-      // 3. Hard safety cleanup guard
-      clearTimerRef.current = window.setTimeout(() => {
-        completeShatter();
-      }, 3200);
+      router.push(href);
     },
-    [pathname, prefersReducedMotion, router, tier, completeShatter]
+    [pathname, router]
   );
-
-  // Intercept any internal <Link> / <a> clicks that don't already call TransitionLink
-  useEffect(() => {
-    const onDocumentClick = (e: globalThis.MouseEvent) => {
-      if (
-        e.defaultPrevented ||
-        e.metaKey ||
-        e.ctrlKey ||
-        e.shiftKey ||
-        e.altKey ||
-        e.button !== 0
-      ) {
-        return;
-      }
-      const target = e.target as HTMLElement | null;
-      const anchor = target?.closest("a");
-      if (!anchor) return;
-      if (anchor.target && anchor.target !== "_self") return;
-      if (anchor.hasAttribute("download")) return;
-
-      const rawHref = anchor.getAttribute("href");
-      if (
-        !rawHref ||
-        rawHref.startsWith("#") ||
-        rawHref.startsWith("http") ||
-        rawHref.startsWith("mailto:") ||
-        rawHref.startsWith("tel:")
-      ) {
-        return;
-      }
-
-      const cleanTarget = rawHref.split("#")[0].split("?")[0] || "/";
-      if (cleanTarget === pathname) return;
-
-      e.preventDefault();
-      navigateWithTransition(rawHref);
-    };
-
-    document.addEventListener("click", onDocumentClick);
-    return () => document.removeEventListener("click", onDocumentClick);
-  }, [pathname, navigateWithTransition]);
 
   const contextValue = useMemo(
     () => ({
@@ -396,8 +269,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       enterWithoutSound,
       toggleSound,
       navigateWithTransition,
-      isTransitioning: mistPhase !== "idle",
-      mistPhase,
+      isTransitioning: false,
+      mistPhase: "idle" as MistPhase,
       layers,
       toggleLayer,
     }),
@@ -409,7 +282,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       enterWithoutSound,
       toggleSound,
       navigateWithTransition,
-      mistPhase,
       layers,
       toggleLayer,
     ]
@@ -417,13 +289,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <MotionContext.Provider value={contextValue}>
-        {children}
-        <ShatterPageTransition
-          request={shatterRequest}
-          onComplete={completeShatter}
-        />
-      </MotionContext.Provider>
+      <MotionContext.Provider value={contextValue}>{children}</MotionContext.Provider>
     </MotionConfig>
   );
 }

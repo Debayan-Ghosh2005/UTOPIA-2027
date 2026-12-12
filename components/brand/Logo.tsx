@@ -92,12 +92,13 @@ export function Logo({
     return (
       <span
         title={BRAND_ASSETS.placeholderAriaLabel}
-        className={cn("inline-flex items-baseline gap-1.5 select-none", className)}
+        className={cn(
+          "inline-flex items-baseline gap-1.5 font-display text-base font-extrabold leading-none tracking-[-0.03em] select-none sm:text-xl",
+          className
+        )}
       >
-        <span className={cn("font-display font-extrabold tracking-[-0.04em]", primaryTextColor)}>
-          {BRAND_ASSETS.wordmarkPrimary}
-        </span>
-        <span className="font-display font-extrabold tracking-[-0.04em] text-accent">
+        <span className={primaryTextColor}>{BRAND_ASSETS.wordmarkPrimary}</span>
+        <span className={isAccentSurface ? "text-accent-ink" : "text-accent"}>
           {BRAND_ASSETS.wordmarkYear}
         </span>
       </span>

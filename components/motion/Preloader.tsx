@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Volume2, VolumeX } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useMotionSystem } from "@/components/motion/MotionProvider";
 import { useSkin } from "@/components/skins/SkinProvider";
@@ -205,9 +204,9 @@ export function Preloader() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#07090f]/75 via-[#07090f]/45 to-[#07090f]/90" />
       </div>
 
-      {/* Top Corner Coordinates */}
+      {/* Top Corner Wordmark & Skip */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1360px] items-center justify-between px-6 pt-6 sm:px-10">
-        <Logo variant="compact" surface="ink" subtitle={skin.copy.themeName} />
+        <Logo variant="wordmark" surface="ink" />
         <button
           type="button"
           onClick={() => exitWithMatchCut(false)}
@@ -252,27 +251,16 @@ export function Preloader() {
           className="mt-6 flex min-h-[3.25rem] flex-col items-center gap-2.5 sm:flex-row sm:justify-center"
         >
           {assetsReady ? (
-            <>
-              <button
-                type="button"
-                onClick={() => exitWithMatchCut(true)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#fcf6ea] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#07090f] shadow-[0_8px_30px_rgba(245,184,65,0.28)] transition-transform hover:-translate-y-0.5 active:scale-95 sm:w-auto"
-              >
-                <Volume2 className="h-4 w-4 text-accent" aria-hidden="true" />
-                Enter with sound
-              </button>
-              <button
-                type="button"
-                onClick={() => exitWithMatchCut(false)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#fcf6ea] backdrop-blur-md transition-colors hover:border-[#fcf6ea]/50 sm:w-auto"
-              >
-                <VolumeX className="h-4 w-4" aria-hidden="true" />
-                Enter without sound
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={() => exitWithMatchCut(false)}
+              className="inline-flex items-center justify-center rounded-full bg-[#fcf6ea] px-7 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#07090f] shadow-[0_8px_30px_rgba(245,184,65,0.28)] transition-transform hover:-translate-y-0.5 active:scale-95"
+            >
+              Enter {SITE_CONFIG.name}
+            </button>
           ) : (
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#fcf6ea]/65">
-              Tuning courtyard stage…
+              Opening courtyard gates…
             </span>
           )}
         </div>

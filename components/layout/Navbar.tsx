@@ -90,15 +90,14 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-[var(--nav-height)] max-w-[1440px] items-center justify-between gap-3 px-4 max-[359px]:gap-2 max-[359px]:px-3 sm:px-8 lg:px-10">
-        {/* Left Wordmark — always high contrast */}
+        {/* Left Wordmark — clean UTOPIA 2K27 text only, zero U'27 emblem or date below */}
         <TransitionLink
           href="/"
-          className="group flex min-w-0 shrink-0 items-center rounded-full py-1 transition-opacity duration-200 hover:opacity-90"
+          className="group flex min-w-0 shrink-0 items-center py-1 transition-opacity duration-200 hover:opacity-90"
         >
           <Logo
-            variant="compact"
+            variant="wordmark"
             surface={useLightTopBar ? "paper" : "ink"}
-            subtitle="29–30 Jan 2027"
             className="min-w-0"
           />
         </TransitionLink>
