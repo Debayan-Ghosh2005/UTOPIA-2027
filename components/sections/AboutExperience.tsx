@@ -268,23 +268,6 @@ export function AboutExperience() {
             {/* Top spacer for floating transparent navbar */}
             <div className="relative z-10 h-20 shrink-0" />
 
-            {/* Center Wide-Tracked Horizontal Split Band ("Partners & Dalous Architecture" style) */}
-            <motion.div
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { opacity: heroContentOpacity, scale: heroContentScale }
-              }
-              className="relative z-10 mx-auto w-full max-w-[1400px] shrink-0 px-4 sm:px-8 lg:px-12"
-            >
-              <div className="grid grid-cols-2 items-center gap-4 text-xs font-medium tracking-[0.14em] text-[#F5F4F0]/90 sm:grid-cols-4 sm:text-sm">
-                <span>UTOPIA</span>
-                <span className="text-right sm:text-center">2027</span>
-                <span className="hidden text-center sm:block">Culture &amp; Sound</span>
-                <span className="hidden text-right sm:block">Annual Cultural Program</span>
-              </div>
-            </motion.div>
-
             {/* Split lockup: media left, copy right */}
             <motion.div
               style={
@@ -595,7 +578,21 @@ export function AboutExperience() {
       </section>
 
       {/* ================================================================= */}
-      {/* 6. WARM STONE TESTIMONIALS SLIDER ("01 — 03  Prev / Next")        */}
+      {/* 6. FESTIVAL LOCKUP BAND (UTOPIA · 2027 · Culture & Sound)          */}
+      {/* ================================================================= */}
+      <section className="bg-[#EBEAE6] text-[#141414]">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-2 items-center gap-4 border-t border-[#141414]/15 pt-8 text-xs font-medium tracking-[0.14em] text-[#141414]/70 sm:grid-cols-4 sm:text-sm">
+            <span>UTOPIA</span>
+            <span className="text-right sm:text-center">2027</span>
+            <span className="hidden text-center sm:block">Culture &amp; Sound</span>
+            <span className="hidden text-right sm:block">Annual Cultural Program</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 7. WARM STONE TESTIMONIALS SLIDER ("01 — 03  Prev / Next")        */}
       {/* ================================================================= */}
       <section className="bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
@@ -663,7 +660,7 @@ export function AboutExperience() {
       </section>
 
       {/* ================================================================= */}
-      {/* 7. EDITORIAL HIGHLIGHTS GRID ("Our news" style) + TBA             */}
+      {/* 8. EDITORIAL HIGHLIGHTS GRID ("Our news" style) + TBA             */}
       {/* ================================================================= */}
       <section className="border-t border-[#141414]/15 bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
