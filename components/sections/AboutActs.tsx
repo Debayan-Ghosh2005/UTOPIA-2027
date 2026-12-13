@@ -224,9 +224,9 @@ export function AboutActs() {
     <section
       ref={sectionRef}
       aria-label="A day at UTOPIA"
-      className="relative h-[300vh] bg-[var(--stage-bg)] text-[var(--stage-ink)]"
+      className="relative h-[300svh] bg-[var(--stage-bg)] text-[var(--stage-ink)]"
     >
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
         <p
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-[14vh] select-none text-center font-display text-[24vw] font-extrabold uppercase leading-none text-highlight opacity-20"
@@ -240,14 +240,14 @@ export function AboutActs() {
           </p>
           <h2 className="mt-1 font-display text-2xl font-bold sm:text-3xl">{ACTS[act].title}</h2>
           <p className="mt-2 text-sm text-[var(--stage-ink-muted)]">{ACTS[act].text}</p>
-          <div className="mt-4 flex gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             {ACTS.map((item, i) => (
               <button
                 key={item.time}
                 type="button"
                 onClick={() => jump(i)}
                 aria-pressed={i === act}
-                className={`rounded-pill border px-4 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded-pill border px-3 py-2.5 text-xs font-semibold transition-colors sm:px-4 sm:py-1.5 ${
                   i === act
                     ? "border-highlight bg-highlight text-highlight-ink"
                     : "border-[var(--stage-border)] text-[var(--stage-ink-muted)] hover:text-[var(--stage-ink)]"
