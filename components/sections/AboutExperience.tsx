@@ -220,151 +220,9 @@ export function AboutExperience() {
       </div>
 
       {/* ================================================================= */}
-      {/* 2. FULL-VIEWPORT HERO SLIDESHOW (PDA-style split lockup + tagline) */}
+      {/* 2. WARM STONE EDITORIAL INTRO ("Re-Architecture" 3-col layout)    */}
       {/* ================================================================= */}
-      <div
-        ref={heroWrapperRef}
-        className={cn(
-          "relative bg-[#EBEAE6]",
-          prefersReducedMotion ? "h-auto" : "h-[155svh]"
-        )}
-      >
-        <section
-          className={cn(
-            "flex h-[100svh] min-h-[640px] w-full flex-col justify-between overflow-hidden bg-[#EBEAE6] text-[#F5F4F0]",
-            prefersReducedMotion ? "relative" : "sticky top-0"
-          )}
-        >
-          <motion.div
-            style={prefersReducedMotion ? undefined : { clipPath: heroClipPath }}
-            className="relative flex h-full w-full flex-col overflow-hidden bg-[#0B0B0C] will-change-[clip-path]"
-          >
-            {/* Top spacer for floating transparent navbar */}
-            <div className="relative z-10 h-20 shrink-0" />
-
-            {/* Split lockup: media left, copy right */}
-            <motion.div
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { opacity: heroContentOpacity, scale: heroContentScale }
-              }
-              className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 items-center px-4 py-6 sm:px-8 sm:py-8 lg:px-12"
-            >
-              <div className="grid w-full grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-14">
-                {/* Left media */}
-                <div className="lg:col-span-6">
-                  <motion.div
-                    style={prefersReducedMotion ? undefined : { scale: heroMediaScale }}
-                    className="relative aspect-[16/10] max-h-[30svh] w-full overflow-hidden rounded-sm bg-[#161618] will-change-transform sm:max-h-none lg:aspect-[4/3] lg:max-h-[56svh]"
-                  >
-                    <AnimatePresence mode="sync">
-                      <motion.div
-                        key={currentSlide.id}
-                        initial={{ opacity: 0, scale: 1.04 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute inset-0"
-                      >
-                        <Image
-                          src={currentSlide.image}
-                          alt={currentSlide.title}
-                          fill
-                          priority
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover"
-                        />
-                        <div
-                          className="absolute inset-0"
-                          style={{
-                            background:
-                              "linear-gradient(180deg, rgba(11,11,12,0.10) 0%, rgba(11,11,12,0.42) 100%)",
-                          }}
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                  </motion.div>
-                </div>
-
-                {/* Right copy */}
-                <div className="lg:col-span-6">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentSlide.id}
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.45, ease: MOTION_TOKENS.easings.enter }}
-                    >
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight sm:text-[11px]">
-                        {currentSlide.eyebrow}
-                      </p>
-                      <h2 className="mt-3 font-display text-2xl font-bold leading-[1.06] tracking-[-0.02em] text-[#F5F4F0] sm:text-4xl lg:text-5xl">
-                        {currentSlide.title}
-                      </h2>
-                      {currentSlide.body ? (
-                        <p className="mt-5 max-w-xl whitespace-pre-line text-sm leading-relaxed text-[#F5F4F0]/75 sm:text-base lg:leading-[1.65]">
-                          {currentSlide.body}
-                        </p>
-                      ) : null}
-                      <a
-                        href="#chronicle"
-                        className="mt-6 inline-flex items-center gap-2 text-sm font-medium tracking-wide text-[#F5F4F0]/90 transition-colors hover:text-highlight"
-                      >
-                        <span
-                          className="inline-block h-1.5 w-1.5 rounded-full bg-[#F5F4F0]"
-                          aria-hidden="true"
-                        />
-                        Discover
-                      </a>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Bottom Bar: slide selectors + location */}
-            <motion.div
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { opacity: heroContentOpacity, scale: heroContentScale }
-              }
-              className="relative z-10 mx-auto flex w-full max-w-[1400px] shrink-0 items-center justify-between gap-4 px-4 pb-8 sm:px-8 sm:pb-10 lg:px-12"
-            >
-              <div className="flex items-center gap-2">
-                {HERO_SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => setSlideIdx(idx)}
-                    aria-label={`Show slide ${idx + 1}: ${slide.title}`}
-                    aria-pressed={idx === slideIdx}
-                    className={cn(
-                      "flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] transition-all",
-                      idx === slideIdx
-                        ? "border-[#F5F4F0] bg-[#F5F4F0] text-[#0B0B0C]"
-                        : "border-[#F5F4F0]/30 bg-[#0B0B0C]/40 text-[#F5F4F0]/75 hover:border-[#F5F4F0]/70"
-                    )}
-                  >
-                    <span>0{idx + 1}</span>
-                  </button>
-                ))}
-              </div>
-
-              <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/70 sm:inline">
-                {currentSlide.location}
-              </span>
-            </motion.div>
-          </motion.div>
-        </section>
-      </div>
-
-      {/* ================================================================= */}
-      {/* 3. WARM STONE EDITORIAL INTRO ("Re-Architecture" 3-col layout)    */}
-      {/* ================================================================= */}
-      <section id="chronicle" className="relative z-10 bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
+      <section id="chronicle" className="relative z-10 bg-[#EBEAE6] py-[7.5rem] text-[#141414] sm:py-[10.5rem]">
         <ScrollReveal className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
           <h1
             ref={headlineRef}
@@ -389,23 +247,28 @@ export function AboutExperience() {
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div className="mt-8 flex flex-wrap items-start justify-center gap-24">
               {[
-                { name: "MCKV Institute of Engineering", src: "/images/logos/mckvie.png" },
-                { name: "AICTE Approved", src: "/images/logos/aicte.png" },
-                { name: "NAAC Accredited", src: "/images/logos/naac.png" },
+                { name: "MCKV Institute of Engineering", src: "/images/logos/mckvie.png", width: 2000, height: 1294, border: "border-[#2B4C7E]/55 hover:border-[#2B4C7E]", scale: "scale-[1.9]" },
+                { name: "AICTE Approved", src: "/images/logos/aicte.png", width: 2000, height: 1294, border: "border-[#C08A1E]/60 hover:border-[#C08A1E]", scale: "scale-[1.7]" },
+                { name: "NAAC Accredited", src: "/images/logos/naac.png", width: 250, height: 250, border: "border-[#A8322A]/55 hover:border-[#A8322A]", scale: "scale-[0.9]" },
               ].map((logo, idx) => (
                 <div key={idx} className="flex flex-col items-center gap-2">
-                  <div className="flex h-32 w-32 items-center justify-center rounded-full bg-surface-elevated">
+                  <div
+                    className={cn(
+                      "flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-2 bg-surface-elevated shadow-[0_10px_30px_rgba(20,20,20,0.12)] ring-1 ring-[#141414]/10 transition-colors duration-300",
+                      logo.border
+                    )}
+                  >
                     <Image
                       src={logo.src}
                       alt={logo.name}
-                      width={96}
-                      height={96}
-                      className="max-h-24 max-w-full object-contain"
+                      width={logo.width}
+                      height={logo.height}
+                      className={cn("h-full w-full object-contain", logo.scale)}
                     />
                   </div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent font-semibold">
+                  <p className="max-w-[10rem] text-center font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
                     {logo.name}
                   </p>
                 </div>
@@ -425,17 +288,6 @@ export function AboutExperience() {
               <p>
                 Our conviction: an annual cultural program holds a rhythm of its own—built from morning processions, hand-painted banners, dusk performances, and floodlit stage showcases.
               </p>
-              <div className="pt-2">
-                <a
-                  href="#acts-stage"
-                  className="group inline-flex items-center gap-3 text-sm font-medium text-[#141414] transition-colors hover:text-accent"
-                >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#141414]/35 transition-transform group-hover:translate-x-0.5 group-hover:border-[#141414]">
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                  Explore the 3 acts below
-                </a>
-              </div>
             </div>
           </div>
 
@@ -443,16 +295,16 @@ export function AboutExperience() {
       </section>
 
       {/* ================================================================= */}
-      {/* 4. 3D ROTATING 3-VIDEO STAGE (Noon / Dusk / Night Dummy Videos)   */}
+      {/* 3. 3D ROTATING 3-VIDEO STAGE (Noon / Dusk / Night Dummy Videos)   */}
       {/* ================================================================= */}
       <div id="acts-stage">
         <AboutActs />
       </div>
 
       {/* ================================================================= */}
-      {/* 5. HAIRLINE INTERACTIVE SHOWCASE LIST ("Featured Projects" style) */}
+      {/* 4. HAIRLINE INTERACTIVE SHOWCASE LIST ("Featured Projects" style) */}
       {/* ================================================================= */}
-      <section className="bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
+      <section className="bg-[#EBEAE6] py-[7.5rem] text-[#141414] sm:py-[10.5rem]">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
           <ScrollReveal>
             <div className="mb-10 flex items-end justify-between border-b border-[#141414]/15 pb-5">
@@ -554,23 +406,168 @@ export function AboutExperience() {
       </section>
 
       {/* ================================================================= */}
-      {/* 6. FESTIVAL LOCKUP BAND (UTOPIA · 2027 · Culture & Sound)          */}
+      {/* 5. FULL-VIEWPORT HERO SLIDESHOW (PDA-style split lockup + tagline) */}
       {/* ================================================================= */}
-      <section className="bg-[#EBEAE6] text-[#141414]">
-        <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-2 items-center gap-4 border-t border-[#141414]/15 py-8 text-xs font-medium tracking-[0.14em] text-[#141414]/70 sm:grid-cols-4 sm:text-sm">
-            <span>UTOPIA</span>
-            <span className="text-right sm:text-center">2027</span>
-            <span className="hidden text-center sm:block">Culture &amp; Sound</span>
-            <span className="hidden text-right sm:block">Annual Cultural Program</span>
-          </div>
-        </div>
-      </section>
+      <div
+        ref={heroWrapperRef}
+        className={cn(
+          "relative bg-[#EBEAE6]",
+          prefersReducedMotion ? "h-auto" : "h-[155svh]"
+        )}
+      >
+        <section
+          className={cn(
+            "flex h-[100svh] min-h-[640px] w-full flex-col justify-between overflow-hidden bg-[#EBEAE6] text-[#F5F4F0]",
+            prefersReducedMotion ? "relative" : "sticky top-0"
+          )}
+        >
+          <motion.div
+            style={prefersReducedMotion ? undefined : { clipPath: heroClipPath }}
+            className="relative flex h-full w-full flex-col overflow-hidden bg-[#0B0B0C] will-change-[clip-path]"
+          >
+            {/* Top spacer for floating transparent navbar */}
+            <div className="relative z-10 h-20 shrink-0" />
+
+            {/* Heading band: UTOPIA · 2027 · Culture & Sound */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { opacity: heroContentOpacity, scale: heroContentScale }
+              }
+              className="relative z-10 mx-auto w-full max-w-[1400px] shrink-0 px-4 sm:px-8 lg:px-12"
+            >
+              <h2 className="grid grid-cols-2 items-center gap-4 text-xs font-medium tracking-[0.14em] text-[#F5F4F0]/90 sm:grid-cols-4 sm:text-sm">
+                <span>UTOPIA</span>
+                <span className="text-right sm:text-center">2027</span>
+                <span className="hidden text-center sm:block">Culture &amp; Sound</span>
+                <span className="hidden text-right sm:block">Annual Cultural Program</span>
+              </h2>
+            </motion.div>
+
+            {/* Split lockup: media left, copy right */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { opacity: heroContentOpacity, scale: heroContentScale }
+              }
+              className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 items-center px-4 py-6 sm:px-8 sm:py-8 lg:px-12"
+            >
+              <div className="grid w-full grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-14">
+                {/* Left media */}
+                <div className="lg:col-span-6">
+                  <motion.div
+                    style={prefersReducedMotion ? undefined : { scale: heroMediaScale }}
+                    className="relative aspect-[16/10] max-h-[30svh] w-full overflow-hidden rounded-sm bg-[#161618] will-change-transform sm:max-h-none lg:aspect-[4/3] lg:max-h-[56svh]"
+                  >
+                    <AnimatePresence mode="sync">
+                      <motion.div
+                        key={currentSlide.id}
+                        initial={{ opacity: 0, scale: 1.04 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute inset-0"
+                      >
+                        <Image
+                          src={currentSlide.image}
+                          alt={currentSlide.title}
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover"
+                        />
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              "linear-gradient(180deg, rgba(11,11,12,0.10) 0%, rgba(11,11,12,0.42) 100%)",
+                          }}
+                        />
+                      </motion.div>
+                    </AnimatePresence>
+                  </motion.div>
+                </div>
+
+                {/* Right copy */}
+                <div className="lg:col-span-6">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentSlide.id}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.45, ease: MOTION_TOKENS.easings.enter }}
+                    >
+                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight sm:text-[11px]">
+                        {currentSlide.eyebrow}
+                      </p>
+                      <h2 className="mt-3 font-display text-2xl font-bold leading-[1.06] tracking-[-0.02em] text-[#F5F4F0] sm:text-4xl lg:text-5xl">
+                        {currentSlide.title}
+                      </h2>
+                      {currentSlide.body ? (
+                        <p className="mt-5 max-w-xl whitespace-pre-line text-sm leading-relaxed text-[#F5F4F0]/75 sm:text-base lg:leading-[1.65]">
+                          {currentSlide.body}
+                        </p>
+                      ) : null}
+                      <TransitionLink
+                        href="/events"
+                        className="mt-6 inline-flex items-center gap-2 text-sm font-medium tracking-wide text-[#F5F4F0]/90 transition-colors hover:text-highlight"
+                      >
+                        <span
+                          className="inline-block h-1.5 w-1.5 rounded-full bg-[#F5F4F0]"
+                          aria-hidden="true"
+                        />
+                        Discover
+                      </TransitionLink>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Bottom Bar: slide selectors + location */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { opacity: heroContentOpacity, scale: heroContentScale }
+              }
+              className="relative z-10 mx-auto flex w-full max-w-[1400px] shrink-0 items-center justify-between gap-4 px-4 pb-8 sm:px-8 sm:pb-10 lg:px-12"
+            >
+              <div className="flex items-center gap-2">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setSlideIdx(idx)}
+                    aria-label={`Show slide ${idx + 1}: ${slide.title}`}
+                    aria-pressed={idx === slideIdx}
+                    className={cn(
+                      "flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] transition-all",
+                      idx === slideIdx
+                        ? "border-[#F5F4F0] bg-[#F5F4F0] text-[#0B0B0C]"
+                        : "border-[#F5F4F0]/30 bg-[#0B0B0C]/40 text-[#F5F4F0]/75 hover:border-[#F5F4F0]/70"
+                    )}
+                  >
+                    <span>0{idx + 1}</span>
+                  </button>
+                ))}
+              </div>
+
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/70 sm:inline">
+                {currentSlide.location}
+              </span>
+            </motion.div>
+          </motion.div>
+        </section>
+      </div>
 
       {/* ================================================================= */}
-      {/* 7. EDITORIAL HIGHLIGHTS GRID + LIVE ATTRACTIONS                   */}
+      {/* 6. EDITORIAL HIGHLIGHTS GRID + LIVE ATTRACTIONS                   */}
       {/* ================================================================= */}
-      <section className="border-t border-[#141414]/15 bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
+      <section className="border-t border-[#141414]/15 bg-[#EBEAE6] py-[7.5rem] text-[#141414] sm:py-[10.5rem]">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-4xl font-bold tracking-[-0.03em] sm:text-6xl">
