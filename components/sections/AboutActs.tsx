@@ -6,21 +6,21 @@ import { useDeviceCapabilities } from "@/lib/motion";
 // Replace the files in /public/videos with your real clips (keep the same names).
 const ACTS = [
   {
-    time: "Noon",
-    title: "Dhol in the courtyard",
-    text: "Drums, brass and hand-painted banners open the day.",
+    time: "On-Stage",
+    title: "Music & Live Performances",
+    text: "Vocals, live bands, and musical energy at MCKV Institute of Engineering.",
     video: "/videos/about-1.mp4",
   },
   {
-    time: "Dusk",
-    title: "Baithak on the steps",
-    text: "Acoustic sets gather the campus as the light turns gold.",
+    time: "Creativity",
+    title: "Art, Fashion & Off-Stage",
+    text: "Runway style, cosplay imagination, non-fire culinary craft, and art from waste.",
     video: "/videos/about-2.mp4",
   },
   {
-    time: "Night",
-    title: "Floodlit dance battles",
-    text: "Crews face off while the whole courtyard cheers.",
+    time: "Dance",
+    title: "Flight of Feet",
+    text: "Solo, duo, and group dance performers taking center stage at UTOPIA 2K27.",
     video: "/videos/about-3.mp4",
   },
 ];

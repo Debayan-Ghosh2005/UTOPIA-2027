@@ -6,11 +6,11 @@ import { ENV } from "@/lib/env";
 export const metadata: Metadata = {
   title: "Team",
   description:
-    "Meet the faculty coordinators, core committee, department heads, and engineering & design team behind UTOPIA 2027.",
+    "Official coordinators and organizing team directory for UTOPIA 2K27 at MCKV Institute of Engineering.",
   alternates: { canonical: "/team" },
   openGraph: {
     title: `Team | ${SITE_CONFIG.name}`,
-    description: "Meet the organizers producing UTOPIA 2027.",
+    description: "Official coordinators behind UTOPIA 2K27.",
     url: `${ENV.siteUrl}/team`,
   },
 };

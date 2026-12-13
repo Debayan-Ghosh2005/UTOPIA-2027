@@ -25,13 +25,13 @@ export function SponsorBanner() {
           <div className="max-w-2xl space-y-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/35 bg-highlight/12 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
-              Partner With UTOPIA 2027
+              Partner With UTOPIA 2K27
             </span>
             <h2 className="font-display text-3xl font-bold tracking-tight text-[#fcf6ea] sm:text-5xl">
-              Put your brand on the waterfront stage.
+              Put your brand on the UTOPIA 2K27 stage.
             </h2>
             <p className="text-sm leading-relaxed text-[#fcf6ea]/80 sm:text-base">
-              Explore festival sponsorship packages and partnerships for individual events.
+              Explore sponsorship opportunities and event partnerships at MCKV Institute of Engineering.
             </p>
           </div>
 

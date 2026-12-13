@@ -10,7 +10,9 @@ import {
   ChevronRight,
   Github,
   Linkedin,
+  Mail,
   Maximize2,
+  Phone,
   X,
 } from "lucide-react";
 import { RouteIntro } from "@/components/motion/RouteIntro";
@@ -81,7 +83,11 @@ export function TeamDirectory() {
     };
   }, [fullscreenMember, stepFullscreen]);
 
-  const useDesktopSpiral = isDesktopPointer && enableWebGL && !prefersReducedMotion;
+  const useDesktopSpiral =
+    TEAM_DATA.length >= 12 &&
+    isDesktopPointer &&
+    enableWebGL &&
+    !prefersReducedMotion;
 
   return (
     <div className="overflow-x-clip bg-[#f5f5f7] text-[#111217]">
@@ -155,7 +161,7 @@ export function TeamDirectory() {
                 Our Team
               </h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[#4f525c]">
-                Students, designers, stage engineers, and faculty conveners behind UTOPIA 2027. Continue scrolling to straighten and scale every card — click any LinkedIn icon, GitHub icon, or card frame directly.
+                Verified program and event coordinators behind UTOPIA 2K27. Click any card directly.
               </p>
             </div>
 
@@ -200,17 +206,17 @@ export function TeamDirectory() {
         <section className="mx-auto max-w-[1360px] px-4 pb-20 pt-28 sm:px-6">
           <div className="border-b border-[#111217]/15 pb-6">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-              60 Organizing Passes
+              UTOPIA 2K27 · Verified Coordinators ({TEAM_DATA.length})
             </span>
-            <h1 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-[-0.04em] text-[#111217]">
+            <h1 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-[-0.04em] text-[#111217] sm:text-5xl">
               Our Team
             </h1>
-            <p className="mt-2 text-sm text-[#4f525c]">
-              Tap any card to expand fullscreen. LinkedIn and GitHub profiles sit on every card.
+            <p className="mt-2 max-w-2xl text-sm text-[#4f525c]">
+              Verified program and event coordinators for UTOPIA 2K27 at MCKV Institute of Engineering. Additional committee members will be published once officially finalized.
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {TEAM_DATA.map((member, idx) => (
               <article
                 key={member.id}
@@ -258,7 +264,27 @@ export function TeamDirectory() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-between border-t border-[#111217]/10 pt-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {member.phone && (
+                      <a
+                        href={`tel:${member.phone.replace(/\s+/g, "")}`}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Call ${member.name}`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#111217]/15 bg-[#f5f5f7] text-[#111217] hover:border-accent hover:text-accent"
+                      >
+                        <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                    {member.email && (
+                      <a
+                        href={`mailto:${member.email}`}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Email ${member.name}`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#111217]/15 bg-[#f5f5f7] text-[#111217] hover:border-accent hover:text-accent"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                     {member.linkedin && (
                       <a
                         href={member.linkedin}
@@ -365,10 +391,28 @@ export function TeamDirectory() {
                   </p>
 
                   <p className="mt-5 text-sm leading-relaxed text-[#4f525c]">
-                    Part of the 60-member UTOPIA 2027 student &amp; faculty organizing team coordinating production, campus partnerships, staging, and digital craft.
+                    Verified coordinator for UTOPIA 2K27 at MCKV Institute of Engineering.
                   </p>
 
                   <div className="mt-7 flex flex-wrap gap-3">
+                    {fullscreenMember.phone && (
+                      <a
+                        href={`tel:${fullscreenMember.phone.replace(/\s+/g, "")}`}
+                        className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
+                      >
+                        <Phone className="h-4 w-4" aria-hidden="true" />
+                        {fullscreenMember.phone}
+                      </a>
+                    )}
+                    {fullscreenMember.email && (
+                      <a
+                        href={`mailto:${fullscreenMember.email}`}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#111217]/20 bg-white px-5 py-2.5 text-xs font-semibold text-[#111217] transition-transform hover:-translate-y-0.5"
+                      >
+                        <Mail className="h-4 w-4" aria-hidden="true" />
+                        {fullscreenMember.email}
+                      </a>
+                    )}
                     {fullscreenMember.linkedin && (
                       <a
                         href={fullscreenMember.linkedin}
@@ -394,7 +438,7 @@ export function TeamDirectory() {
 
                 <div className="mt-8 flex items-center justify-between border-t border-[#111217]/15 pt-5">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-[#5c5f6a]">
-                    Pass {fullscreenMember.id.toUpperCase()} / 60
+                    Pass {fullscreenMember.id.toUpperCase()} / {TEAM_DATA.length}
                   </span>
                   <div className="flex items-center gap-2">
                     <button

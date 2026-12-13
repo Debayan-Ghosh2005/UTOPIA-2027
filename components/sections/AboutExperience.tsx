@@ -33,7 +33,7 @@ const HERO_SLIDES = [
     id: "main-event",
     eyebrow: "The Main Event",
     title: "UTOPIA 2K27",
-    body: "UTOPIA is the annual cultural fest of MCKVIE — a celebration of talent, creativity and innovation. From music, dance, drama and fashion shows to gaming competitions and celebrity performances, UTOPIA creates an energetic and memorable experience for everyone.\n\nTwo days where tradition and innovation collide.",
+    body: "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering — celebrating music, dance, art, fashion, creativity, and student talent across on-stage competitions, off-stage events, and upcoming live performances.",
     image: "/images/art/dance-nritya.jpg",
     location: "29–30 January 2027 · MCKVIE Campus",
   },
@@ -82,30 +82,6 @@ const FEATURED_STAGES = [
   },
 ] as const;
 
-const VOICES = [
-  {
-    id: "voice-1",
-    quote:
-      "Every winter UTOPIA transforms concrete steps into a living amphitheatre. Walking out with visiting college crews cheering in unison is a feeling our performers carry long after graduation.",
-    author: "Cultural Contingent Lead",
-    org: "Inter-College Dance Collective",
-  },
-  {
-    id: "voice-2",
-    quote:
-      "The transition from golden-hour acoustic baithaks to midnight main-stage sets gives sponsors and audiences genuine connection—far beyond banners on a wall.",
-    author: "Partnerships Director",
-    org: "Previous Brand Coalition",
-  },
-  {
-    id: "voice-3",
-    quote:
-      "Rigour in production, warmth in hospitality, and unmistakable student craft. UTOPIA sets the bar for winter campus culture across the city.",
-    author: "Program Core Committee",
-    org: "MCKV Institute of Engineering",
-  },
-] as const;
-
 const EDITORIAL_STORIES = [
   {
     id: "story-1",
@@ -121,15 +97,15 @@ const EDITORIAL_STORIES = [
     title: "L'Allure: Style, Creativity & Confidence",
     meta: "UTOPIA 2K27 · Fashion Show",
     image: "/images/art/fashion-vastra.jpg",
-    href: "/events",
+    href: "/events/l-allure",
   },
   {
     id: "story-3",
-    category: "THEATRE",
-    title: "Chalk-Ring Street Theatre in the Packed Quad",
-    meta: "2 min read · Open-Air Stages",
-    image: "/images/art/gallery-theatre.jpg",
-    href: "/schedule",
+    category: "DANCE",
+    title: "Flight of Feet: Solo, Duo & Group Dance",
+    meta: "Auditions 18 & 21 Dec 2026 · C-Block Room C-401",
+    image: "/images/art/dance-nritya.jpg",
+    href: "/events/flight-of-feet",
   },
 ] as const;
 
@@ -176,7 +152,6 @@ export function AboutExperience() {
 
   const [slideIdx, setSlideIdx] = useState(0);
   const [activeStageIdx, setActiveStageIdx] = useState(0);
-  const [voiceIdx, setVoiceIdx] = useState(0);
 
   // Auto-advance hero slideshow like pda.archi
   useEffect(() => {
@@ -197,7 +172,6 @@ export function AboutExperience() {
 
   const currentSlide = HERO_SLIDES[slideIdx];
   const currentStage = FEATURED_STAGES[activeStageIdx];
-  const currentVoice = VOICES[voiceIdx];
 
   return (
     <div className="overflow-x-clip">
@@ -423,9 +397,11 @@ export function AboutExperience() {
               ].map((logo, idx) => (
                 <div key={idx} className="flex flex-col items-center gap-2">
                   <div className="flex h-32 w-32 items-center justify-center rounded-full bg-surface-elevated">
-                    <img
+                    <Image
                       src={logo.src}
                       alt={logo.name}
+                      width={96}
+                      height={96}
                       className="max-h-24 max-w-full object-contain"
                     />
                   </div>
@@ -582,7 +558,7 @@ export function AboutExperience() {
       {/* ================================================================= */}
       <section className="bg-[#EBEAE6] text-[#141414]">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-2 items-center gap-4 border-t border-[#141414]/15 pt-8 text-xs font-medium tracking-[0.14em] text-[#141414]/70 sm:grid-cols-4 sm:text-sm">
+          <div className="grid grid-cols-2 items-center gap-4 border-t border-[#141414]/15 py-8 text-xs font-medium tracking-[0.14em] text-[#141414]/70 sm:grid-cols-4 sm:text-sm">
             <span>UTOPIA</span>
             <span className="text-right sm:text-center">2027</span>
             <span className="hidden text-center sm:block">Culture &amp; Sound</span>
@@ -592,75 +568,7 @@ export function AboutExperience() {
       </section>
 
       {/* ================================================================= */}
-      {/* 7. WARM STONE TESTIMONIALS SLIDER ("01 — 03  Prev / Next")        */}
-      {/* ================================================================= */}
-      <section className="bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
-        <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="max-w-xs text-sm leading-relaxed text-[#141414]/80 sm:text-base">
-                Visiting student collectives, cultural mentors, and brand partners return every winter to turn the campus into a shared live stage.
-              </p>
-            </div>
-
-            <div className="lg:col-span-8">
-              <div className="flex items-center justify-between border-b border-[#141414]/15 pb-4 font-mono text-xs uppercase tracking-[0.16em]">
-                <span>
-                  0{voiceIdx + 1} — 0{VOICES.length}
-                </span>
-                <div className="flex items-center gap-5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setVoiceIdx((prev) => (prev - 1 + VOICES.length) % VOICES.length)
-                    }
-                    className="text-[#141414]/65 transition-colors hover:text-[#141414]"
-                  >
-                    Prev
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setVoiceIdx((prev) => (prev + 1) % VOICES.length)}
-                    className="text-[#141414] transition-colors hover:text-accent"
-                  >
-                    Next
-                  </button>
-                </div>
-              </div>
-
-              <div className="pt-8">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentVoice.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.3, ease: MOTION_TOKENS.easings.enter }}
-                    className="space-y-8"
-                  >
-                    <blockquote
-                      className="font-display font-semibold leading-[1.12] tracking-[-0.025em] text-[#141414]"
-                      style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)" }}
-                    >
-                      “{currentVoice.quote}”
-                    </blockquote>
-
-                    <div>
-                      <p className="text-sm font-semibold text-[#141414]">
-                        {currentVoice.author}
-                      </p>
-                      <p className="text-xs text-[#141414]/65">{currentVoice.org}</p>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* 8. EDITORIAL HIGHLIGHTS GRID ("Our news" style) + TBA             */}
+      {/* 7. EDITORIAL HIGHLIGHTS GRID + LIVE ATTRACTIONS                   */}
       {/* ================================================================= */}
       <section className="border-t border-[#141414]/15 bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">

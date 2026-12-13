@@ -10,6 +10,46 @@ export type EventCategory =
 
 export type EventDayTrack = "day-1" | "day-2" | "offstage";
 
+export interface AuditionScheduleRow {
+  category: string;
+  date: string;
+}
+
+export interface EventRuleItem {
+  text: string;
+  subItems?: string[];
+}
+
+export interface EventCoordinator {
+  name: string;
+  yearDepartment: string;
+  phone: string;
+}
+
+export interface EventPoster {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+export interface FlightOfFeetPart {
+  id: "solo-duo" | "group-dance";
+  partLabel: string;
+  title: string;
+  categoryType: "Competitive" | "Non-Competitive";
+  poster: EventPoster;
+  descriptionParagraphs: string[];
+  competitionCategories?: string[];
+  auditionSchedule: AuditionScheduleRow[];
+  time: string;
+  venue: string;
+  rules: EventRuleItem[];
+  importantInfo: string[];
+  verifiedRegistrationUrl?: string;
+  registrationButtonLabel?: string;
+  pendingLinksNote?: string;
+}
+
 export interface EventItem {
   id: string;
   slug: string;
@@ -33,6 +73,124 @@ export interface EventItem {
   image: string;
   isTBA?: boolean;
 }
+
+export const FLIGHT_OF_FEET_POSTERS: EventPoster[] = [
+  {
+    src: "/images/events/flight-of-feet-solo-duo-poster.jpg",
+    alt: "UTOPIA 2K27 Solo & Duo Dance Audition Official Poster",
+    label: "Solo & Duo Dance",
+  },
+  {
+    src: "/images/events/flight-of-feet-group-dance-poster.jpg",
+    alt: "UTOPIA 2K27 Group Dance Audition Official Poster",
+    label: "Group Dance",
+  },
+];
+
+export const FLIGHT_OF_FEET_PARTS: FlightOfFeetPart[] = [
+  {
+    id: "solo-duo",
+    partLabel: "Part 1",
+    title: "Solo & Duo Dance Competition",
+    categoryType: "Competitive",
+    poster: FLIGHT_OF_FEET_POSTERS[0],
+    descriptionParagraphs: [
+      "Got the rhythm, the moves, and the confidence to own the spotlight?",
+      "Flight of Feet brings you an opportunity to showcase your individual talent or dance chemistry with a partner. Whether you prefer performing solo or synchronizing your moves with someone special, step forward and let your performance speak.",
+    ],
+    competitionCategories: ["Solo Dance", "Duo Dance"],
+    auditionSchedule: [
+      { category: "B.Tech 1st & 2nd Year", date: "18 December 2026" },
+      { category: "B.Tech 3rd & 4th Year", date: "21 December 2026" },
+    ],
+    time: "1:40 PM onwards",
+    venue: "C-Block, Room C-401",
+    rules: [
+      { text: "Participants must register in advance through the official registration form." },
+      { text: "The competition consists of two categories: Solo and Duo." },
+      {
+        text: "Selection criteria:",
+        subItems: [
+          "Solo: One participant from 1st Year and one participant from 2nd Year will be selected. More than one participant may be selected from 3rd & 4th Year.",
+          "Duo: One duo from 1st Year and one duo from 2nd Year will be selected. More than one duo may be selected from 3rd & 4th Year.",
+        ],
+      },
+      { text: "Participants must prepare a dance routine of approximately one minute for the audition." },
+      { text: "All dance styles and genres are welcome." },
+      { text: "Participants must arrange and bring their own music." },
+      { text: "Participants registering for the Solo category cannot participate in the Duo category." },
+      { text: "Participants must arrive on time and be ready for their allotted audition." },
+    ],
+    importantInfo: [
+      "Participation will only be considered after successful registration.",
+      "The choreographer may select talented participants for the Official Dance Team based on their skills, performance, and potential.",
+      "Final selections will be made by the choreographer and the Dance Committee.",
+    ],
+    verifiedRegistrationUrl:
+      "https://docs.google.com/forms/d/e/1FAIpQLSdyeSPRNT3makuLdofDgz9uN31wooQwUJo-TDX9_M9MuzQNig/viewform",
+    registrationButtonLabel: "Register for Solo & Duo",
+    pendingLinksNote:
+      "Official Solo & Duo rules document shortlink requires organizer verification; complete rules are listed above.",
+  },
+  {
+    id: "group-dance",
+    partLabel: "Part 2",
+    title: "Group Dance Performance",
+    categoryType: "Non-Competitive",
+    poster: FLIGHT_OF_FEET_POSTERS[1],
+    descriptionParagraphs: [
+      "More people, more moves, more madness!",
+      "Bring your squad together and take over the stage with your energy, coordination, creativity, and chemistry.",
+      "The Group Dance Performance is a non-competitive opportunity for dance groups to showcase their collective talent at UTOPIA 2K27.",
+      "Get your crew together, choose your beats, prepare your choreography, and make the audience groove!",
+    ],
+    auditionSchedule: [
+      { category: "B.Tech 1st & 2nd Year", date: "18 December 2026" },
+      { category: "B.Tech 3rd & 4th Year", date: "21 December 2026" },
+    ],
+    time: "1:40 PM onwards",
+    venue: "C-Block, Room C-401",
+    rules: [
+      { text: "Participants must register in advance through the official registration form." },
+      {
+        text: "Only ONE representative from each group should fill out the registration form on behalf of the entire group. Individual group members do not need to submit separate forms.",
+      },
+      {
+        text: "Only group performances are allowed. Solo performances will not be entertained in this category.",
+      },
+      { text: "Each group must prepare a dance routine of approximately one minute for the audition." },
+      {
+        text: "Every member of the group must be present during the audition. The entire group must perform together. Individual auditions will not be entertained.",
+      },
+      {
+        text: "Selection criteria:",
+        subItems: [
+          "1st Year: One group will be selected.",
+          "2nd Year: One group will be selected.",
+          "3rd & 4th Year: More than one group may be selected.",
+        ],
+      },
+      { text: "All dance styles and genres are welcome." },
+      { text: "Each group must arrange and bring their own music." },
+      { text: "All group members must arrive on time and be ready to perform." },
+    ],
+    importantInfo: [
+      "Participation will only be considered after successful registration.",
+      "Selection will be based on overall group performance, coordination, creativity, and stage presence.",
+      "Selected groups will get the opportunity to perform at the Cultural Fest.",
+    ],
+    verifiedRegistrationUrl: "https://forms.gle/mV1o3ivLhKTKnata9",
+    registrationButtonLabel: "Register for Group Dance",
+    pendingLinksNote:
+      "Official Group Dance rules document shortlink requires organizer verification; complete rules are listed above.",
+  },
+];
+
+export const FLIGHT_OF_FEET_COORDINATORS: EventCoordinator[] = [
+  { name: "Debi Naskar", yearDepartment: "4th Year, IT", phone: "+91 8100030287" },
+  { name: "Kaushani Chandra", yearDepartment: "4th Year, IT", phone: "+91 8240362076" },
+  { name: "Srijani Manna", yearDepartment: "4th Year, ECE", phone: "+91 9903990490" },
+];
 
 export const EVENT_CATEGORIES: Array<"All" | EventCategory> = [
   "All",
@@ -76,23 +234,25 @@ export const EVENTS_DATA: EventItem[] = [
     slug: "flight-of-feet",
     serial: "#02",
     title: "FLIGHT OF FEET",
-    subtitle: "Dance Competition",
+    subtitle: "Solo & Duo Dance · Group Dance",
     category: "Dance Competition",
     dayTrack: "day-1",
-    tagline: "A celebration of rhythm, movement, choreography, and dance talent.",
+    tagline:
+      "Two distinct dance categories at UTOPIA 2K27: Competitive Solo & Duo Dance and Non-Competitive Group Dance Performance.",
     description:
-      "A celebration of rhythm, movement, choreography, and dance talent.",
+      "A celebration of rhythm, movement, choreography, and dance talent featuring two distinct categories: Competitive Solo & Duo Dance Competition and Non-Competitive Group Dance Performance.",
     rules: [
-      "Detailed rules, judging criteria, and registration guidelines will be announced soon.",
+      "Divided into Part 1: Solo & Duo Dance Competition (Competitive) and Part 2: Group Dance Performance (Non-Competitive).",
+      "Auditions on 18 December 2026 (B.Tech 1st & 2nd Year) and 21 December 2026 (B.Tech 3rd & 4th Year) from 1:40 PM onwards at C-Block, Room C-401.",
     ],
-    prizePool: "Announcing Soon",
-    teamSize: "Announcing Soon",
-    dateLabel: "29 – 30 January 2027",
-    timeLabel: "Announcing Soon",
-    venue: "Main Stage · MCKV Institute of Engineering",
-    registrationUrl: "/revealing-soon",
+    prizePool: "Competitive & Showcase",
+    teamSize: "Solo, Duo & Group",
+    dateLabel: "Auditions: 18 & 21 Dec 2026",
+    timeLabel: "1:40 PM onwards",
+    venue: "C-Block, Room C-401",
+    registrationUrl: "/events/flight-of-feet",
     featured: true,
-    image: "/images/art/dance-nritya.jpg",
+    image: "/images/events/flight-of-feet-solo-duo-poster.jpg",
   },
   {
     id: "ev-on-3",
