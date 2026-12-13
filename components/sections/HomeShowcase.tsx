@@ -16,7 +16,7 @@ export function HomeShowcase() {
       {/* Single Focused Redirect Section to Events Page */}
       <section
         id="ch-04"
-        className="relative border-t border-[#fcf6ea]/15 bg-[#090c14] py-20 text-[#fcf6ea] sm:py-24"
+        className="relative border-t border-[#fcf6ea]/15 bg-[#090c14]/72 py-20 text-[#fcf6ea] sm:py-24"
       >
         <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-10">
           <div>
@@ -45,7 +45,7 @@ export function HomeShowcase() {
       {/* Previous Year Sponsors + Prominent Highlighted Become a Sponsor CTA */}
       <section
         id="ch-06"
-        className="relative overflow-hidden border-t border-[#fcf6ea]/15 bg-[#070910] py-24 text-[#fcf6ea] sm:py-32"
+        className="relative overflow-hidden border-t border-[#fcf6ea]/15 bg-[#070910]/68 py-24 text-[#fcf6ea] sm:py-32"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <Image
@@ -55,7 +55,7 @@ export function HomeShowcase() {
             sizes="100vw"
             className="object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070910] via-[#070910]/60 to-[#070910]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#070910]/80 via-[#070910]/35 to-[#070910]/85" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">

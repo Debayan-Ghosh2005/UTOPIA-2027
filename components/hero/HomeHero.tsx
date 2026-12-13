@@ -17,6 +17,13 @@ const UniverseScene = dynamic(
   { ssr: false }
 );
 
+const HEADLINE_NEWS = [
+  "UTOPIA 2K27 · 29 – 30 JANUARY 2027",
+  "GUEST ARTIST ANNOUNCING SOON",
+  "BAND & DJ ANNOUNCING SOON",
+  "MCKV INSTITUTE OF ENGINEERING, LILUAH, HOWRAH",
+] as const;
+
 export function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleGroupRef = useRef<HTMLDivElement>(null);
@@ -24,17 +31,17 @@ export function HomeHero() {
 
   const { preloaderDone, layers } = useMotionSystem();
   const { skin } = useSkin();
-  const { isDesktopPointer, prefersReducedMotion, enableWebGL, capabilityTier } =
+  const { isDesktopPointer, prefersReducedMotion, isLowEnd, hydrated } =
     useDeviceCapabilities();
 
   useEffect(() => {
-    if (!preloaderDone || !enableWebGL || !layers.webgl || capabilityTier !== "high") {
+    if (!preloaderDone || !hydrated || prefersReducedMotion || isLowEnd || !layers.webgl) {
       setWebglReady(false);
       return;
     }
-    const t = window.setTimeout(() => setWebglReady(true), 900);
+    const t = window.setTimeout(() => setWebglReady(true), 150);
     return () => window.clearTimeout(t);
-  }, [preloaderDone, enableWebGL, layers.webgl, capabilityTier]);
+  }, [preloaderDone, hydrated, prefersReducedMotion, isLowEnd, layers.webgl]);
 
   useEffect(() => {
     if (!preloaderDone || prefersReducedMotion) return;
@@ -76,10 +83,8 @@ export function HomeHero() {
     <section
       id="ch-01"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[#070910] pb-10 pt-[7rem] text-[#fcf6ea] sm:pb-14 lg:pt-[calc(var(--nav-height)+2rem)]"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[#070910] pt-[7rem] text-[#fcf6ea] lg:pt-[calc(var(--nav-height)+2rem)]"
     >
-      {webglReady && <UniverseScene />}
-
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <Image
           src="/images/art/hero-courtyard.jpg"
@@ -87,16 +92,18 @@ export function HomeHero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-52 saturate-110 transition-opacity duration-700"
+          className="object-cover opacity-35 saturate-110 transition-opacity duration-700"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 35%, rgba(12, 16, 30, 0.25) 0%, rgba(7, 9, 16, 0.72) 55%, rgba(7, 9, 16, 0.96) 100%)",
+              "radial-gradient(ellipse at 50% 35%, rgba(12, 16, 30, 0.16) 0%, rgba(7, 9, 16, 0.52) 58%, rgba(7, 9, 16, 0.84) 100%)",
           }}
         />
       </div>
+
+      {webglReady && <UniverseScene />}
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-between px-4 sm:px-8 lg:px-10">
         {/* Clean Date & Campus Map Bar */}
@@ -158,6 +165,28 @@ export function HomeHero() {
           {SITE_CONFIG.tentativeDateISO ? (
             <CountdownTimer targetISO={SITE_CONFIG.tentativeDateISO} surface="nocturne" />
           ) : null}
+        </div>
+      </div>
+
+      {/* News-Headline Style Marquee Line Moving Left to Right */}
+      <div className="relative z-10 mt-8 overflow-hidden border-y border-[#07090f]/20 bg-highlight py-2.5 text-[#07090f]">
+        <div className="utopia-marquee-track-ltr flex items-center gap-8 whitespace-nowrap font-mono text-[11px] font-extrabold uppercase tracking-[0.22em]">
+          <div className="flex items-center gap-8 pr-8">
+            {[...HEADLINE_NEWS, ...HEADLINE_NEWS].map((item, idx) => (
+              <span key={`news-a-${idx}`} className="inline-flex items-center gap-8">
+                <span>{item}</span>
+                <span aria-hidden="true">✦</span>
+              </span>
+            ))}
+          </div>
+          <div aria-hidden="true" className="flex items-center gap-8 pr-8">
+            {[...HEADLINE_NEWS, ...HEADLINE_NEWS].map((item, idx) => (
+              <span key={`news-b-${idx}`} className="inline-flex items-center gap-8">
+                <span>{item}</span>
+                <span>✦</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

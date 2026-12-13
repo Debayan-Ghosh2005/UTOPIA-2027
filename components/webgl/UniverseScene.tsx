@@ -88,13 +88,14 @@ export function UniverseScene() {
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x070910, 0.055);
 
+    const initialWidth = Math.max(container.clientWidth, 1);
     const camera = new THREE.PerspectiveCamera(
       46,
-      Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1),
+      initialWidth / Math.max(container.clientHeight, 1),
       0.1,
       60
     );
-    camera.position.set(0, 0.35, 10.5);
+    camera.position.set(0, 0.35, initialWidth < 768 ? 13.5 : 10.5);
 
     const ambientLight = new THREE.AmbientLight(0xfcf6ea, 0.95);
     scene.add(ambientLight);
@@ -215,6 +216,7 @@ export function UniverseScene() {
       const w = Math.max(container.clientWidth, 1);
       const h = Math.max(container.clientHeight, 1);
       camera.aspect = w / h;
+      camera.position.z = w < 768 ? 13.5 : 10.5;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -352,7 +354,7 @@ export function UniverseScene() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
     />
   );
 }

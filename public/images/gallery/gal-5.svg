@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1050" width="800" height="1050" fill="none">
-  <rect width="800" height="1050" fill="#EFE5D4"/>
-  <rect x="20" y="20" width="760" height="1010" rx="12" fill="#F6EFE2" stroke="#1D1916" stroke-width="2"/>
-  <circle cx="432" cy="441" r="200" fill="#F59E0B" fill-opacity="0.72"/>
-  <circle cx="432" cy="441" r="256" stroke="#BA2E1B" stroke-width="2" stroke-dasharray="10 6"/>
-  <path d="M40 756 Q320 504 760 683" stroke="#1D1916" stroke-width="3"/>
-  <rect x="40" y="798" width="720" height="14" fill="#1D1916"/>
-  <text x="48" y="68" fill="#1D1916" font-family="ui-monospace, monospace" font-size="22" font-weight="700" letter-spacing="3">BACKSTAGE // 2025</text>
-</svg>

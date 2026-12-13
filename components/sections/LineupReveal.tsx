@@ -72,7 +72,7 @@ export function LineupReveal() {
       id="ch-03"
       ref={sectionRef}
       aria-label="Major live attractions announcing soon"
-      className="relative overflow-x-clip border-t border-[#fcf6ea]/15 bg-[#070910] py-20 text-[#fcf6ea] sm:py-28"
+      className="relative overflow-x-clip border-t border-[#fcf6ea]/15 bg-[#070910]/68 py-20 text-[#fcf6ea] sm:py-28"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
         {/* Clean Header — Zero All Night / Day / Flare Buttons */}

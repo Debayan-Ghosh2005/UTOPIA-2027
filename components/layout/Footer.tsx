@@ -27,7 +27,7 @@ function SocialIcon({ label }: { label: string }) {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-[#F5F4F0]/15 bg-[#0B0B0C] pb-24 pt-14 text-[#F5F4F0] lg:pb-12 lg:pt-16">
+    <footer className="relative z-10 overflow-hidden border-t border-[#F5F4F0]/15 bg-[#0B0B0C] pb-24 pt-14 text-[#F5F4F0] lg:pb-12 lg:pt-16">
       {/* Subtle warm dark texture matching editorial footer look */}
       <div
         aria-hidden="true"
