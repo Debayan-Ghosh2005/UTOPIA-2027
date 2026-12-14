@@ -192,7 +192,7 @@ export function Preloader() {
       ref={overlayRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Welcome to UTOPIA 2027"
+      aria-label="Welcome to UTOPIA 2K27"
       style={{ clipPath: "circle(100% at 50% 50%)" }}
       className="fixed inset-0 z-[85] flex flex-col justify-between overflow-hidden bg-[#07090f]/80 text-[#fcf6ea] backdrop-blur-sm lg:bg-[#07090f]"
     >

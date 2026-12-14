@@ -134,7 +134,7 @@ export default function DesignQAPage() {
           {IMAGE_VARIANTS.map((variant) => (
             <ImageWithText
               key={variant}
-              src="/images/events/dance-crew.svg"
+              src="/gallery/14.svg"
               alt={`Example ${variant} treatment`}
               width={1200}
               height={750}

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { BadgeCheck, Github, Instagram, Linkedin } from "lucide-react";
+import { BadgeCheck, Github, Linkedin, Mail, Phone } from "lucide-react";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SponsorBanner } from "@/components/sections/SponsorBanner";
@@ -19,7 +19,7 @@ const PASS_BACKDROPS = [
 
 function getInitials(name: string) {
   return name
-    .replace(/^(Dr\.|Prof\.)\s*/i, "")
+    .replace(/^(Dr\.|Prof\.|Mr\.|Ms\.)\s*/i, "")
     .split(" ")
     .map((p) => p[0])
     .join("")
@@ -49,7 +49,7 @@ export function TeamDirectory() {
             Backstage Committee Passes.
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#fcf6ea]/75 sm:text-base">
-            Faculty stewards, student conveners, department heads, and builders guiding UTOPIA 2K27 toward launch night.
+            Program coordinators, event leads, and student organizers guiding UTOPIA 2K27 toward launch night.
           </p>
         </div>
 
@@ -113,11 +113,29 @@ export function TeamDirectory() {
                             </div>
                           </div>
 
-                          <div className="mt-5 flex items-center justify-between border-t border-[#fcf6ea]/15 pt-4">
+                          <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#fcf6ea]/15 pt-4">
                             <span className="font-mono text-[10px] uppercase tracking-widest text-[#fcf6ea]/45">
                               ALL ACCESS · U27-{member.id.toUpperCase()}
                             </span>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-1.5">
+                              {member.phone && (
+                                <a
+                                  href={`tel:${member.phone.replace(/\s+/g, "")}`}
+                                  aria-label={`Call ${member.name}`}
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/20 text-[#fcf6ea]/75 transition-colors hover:border-highlight hover:text-highlight"
+                                >
+                                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
+                              )}
+                              {member.email && (
+                                <a
+                                  href={`mailto:${member.email}`}
+                                  aria-label={`Email ${member.name}`}
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/20 text-[#fcf6ea]/75 transition-colors hover:border-highlight hover:text-highlight"
+                                >
+                                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
+                              )}
                               {member.linkedin && (
                                 <a
                                   href={member.linkedin}
@@ -136,16 +154,6 @@ export function TeamDirectory() {
                                   className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/20 text-[#fcf6ea]/75 transition-colors hover:border-highlight hover:text-highlight"
                                 >
                                   <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                                </a>
-                              )}
-                              {member.instagram && (
-                                <a
-                                  href={member.instagram}
-                                  {...EXTERNAL_LINK_PROPS}
-                                  aria-label={`${member.name} Instagram`}
-                                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/20 text-[#fcf6ea]/75 transition-colors hover:border-highlight hover:text-highlight"
-                                >
-                                  <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
                                 </a>
                               )}
                             </div>

@@ -9,23 +9,21 @@ import { EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 function SponsorLogoTile({ sponsor }: { sponsor: HomeSponsorLogo }) {
   const cardBody = (
-    <div className="group flex h-24 w-56 shrink-0 flex-col items-center justify-center rounded-2xl border border-[#fcf6ea]/25 bg-[#F4EFE4] px-5 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight sm:h-28 sm:w-64">
+    <div className="group flex h-32 w-64 shrink-0 flex-col items-center justify-center rounded-2xl border border-[#fcf6ea]/25 bg-white px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight sm:h-40 sm:w-80">
       {sponsor.logo ? (
         <>
-          <div className="relative h-12 w-full">
+          <div className="relative h-24 w-full sm:h-28">
             <Image
               src={sponsor.logo}
               alt={`${sponsor.name} sponsor logo`}
               fill
-              sizes="256px"
+              sizes="320px"
               className="object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </div>
-          {sponsor.tier && (
-            <span className="mt-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#141414]/65">
-              {sponsor.tier}
-            </span>
-          )}
+          <span className="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#141414]/75">
+            {sponsor.name}
+          </span>
         </>
       ) : (
         <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#141414]">
@@ -53,6 +51,7 @@ function SponsorLogoTile({ sponsor }: { sponsor: HomeSponsorLogo }) {
 
 export function HomeSponsorMarquee() {
   if (HOME_SPONSORS.length === 0) return null;
+  const repeatedSponsors = [...HOME_SPONSORS, ...HOME_SPONSORS];
 
   return (
     <div className="mt-10 rounded-3xl border border-highlight/30 bg-[#0a0e1a]/85 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-md sm:py-9">
@@ -82,13 +81,13 @@ export function HomeSponsorMarquee() {
 
         <div className="utopia-marquee-track-ltr flex items-center gap-5 px-2.5">
           <div className="flex items-center gap-5">
-            {HOME_SPONSORS.map((sponsor) => (
-              <SponsorLogoTile key={sponsor.id} sponsor={sponsor} />
+            {repeatedSponsors.map((sponsor, idx) => (
+              <SponsorLogoTile key={`${sponsor.id}-${idx}`} sponsor={sponsor} />
             ))}
           </div>
           <div aria-hidden="true" className="flex items-center gap-5">
-            {HOME_SPONSORS.map((sponsor) => (
-              <SponsorLogoTile key={`dup-${sponsor.id}`} sponsor={sponsor} />
+            {repeatedSponsors.map((sponsor, idx) => (
+              <SponsorLogoTile key={`dup-${sponsor.id}-${idx}`} sponsor={sponsor} />
             ))}
           </div>
         </div>

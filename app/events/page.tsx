@@ -6,12 +6,12 @@ import { ENV } from "@/lib/env";
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "Explore UTOPIA 2027 competitions across Dance, Music, Fashion, Literary, Gaming, and Creative Arts.",
+    "Explore UTOPIA 2K27 on-stage and off-stage events across Singing, Dance, Fashion Show, Live Band Performance, Non-Fire Cooking, Cosplay, and Art from Waste.",
   alternates: { canonical: "/events" },
   openGraph: {
     title: `Events | ${SITE_CONFIG.name}`,
     description:
-      "Browse flagship competitions, rules, prize pools, and register for UTOPIA 2027.",
+      "Browse official UTOPIA 2K27 competitions, audition schedules, rules, and live performance attractions.",
     url: `${ENV.siteUrl}/events`,
   },
 };

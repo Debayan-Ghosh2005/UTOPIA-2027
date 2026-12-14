@@ -83,10 +83,10 @@ export default function OpenGraphImage() {
         >
           <div style={{ display: "flex", gap: "36px" }}>
             <span>29–30 Jan 2027</span>
-            <span>2 Headline Artists</span>
+            <span>Music • Dance • Art • Fashion</span>
             <span>MCKVIE Liluah</span>
           </div>
-          <span style={{ fontSize: 16, opacity: 0.65 }}>{skin.copy.themeName}</span>
+          <span style={{ fontSize: 16, opacity: 0.65 }}>{SITE_CONFIG.name}</span>
         </div>
       </div>
     ),

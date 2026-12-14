@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useBeatClock } from "@/lib/motion";
+import { useEffect, useRef, useState } from "react";
+import { useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface TimeLeft {
@@ -21,6 +21,131 @@ function computeTimeLeft(targetMs: number): TimeLeft {
   };
 }
 
+function FlipCard({
+  value,
+  label,
+  isDark,
+  reduceMotion,
+}: {
+  value: string;
+  label: string;
+  isDark: boolean;
+  reduceMotion: boolean;
+}) {
+  const prevRef = useRef(value);
+  const [flipState, setFlipState] = useState<{
+    current: string;
+    previous: string;
+    tick: number;
+    flipping: boolean;
+  }>({
+    current: value,
+    previous: value,
+    tick: 0,
+    flipping: false,
+  });
+
+  useEffect(() => {
+    if (value !== prevRef.current) {
+      const previous = prevRef.current;
+      prevRef.current = value;
+      setFlipState((s) => ({
+        current: value,
+        previous,
+        tick: s.tick + 1,
+        flipping: !reduceMotion,
+      }));
+    }
+  }, [value, reduceMotion]);
+
+  useEffect(() => {
+    if (!flipState.flipping) return;
+    const t = window.setTimeout(() => {
+      setFlipState((s) => ({ ...s, flipping: false }));
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [flipState.flipping, flipState.tick]);
+
+  const digitClass =
+    "font-display text-[2.1rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums-strict select-none sm:text-[2.85rem]";
+
+  return (
+    <div className="flex flex-col items-center">
+      {/* Split-flap card */}
+      <div
+        className={cn(
+          "relative h-[68px] w-[66px] overflow-hidden rounded-xl border sm:h-[86px] sm:w-[82px] sm:rounded-2xl",
+          isDark
+            ? "border-[#fcf6ea]/18 bg-[#18191e] shadow-[0_16px_34px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.12)]"
+            : "border-ink/20 bg-[#1c1d22] shadow-elev-3"
+        )}
+        style={{ perspective: "720px" }}
+      >
+        {/* Static Top Half (New Value) */}
+        <div className="relative h-1/2 w-full overflow-hidden bg-gradient-to-b from-[#2c2e35] to-[#1e2026]">
+          <div className="absolute inset-x-0 top-0 flex h-[200%] items-center justify-center">
+            <span className={cn(digitClass, "text-[#f2f1ed]")}>{flipState.current}</span>
+          </div>
+        </div>
+
+        {/* Static Bottom Half (Previous value while top flap falls, then current when settled) */}
+        <div className="relative h-1/2 w-full overflow-hidden bg-gradient-to-b from-[#131418] to-[#23252c]">
+          <div className="absolute inset-x-0 bottom-0 flex h-[200%] items-center justify-center">
+            <span className={cn(digitClass, "text-[#e4e3df]")}>
+              {flipState.flipping ? flipState.previous : flipState.current}
+            </span>
+          </div>
+        </div>
+
+        {/* Animated Falling Top Flap (Old Value -> 0deg to -90deg) */}
+        {flipState.flipping && (
+          <div
+            key={`top-${flipState.tick}`}
+            aria-hidden="true"
+            className="flip-flap-top pointer-events-none absolute inset-x-0 top-0 z-10 h-1/2 overflow-hidden bg-gradient-to-b from-[#2c2e35] to-[#1e2026]"
+          >
+            <div className="absolute inset-x-0 top-0 flex h-[200%] items-center justify-center">
+              <span className={cn(digitClass, "text-[#f2f1ed]")}>{flipState.previous}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Animated Unfolding Bottom Flap (New Value -> 90deg to 0deg) */}
+        {flipState.flipping && (
+          <div
+            key={`bot-${flipState.tick}`}
+            aria-hidden="true"
+            className="flip-flap-bottom pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/2 overflow-hidden bg-gradient-to-b from-[#131418] to-[#23252c] shadow-[inset_0_4px_10px_rgba(0,0,0,0.45)]"
+          >
+            <div className="absolute inset-x-0 bottom-0 flex h-[200%] items-center justify-center">
+              <span className={cn(digitClass, "text-[#e4e3df]")}>{flipState.current}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Mechanical Center Split Hinge + Subtle Side Notches */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-1/2 z-30 h-[2px] -translate-y-1/2 bg-[#07080c] shadow-[0_1px_0_rgba(255,255,255,0.08)]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0.5 top-1/2 z-30 h-2.5 w-1 -translate-y-1/2 rounded-r-sm bg-[#090a0e]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0.5 top-1/2 z-30 h-2.5 w-1 -translate-y-1/2 rounded-l-sm bg-[#090a0e]"
+        />
+      </div>
+
+      {/* Amber/Gold Unit Label */}
+      <span className="mt-2 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-highlight sm:text-[10px]">
+        {label}
+      </span>
+    </div>
+  );
+}
+
 export function CountdownTimer({
   targetISO,
   surface = "paper",
@@ -28,7 +153,7 @@ export function CountdownTimer({
   targetISO: string;
   surface?: "paper" | "nocturne";
 }) {
-  const beatSnapshot = useBeatClock("accent");
+  const { prefersReducedMotion } = useDeviceCapabilities();
   const targetMs = new Date(targetISO).getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
@@ -41,10 +166,10 @@ export function CountdownTimer({
   }, [targetMs]);
 
   const units = [
-    { label: "Days", value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--" },
-    { label: "Hrs", value: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--" },
-    { label: "Min", value: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--" },
-    { label: "Sec", value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--" },
+    { label: "DAYS", value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--" },
+    { label: "HOURS", value: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--" },
+    { label: "MINUTES", value: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--" },
+    { label: "SECONDS", value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--" },
   ];
 
   const isDark = surface === "nocturne";
@@ -53,76 +178,31 @@ export function CountdownTimer({
     <div
       aria-label="Countdown to UTOPIA 2K27"
       className={cn(
-        "relative overflow-hidden rounded-[1.5rem] border p-3.5 backdrop-blur-2xl transition-colors duration-300 sm:px-6 sm:py-4",
+        "relative rounded-2xl border p-3.5 backdrop-blur-xl sm:px-5 sm:py-4",
         isDark
-          ? "border-[#fcf6ea]/15 bg-[#090c14]/88 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.08)]"
-          : "border-ink/15 bg-surface-elevated shadow-elev-3"
+          ? "border-[#fcf6ea]/12 bg-[#0a0c12]/80 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+          : "border-ink/15 bg-[#121318] shadow-elev-3"
       )}
     >
-      {/* Top Designer Clock Hairline Status */}
-      <div
-        className={cn(
-          "mb-3 flex items-center justify-between gap-4 border-b pb-2",
-          isDark ? "border-[#fcf6ea]/10" : "border-ink/10"
-        )}
-      >
-        <span
-          className={cn(
-            "inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.24em]",
-            isDark ? "text-[#fcf6ea]/65" : "text-ink-muted"
-          )}
-        >
-          <span
-            className={cn(
-              "h-1.5 w-1.5 rounded-full transition-transform duration-200",
-              beatSnapshot.isSam && !beatSnapshot.degraded
-                ? "scale-125 bg-accent shadow-[0_0_10px_#d9381e]"
-                : "bg-highlight shadow-[0_0_8px_#f5b841]"
-            )}
-          />
-          29 – 30 Jan 2027
+      <div className="mb-3 flex items-center justify-between gap-4">
+        <span className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#fcf6ea]/85">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-highlight shadow-[0_0_8px_#f5b841]" />
+          COMING SOON
         </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-highlight">
-          MCKVIE
+        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-highlight">
+          29 – 30 JAN 2027
         </span>
       </div>
 
-      {/* Monolithic Editorial Tabular Numerals Divided by Thin Architectural Hairlines */}
-      <div
-        className={cn(
-          "grid grid-cols-4 divide-x",
-          isDark ? "divide-[#fcf6ea]/10" : "divide-ink/10"
-        )}
-      >
-        {units.map((unit, idx) => (
-          <div
+      <div className="flex items-start justify-center gap-2.5 sm:gap-3.5">
+        {units.map((unit) => (
+          <FlipCard
             key={unit.label}
-            className="flex flex-col items-center justify-center px-2.5 py-1 text-center sm:px-5"
-          >
-            <span
-              className={cn(
-                "font-display text-3xl font-extrabold leading-none tracking-[-0.04em] tabular-nums-strict sm:text-5xl",
-                idx === 0
-                  ? isDark
-                    ? "text-highlight"
-                    : "text-accent"
-                  : isDark
-                    ? "text-[#fcf6ea]"
-                    : "text-ink",
-                idx === 3 && beatSnapshot.isAccent && !beatSnapshot.degraded && "opacity-90"
-              )}
-            >
-              {unit.value}
-            </span>
-            <span
-              className={cn(
-                "mt-2 font-mono text-[9px] font-semibold uppercase tracking-[0.22em]",
-                isDark ? "text-[#fcf6ea]/55" : "text-ink-muted"
-              )}
-            >
-              {unit.label}
-            </span>
-          </div>
+            value={unit.value}
+            label={unit.label}
+            isDark={isDark}
+            reduceMotion={prefersReducedMotion}
+          />
         ))}
       </div>
     </div>

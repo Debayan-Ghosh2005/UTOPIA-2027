@@ -159,8 +159,12 @@ function buildMemberCardTexture(
       ctx.restore();
     };
 
-    drawIconBadge(26, 506, LINKEDIN_PATH);
-    drawIconBadge(78, 506, GITHUB_PATH);
+    if (member.linkedin) {
+      drawIconBadge(26, 506, LINKEDIN_PATH);
+    }
+    if (member.github) {
+      drawIconBadge(member.linkedin ? 78 : 26, 506, GITHUB_PATH);
+    }
 
     // Right Fullscreen hint
     ctx.fillStyle = isCrimsonVariant ? "#f5b841" : "#d9381e";

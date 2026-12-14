@@ -108,7 +108,7 @@ export const GALLERY_DATA: GalleryItem[] = [
   },
   {
     id: "gal-6",
-    title: "Encore Under Floodlights",
+    title: "Closing Night Crowd",
     year: "2024",
     category: "Crowd",
     caption: "Closing night anthem with visiting college contingents.",
@@ -179,11 +179,11 @@ export const GALLERY_CLUSTERS: GalleryCluster[] = [
   },
   {
     id: "cl-3",
-    title: "Pro-Show Vocals & Night",
+    title: "Main Stage & Live Acts",
     year: "2026",
     category: "Music",
-    tags: ["HEADLINER", "CONFETTI", "VOCALS"],
-    summary: "Starry blue stage lighting, neon guitar solos, and confetti-filled pro-show encores.",
+    tags: ["LIVE MUSIC", "VOCALS", "STAGE"],
+    summary: "Starry blue stage lighting, guitar solos, and energetic live vocal moments.",
     frames: [
       { src: "/gallery/6.svg", label: "Blue Starry Stage Lights" },
       { src: "/gallery/7.svg", label: "Confetti Encore Drop" },
@@ -231,7 +231,7 @@ export const GALLERY_CLUSTERS: GalleryCluster[] = [
     year: "2026",
     category: "Crowd",
     tags: ["MCKVIE LILUAH", "CROWD", "FINALE"],
-    summary: "Thousands of voices, phone flashlights, and CO2 jets lighting up the night crowd.",
+    summary: "Students gathered with flashlights and stage beams lighting up the evening crowd.",
     frames: [
       { src: "/gallery/4.svg", label: "Phones & Red Light Beams" },
       { src: "/gallery/8.svg", label: "CO2 Jets Above Audience" },

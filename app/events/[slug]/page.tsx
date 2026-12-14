@@ -15,6 +15,8 @@ import {
   Users,
 } from "lucide-react";
 import { RouteIntro } from "@/components/motion/RouteIntro";
+import { FlightOfFeetDetail } from "@/components/sections/events/FlightOfFeetDetail";
+import { LAllureDetail } from "@/components/sections/events/LAllureDetail";
 import { SponsorBanner } from "@/components/sections/SponsorBanner";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -22,6 +24,7 @@ import { TBA } from "@/components/ui/TBA";
 import { EVENTS_DATA } from "@/data/events";
 import { SITE_CONFIG } from "@/data/site";
 import { ENV } from "@/lib/env";
+import { isExternalHref } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -52,6 +55,14 @@ export default async function EventDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const event = EVENTS_DATA.find((e) => e.slug === slug);
   if (!event) notFound();
+
+  if (event.slug === "flight-of-feet") {
+    return <FlightOfFeetDetail event={event} />;
+  }
+
+  if (event.slug === "l-allure") {
+    return <LAllureDetail event={event} />;
+  }
 
   return (
     <div className="bg-bg text-ink">
@@ -231,10 +242,9 @@ export default async function EventDetailPage({ params }: PageProps) {
 
             {event.isTBA && (
               <TBA
-                badgeText="Pro-Show Announcement Pending"
-                title="Headline Artist & Final Set Times Announcing Soon"
-                description="Follow official updates or become a Title / Platinum partner to co-present this closing night performance."
-                showSponsorCta
+                badgeText="Identity Undisclosed · Announcing Soon"
+                title="Live Performance Identity Announcing Soon"
+                description="Official details and performance timings for this UTOPIA 2K27 live attraction will be announced soon."
               />
             )}
           </div>
@@ -303,12 +313,12 @@ export default async function EventDetailPage({ params }: PageProps) {
                 ) : (
                   <Button
                     href={event.registrationUrl}
-                    external
+                    external={isExternalHref(event.registrationUrl)}
                     variant="primary"
                     size="lg"
                     className="w-full !rounded-full !border-0 !bg-accent !text-[#fcf6ea] hover:!bg-highlight hover:!text-[#07090f]"
                   >
-                    Register Team
+                    {event.registrationUrl === "/revealing-soon" ? "Updates Announcing Soon" : "Register"}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
                 )}

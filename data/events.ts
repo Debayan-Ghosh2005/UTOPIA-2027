@@ -23,9 +23,46 @@ export interface EventSubTrack {
   notes: string[];
 }
 
+export interface AuditionScheduleRow {
+  category: string;
+  date: string;
+}
+
+export interface EventRuleItem {
+  text: string;
+  subItems?: string[];
+}
+
 export interface EventCoordinator {
   name: string;
+  yearDepartment?: string;
   phone: string;
+}
+
+export interface EventPoster {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+export interface FlightOfFeetPart {
+  id: "solo-duo" | "group-dance";
+  partLabel: string;
+  title: string;
+  categoryType: "Competitive" | "Non-Competitive";
+  poster: EventPoster;
+  descriptionParagraphs: string[];
+  competitionCategories?: string[];
+  auditionSchedule: AuditionScheduleRow[];
+  time: string;
+  venue: string;
+  rules: EventRuleItem[];
+  importantInfo: string[];
+  verifiedRegistrationUrl?: string;
+  registrationButtonLabel?: string;
+  rulesUrl?: string;
+  whatsappUrl?: string;
+  pendingLinksNote?: string;
 }
 
 export interface EventItem {
@@ -58,6 +95,180 @@ export interface EventItem {
   image: string;
   isTBA?: boolean;
 }
+
+export const FLIGHT_OF_FEET_POSTERS: EventPoster[] = [
+  {
+    src: "/images/events/dance-solo-duo-audition.jpg",
+    alt: "UTOPIA 2K27 Solo & Duo Dance Audition Official Poster",
+    label: "Solo & Duo Dance",
+  },
+  {
+    src: "/images/events/dance-group-audition.jpg",
+    alt: "UTOPIA 2K27 Group Dance Audition Official Poster",
+    label: "Group Dance",
+  },
+];
+
+export const FLIGHT_OF_FEET_PARTS: FlightOfFeetPart[] = [
+  {
+    id: "solo-duo",
+    partLabel: "Part 1",
+    title: "Solo & Duo Dance Competition",
+    categoryType: "Competitive",
+    poster: FLIGHT_OF_FEET_POSTERS[0],
+    descriptionParagraphs: [
+      "Got the rhythm, the moves, and the confidence to own the spotlight?",
+      "Flight of Feet brings you an opportunity to showcase your individual talent or dance chemistry with a partner. Whether you prefer performing solo or synchronizing your moves with someone special, step forward and let your performance speak.",
+    ],
+    competitionCategories: ["Solo Dance", "Duo Dance"],
+    auditionSchedule: [
+      { category: "B.Tech 1st & 2nd Year, MBA, BBA, BVOC, M.Tech (1st Year)", date: "18 December 2026" },
+      { category: "B.Tech 3rd & 4th Year, MBA, BBA, BVOC, M.Tech (Final Year)", date: "21 December 2026" },
+    ],
+    time: "1:40 PM onwards",
+    venue: "C-Block, Room C-401",
+    rules: [
+      { text: "Participants must register in advance through the official registration form." },
+      { text: "The competition consists of two categories: Solo and Duo." },
+      {
+        text: "Selection criteria:",
+        subItems: [
+          "Solo: One participant from 1st Year and one participant from 2nd Year will be selected. More than one participant may be selected from 3rd & 4th Year.",
+          "Duo: One duo from 1st Year and one duo from 2nd Year will be selected. More than one duo may be selected from 3rd & 4th Year.",
+        ],
+      },
+      { text: "Participants must prepare a dance routine of approximately one minute for the audition." },
+      { text: "All dance styles and genres are welcome." },
+      { text: "Participants must arrange and bring their own music." },
+      { text: "Participants registering for the Solo category cannot participate in the Duo category." },
+      { text: "Participants must arrive on time and be ready for their allotted audition." },
+    ],
+    importantInfo: [
+      "Participation will only be considered after successful registration.",
+      "The choreographer may select talented participants for the Official Dance Team based on their skills, performance, and potential.",
+      "Final selections will be made by the choreographer and the Dance Committee.",
+    ],
+    verifiedRegistrationUrl: "https://shorturl.at/sPVua",
+    registrationButtonLabel: "Register for Solo & Duo",
+    rulesUrl: "https://shorturl.at/a85Jp",
+    whatsappUrl: "https://shorturl.at/83zKO",
+  },
+  {
+    id: "group-dance",
+    partLabel: "Part 2",
+    title: "Group Dance Performance",
+    categoryType: "Non-Competitive",
+    poster: FLIGHT_OF_FEET_POSTERS[1],
+    descriptionParagraphs: [
+      "More people, more moves, more madness!",
+      "Bring your squad together and take over the stage with your energy, coordination, creativity, and chemistry.",
+      "The Group Dance Performance is an opportunity for dance groups to showcase their collective talent at UTOPIA 2K27.",
+      "Get your crew together, choose your beats, prepare your choreography, and make the audience groove!",
+    ],
+    auditionSchedule: [
+      { category: "B.Tech 1st & 2nd Year, MBA, BBA, BVOC, M.Tech (1st Year)", date: "18 December 2026" },
+      { category: "B.Tech 3rd & 4th Year, MBA, BBA, BVOC, M.Tech (Final Year)", date: "21 December 2026" },
+    ],
+    time: "1:40 PM onwards",
+    venue: "C-Block, Room C-401",
+    rules: [
+      { text: "Participants must register in advance through the official registration form." },
+      {
+        text: "Only ONE representative from each group should fill out the registration form on behalf of the entire group. Individual group members do not need to submit separate forms.",
+      },
+      {
+        text: "Only group performances are allowed. Solo performances will not be entertained in this category.",
+      },
+      { text: "Each group must prepare a dance routine of approximately one minute for the audition." },
+      {
+        text: "Every member of the group must be present during the audition. The entire group must perform together. Individual auditions will not be entertained.",
+      },
+      {
+        text: "Selection criteria:",
+        subItems: [
+          "1st Year: One group will be selected.",
+          "2nd Year: One group will be selected.",
+          "3rd & 4th Year: More than one group may be selected.",
+        ],
+      },
+      { text: "All dance styles and genres are welcome." },
+      { text: "Each group must arrange and bring their own music." },
+      { text: "All group members must arrive on time and be ready to perform." },
+    ],
+    importantInfo: [
+      "Participation will only be considered after successful registration.",
+      "Selection will be based on overall group performance, coordination, creativity, and stage presence.",
+      "Selected groups will get the opportunity to perform at the Cultural Fest.",
+    ],
+    verifiedRegistrationUrl: "https://forms.gle/mV1o3ivLhKTKnata9",
+    registrationButtonLabel: "Register for Group Dance",
+    rulesUrl: "https://shorturl.at/OKeHH",
+    whatsappUrl: "https://shorturl.at/83zKO",
+  },
+];
+
+export const FLIGHT_OF_FEET_COORDINATORS: EventCoordinator[] = [
+  { name: "Debi Naskar", yearDepartment: "4th Year, IT", phone: "+91 8100030287" },
+  { name: "Kaushani Chandra", yearDepartment: "4th Year, IT", phone: "+91 8240362076" },
+  { name: "Srijanee Manna", yearDepartment: "4th Year, ECE", phone: "+91 9903990490" },
+];
+
+export interface LAllureDetails {
+  title: string;
+  subtitle: string;
+  categoryType: "Competitive";
+  intro: string;
+  eligibility: string;
+  poster: EventPoster;
+  auditionInfo: {
+    date: string;
+    time: string;
+    venue: string;
+  };
+  rules: string[];
+  registrationUrl: string;
+  rulesUrl: string;
+  closingNote: string;
+  coordinators: EventCoordinator[];
+}
+
+export const L_ALLURE_DETAILS: LAllureDetails = {
+  title: "L'ALLURE",
+  subtitle: "Fashion Show Auditions",
+  categoryType: "Competitive",
+  intro:
+    "Calling all fashion enthusiasts! The runway awaits! Showcase your confidence, creativity, personality, and unique style at L'ALLURE, the Fashion Show of UTOPIA 2K27.",
+  eligibility: "Open for Students of MCKV Institute of Engineering.",
+  poster: {
+    src: "/images/events/l-allure-audition.jpg",
+    alt: "L'ALLURE — UTOPIA 2K27 Fashion Show Auditions Official Poster",
+    label: "Fashion Show Auditions Poster",
+  },
+  auditionInfo: {
+    date: "17th & 22nd December",
+    time: "On-Campus Auditions",
+    venue: "MCKV Institute of Engineering",
+  },
+  rules: [
+    "All participants must register through the official Google Form.",
+    "Report at the venue at least 15 minutes before the audition.",
+    "Wear comfortable and presentable attire suitable for a ramp walk.",
+    "Bring your own outfit, appropriate footwear, and accessories.",
+    "Each participant will get a short ramp walk to showcase confidence and stage presence.",
+    "The judges' and coordinators' decisions will be final.",
+    "Shortlisted participants must attend rehearsals before the final event.",
+    "Participants must join the official WhatsApp group for updates.",
+    "Misconduct or indiscipline may lead to disqualification.",
+  ],
+  registrationUrl: "https://forms.gle/RcJz359GKnUGyZGU9",
+  rulesUrl:
+    "https://drive.google.com/file/d/1RcZ2HcW9-ouYW8W-Mvm8AyeLM6L99GRE/view?usp=drivesdk",
+  closingNote: "Bring your style, confidence, and attitude. Own the runway!",
+  coordinators: [
+    { name: "Ritika Barui", yearDepartment: "Fashion Show Coordinator", phone: "+91 78902 52582" },
+    { name: "Ayush Samanta", yearDepartment: "Fashion Show Coordinator", phone: "+91 70034 59443" },
+  ],
+};
 
 export const EVENT_CATEGORIES: Array<"All" | EventCategory> = [
   "All",
@@ -101,39 +312,27 @@ export const EVENTS_DATA: EventItem[] = [
     slug: "flight-of-feet",
     serial: "#02",
     title: "DANCE · FLIGHT OF FEET",
-    subtitle: "Group, Solo & Duo Dance Auditions",
+    subtitle: "Solo & Duo Dance · Group Dance",
     category: "Dance Competition",
     dayTrack: "day-1",
     tagline:
-      "One unified Dance stage for both Group Dance Squads and Flight of Feet (Solo & Duo) — bring your rhythm, chemistry, and choreography to UTOPIA 2K27.",
+      "One unified Dance stage for both Competitive Solo & Duo Dance (Flight of Feet) and Group Dance Performance at UTOPIA 2K27.",
     description:
-      "The Dance Committee of UTOPIA 2K27 invites enthusiastic dancers across MCKVIE to audition for both the Group Dance Performance and Flight of Feet (Solo & Duo). Participation is considered strictly after successful registration through the respective official form. Selected performers may also be chosen by the choreographer and Dance Committee for the Official Dance Team.",
+      "The Dance Committee of UTOPIA 2K27 invites enthusiastic dancers across MCKVIE to audition for both the Group Dance Performance and Flight of Feet (Solo & Duo). Participation is considered strictly after successful registration through the respective official form.",
     rules: [
-      "Participation will only be considered after successful registration through the attached official form (Group Dance or Solo & Duo).",
-      "BTECH 1st & 2nd Year, MBA, BBA, BVOC, MTECH (1st year) Auditions: 18th December · 1:40 PM onwards at C-Block (Room C-401).",
-      "BTECH 3rd & 4th Year, MBA, BBA, BVOC, MTECH (Final year) Auditions: 21st December · 1:40 PM onwards at C-Block (Room C-401).",
-      "The choreographer may select talented participants from the competition for the Official Dance Team based on skills, performance, and potential.",
-      "The choreographer and the Dance Committee will make final selections.",
+      "Divided into Part 1: Solo & Duo Dance Competition (Competitive) and Part 2: Group Dance Performance (Non-Competitive).",
+      "B.Tech 1st & 2nd Year, MBA, BBA, BVOC, M.Tech (1st Year): 18 December · 1:40 PM onwards at C-Block, Room C-401.",
+      "B.Tech 3rd & 4th Year, MBA, BBA, BVOC, M.Tech (Final Year): 21 December · 1:40 PM onwards at C-Block, Room C-401.",
     ],
     prizePool: "Main Stage Selection",
-    teamSize: "Solo, Duo & Group Squads",
-    dateLabel: "18th & 21st December Auditions",
+    teamSize: "Solo, Duo & Group",
+    dateLabel: "Auditions: 18 & 21 Dec",
     timeLabel: "1:40 PM onwards",
-    venue: "C-Block (Room C-401)",
-    auditionDates: [
-      "BTECH 1st & 2nd Year, MBA, BBA, BVOC, MTECH (1st year): 18th December",
-      "BTECH 3rd & 4th Year, MBA, BBA, BVOC, MTECH (Final year): 21st December",
-    ],
-    auditionTime: "1:40 PM onwards",
-    auditionVenue: "C-Block (Room C-401)",
-    registrationUrl: "https://forms.gle/mV1o3ivLhKTKnata9",
+    venue: "C-Block, Room C-401",
+    registrationUrl: "/events/flight-of-feet",
     rulesUrl: "https://shorturl.at/OKeHH",
     whatsappUrl: "https://shorturl.at/83zKO",
-    coordinators: [
-      { name: "Debi Naskar", phone: "+91 8100030287" },
-      { name: "Kaushani Chandra", phone: "+91 8240362076" },
-      { name: "Srijanee Manna", phone: "+91 9903990490" },
-    ],
+    coordinators: FLIGHT_OF_FEET_COORDINATORS,
     subEvents: [
       {
         id: "group-dance",
@@ -174,36 +373,23 @@ export const EVENTS_DATA: EventItem[] = [
     slug: "l-allure",
     serial: "#03",
     title: "L'ALLURE",
-    subtitle: "Fashion Show Auditions",
+    subtitle: "Fashion Show Auditions · Competitive",
     category: "Fashion Show",
     dayTrack: "day-1",
     tagline:
-      "Calling all fashion enthusiasts — step onto the runway, express your style, confidence, creativity, and individuality at UTOPIA 2K27.",
+      "Calling all fashion enthusiasts! Showcase your confidence, creativity, personality, and unique style at L'ALLURE, the Fashion Show of UTOPIA 2K27.",
     description:
-      "L'ALLURE — UTOPIA 2K27 Fashion Show Auditions, presented by MCKV Institute of Engineering. Whether it is your confidence, creativity, personality, or passion for fashion, this is your chance to own the spotlight and prove that the runway belongs to you.",
-    rules: [
-      "Open for Students of MCKV Institute of Engineering.",
-      "What to bring: Comfortable and presentable attire suitable for a ramp walk.",
-      "Carry your own outfit, appropriate footwear, and accessories.",
-      "Showtime focuses on confidence, creativity, personality, walk, and stage individuality.",
-    ],
-    prizePool: "Main Stage Runway Showcase",
-    teamSize: "Individual Auditions · MCKVIE",
-    dateLabel: "17th & 22nd December Auditions",
-    timeLabel: "Auditions · 17th & 22nd Dec",
+      "Showcase your confidence, creativity, personality, and unique style at L'ALLURE, the Fashion Show of UTOPIA 2K27. Open for Students of MCKV Institute of Engineering.",
+    rules: L_ALLURE_DETAILS.rules,
+    prizePool: "Competitive Runway",
+    teamSize: "All MCKVIE Students",
+    dateLabel: "Auditions: 17th & 22nd Dec",
+    timeLabel: "17th & 22nd December",
     venue: "MCKV Institute of Engineering",
-    auditionDates: [
-      "17th & 22nd December — L'Allure Fashion Show Auditions",
-      "Open for Students of MCKV Institute of Engineering",
-    ],
-    auditionVenue: "MCKV Institute of Engineering",
     registrationUrl: "https://forms.gle/RcJz359GKnUGyZGU9",
     rulesUrl:
       "https://drive.google.com/file/d/1RcZ2HcW9-ouYW8W-Mvm8AyeLM6L99GRE/view?usp=drivesdk",
-    coordinators: [
-      { name: "Ritika Barui", phone: "+91 78902 52582" },
-      { name: "Ayush Samanta", phone: "+91 70034 59443" },
-    ],
+    coordinators: L_ALLURE_DETAILS.coordinators,
     featured: true,
     image: "/images/events/l-allure-audition.jpg",
   },
