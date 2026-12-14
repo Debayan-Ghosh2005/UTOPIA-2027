@@ -10,6 +10,24 @@ export type EventCategory =
 
 export type EventDayTrack = "day-1" | "day-2" | "offstage";
 
+export interface EventSubTrack {
+  id: string;
+  title: string;
+  badge: string;
+  poster: string;
+  registrationLabel: string;
+  registrationUrl: string;
+  rulesLabel: string;
+  rulesUrl: string;
+  whatsappUrl?: string;
+  notes: string[];
+}
+
+export interface EventCoordinator {
+  name: string;
+  phone: string;
+}
+
 export interface EventItem {
   id: string;
   slug: string;
@@ -29,6 +47,13 @@ export interface EventItem {
   timeLabel: string;
   venue: string;
   registrationUrl: string;
+  rulesUrl?: string;
+  whatsappUrl?: string;
+  auditionDates?: string[];
+  auditionTime?: string;
+  auditionVenue?: string;
+  coordinators?: EventCoordinator[];
+  subEvents?: EventSubTrack[];
   featured: boolean;
   image: string;
   isTBA?: boolean;
@@ -69,53 +94,118 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Main Stage · MCKV Institute of Engineering",
     registrationUrl: "/revealing-soon",
     featured: true,
-    image: "/images/art/baithak-dusk.jpg",
+    image: "/gallery/12.svg",
   },
   {
     id: "ev-on-2",
     slug: "flight-of-feet",
     serial: "#02",
-    title: "FLIGHT OF FEET",
-    subtitle: "Dance Competition",
+    title: "DANCE · FLIGHT OF FEET",
+    subtitle: "Group, Solo & Duo Dance Auditions",
     category: "Dance Competition",
     dayTrack: "day-1",
-    tagline: "A celebration of rhythm, movement, choreography, and dance talent.",
+    tagline:
+      "One unified Dance stage for both Group Dance Squads and Flight of Feet (Solo & Duo) — bring your rhythm, chemistry, and choreography to UTOPIA 2K27.",
     description:
-      "A celebration of rhythm, movement, choreography, and dance talent.",
+      "The Dance Committee of UTOPIA 2K27 invites enthusiastic dancers across MCKVIE to audition for both the Group Dance Performance and Flight of Feet (Solo & Duo). Participation is considered strictly after successful registration through the respective official form. Selected performers may also be chosen by the choreographer and Dance Committee for the Official Dance Team.",
     rules: [
-      "Detailed rules, judging criteria, and registration guidelines will be announced soon.",
+      "Participation will only be considered after successful registration through the attached official form (Group Dance or Solo & Duo).",
+      "BTECH 1st & 2nd Year, MBA, BBA, BVOC, MTECH (1st year) Auditions: 18th December · 1:40 PM onwards at C-Block (Room C-401).",
+      "BTECH 3rd & 4th Year, MBA, BBA, BVOC, MTECH (Final year) Auditions: 21st December · 1:40 PM onwards at C-Block (Room C-401).",
+      "The choreographer may select talented participants from the competition for the Official Dance Team based on skills, performance, and potential.",
+      "The choreographer and the Dance Committee will make final selections.",
     ],
-    prizePool: "Announcing Soon",
-    teamSize: "Announcing Soon",
-    dateLabel: "29 – 30 January 2027",
-    timeLabel: "Announcing Soon",
-    venue: "Main Stage · MCKV Institute of Engineering",
-    registrationUrl: "/revealing-soon",
+    prizePool: "Main Stage Selection",
+    teamSize: "Solo, Duo & Group Squads",
+    dateLabel: "18th & 21st December Auditions",
+    timeLabel: "1:40 PM onwards",
+    venue: "C-Block (Room C-401)",
+    auditionDates: [
+      "BTECH 1st & 2nd Year, MBA, BBA, BVOC, MTECH (1st year): 18th December",
+      "BTECH 3rd & 4th Year, MBA, BBA, BVOC, MTECH (Final year): 21st December",
+    ],
+    auditionTime: "1:40 PM onwards",
+    auditionVenue: "C-Block (Room C-401)",
+    registrationUrl: "https://forms.gle/mV1o3ivLhKTKnata9",
+    rulesUrl: "https://shorturl.at/OKeHH",
+    whatsappUrl: "https://shorturl.at/83zKO",
+    coordinators: [
+      { name: "Debi Naskar", phone: "+91 8100030287" },
+      { name: "Kaushani Chandra", phone: "+91 8240362076" },
+      { name: "Srijanee Manna", phone: "+91 9903990490" },
+    ],
+    subEvents: [
+      {
+        id: "group-dance",
+        title: "Group Dance Audition",
+        badge: "Squad · Crew",
+        poster: "/images/events/dance-group-audition.jpg",
+        registrationLabel: "Register for Group Dance",
+        registrationUrl: "https://forms.gle/mV1o3ivLhKTKnata9",
+        rulesLabel: "Group Dance Rules",
+        rulesUrl: "https://shorturl.at/OKeHH",
+        whatsappUrl: "https://shorturl.at/83zKO",
+        notes: [
+          "Gather your squad, sync your steps, and showcase group chemistry on stage.",
+          "Open for MCKVIE 1st–4th Year BTECH, MBA, BBA, BVOC & MTECH squads.",
+        ],
+      },
+      {
+        id: "solo-duo-dance",
+        title: "Flight of Feet (Solo & Duo)",
+        badge: "Solo · Duo",
+        poster: "/images/events/dance-solo-duo-audition.jpg",
+        registrationLabel: "Register for Solo & Duo",
+        registrationUrl: "https://shorturl.at/sPVua",
+        rulesLabel: "Solo & Duo Rules",
+        rulesUrl: "https://shorturl.at/a85Jp",
+        whatsappUrl: "https://shorturl.at/83zKO",
+        notes: [
+          "Own the stage solo or dance in sync with your partner in Flight of Feet.",
+          "Official registration via Flight of Feet Solo & Duo form.",
+        ],
+      },
+    ],
     featured: true,
-    image: "/images/art/dance-nritya.jpg",
+    image: "/images/events/dance-group-audition.jpg",
   },
   {
     id: "ev-on-3",
     slug: "l-allure",
     serial: "#03",
     title: "L'ALLURE",
-    subtitle: "Fashion Show",
+    subtitle: "Fashion Show Auditions",
     category: "Fashion Show",
     dayTrack: "day-1",
-    tagline: "A fashion showcase celebrating style, confidence, creativity, and individuality.",
+    tagline:
+      "Calling all fashion enthusiasts — step onto the runway, express your style, confidence, creativity, and individuality at UTOPIA 2K27.",
     description:
-      "A fashion showcase celebrating style, confidence, creativity, and individuality.",
+      "L'ALLURE — UTOPIA 2K27 Fashion Show Auditions, presented by MCKV Institute of Engineering. Whether it is your confidence, creativity, personality, or passion for fashion, this is your chance to own the spotlight and prove that the runway belongs to you.",
     rules: [
-      "Detailed rules, judging criteria, and registration guidelines will be announced soon.",
+      "Open for Students of MCKV Institute of Engineering.",
+      "What to bring: Comfortable and presentable attire suitable for a ramp walk.",
+      "Carry your own outfit, appropriate footwear, and accessories.",
+      "Showtime focuses on confidence, creativity, personality, walk, and stage individuality.",
     ],
-    prizePool: "Announcing Soon",
-    teamSize: "Announcing Soon",
-    dateLabel: "29 – 30 January 2027",
-    timeLabel: "Announcing Soon",
-    venue: "Main Stage · MCKV Institute of Engineering",
-    registrationUrl: "/revealing-soon",
+    prizePool: "Main Stage Runway Showcase",
+    teamSize: "Individual Auditions · MCKVIE",
+    dateLabel: "17th & 22nd December Auditions",
+    timeLabel: "Auditions · 17th & 22nd Dec",
+    venue: "MCKV Institute of Engineering",
+    auditionDates: [
+      "17th & 22nd December — L'Allure Fashion Show Auditions",
+      "Open for Students of MCKV Institute of Engineering",
+    ],
+    auditionVenue: "MCKV Institute of Engineering",
+    registrationUrl: "https://forms.gle/RcJz359GKnUGyZGU9",
+    rulesUrl:
+      "https://drive.google.com/file/d/1RcZ2HcW9-ouYW8W-Mvm8AyeLM6L99GRE/view?usp=drivesdk",
+    coordinators: [
+      { name: "Ritika Barui", phone: "+91 78902 52582" },
+      { name: "Ayush Samanta", phone: "+91 70034 59443" },
+    ],
     featured: true,
-    image: "/images/art/fashion-vastra.jpg",
+    image: "/images/events/l-allure-audition.jpg",
   },
   {
     id: "ev-on-4",
@@ -138,7 +228,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Main Stage · MCKV Institute of Engineering",
     registrationUrl: "/revealing-soon",
     featured: false,
-    image: "/images/art/music-alaap.jpg",
+    image: "/gallery/1.svg",
   },
 
   // ======================== LIVE PERFORMANCES (3 ATTRACTIONS) ========================
@@ -163,7 +253,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "MCKV Institute of Engineering, Liluah, Howrah",
     registrationUrl: "/revealing-soon",
     featured: true,
-    image: "/images/art/music-alaap.jpg",
+    image: "/gallery/11.svg",
     isTBA: true,
   },
   {
@@ -187,7 +277,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "MCKV Institute of Engineering, Liluah, Howrah",
     registrationUrl: "/revealing-soon",
     featured: false,
-    image: "/images/art/hero-courtyard.jpg",
+    image: "/gallery/10.svg",
     isTBA: true,
   },
   {
@@ -211,7 +301,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "MCKV Institute of Engineering, Liluah, Howrah",
     registrationUrl: "/revealing-soon",
     featured: false,
-    image: "/images/art/sponsor-stage.jpg",
+    image: "/gallery/8.svg",
     isTBA: true,
   },
 
@@ -237,7 +327,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "MCKV Institute of Engineering, Liluah, Howrah",
     registrationUrl: "/revealing-soon",
     featured: false,
-    image: "/images/art/gallery-craft.jpg",
+    image: "/gallery/29.svg",
   },
   {
     id: "ev-off-2",
@@ -260,7 +350,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "MCKV Institute of Engineering, Liluah, Howrah",
     registrationUrl: "/revealing-soon",
     featured: false,
-    image: "/images/art/gallery-theatre.jpg",
+    image: "/gallery/25.svg",
   },
   {
     id: "ev-off-3",
@@ -283,6 +373,6 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "MCKV Institute of Engineering, Liluah, Howrah",
     registrationUrl: "/revealing-soon",
     featured: false,
-    image: "/images/art/gallery-crowd.jpg",
+    image: "/gallery/30.svg",
   },
 ];

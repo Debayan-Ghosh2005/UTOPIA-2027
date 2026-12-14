@@ -6,7 +6,10 @@ import {
   ArrowUpRight,
   Calendar,
   CheckCircle2,
+  FileText,
   MapPin,
+  MessageCircle,
+  Phone,
   Ticket,
   Trophy,
   Users,
@@ -105,6 +108,90 @@ export default async function EventDetailPage({ params }: PageProps) {
               </p>
             </div>
 
+            {event.subEvents && event.subEvents.length > 0 && (
+              <div className="space-y-5">
+                <h2 className="font-display text-2xl font-bold text-ink">
+                  Tracks &amp; Official Audition Posters
+                </h2>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  {event.subEvents.map((sub) => (
+                    <article
+                      key={sub.id}
+                      className="flex flex-col justify-between overflow-hidden rounded-3xl border border-ink/15 bg-surface-elevated shadow-elev-2"
+                    >
+                      <div>
+                        <div className="relative aspect-square w-full overflow-hidden bg-[#161110]">
+                          <Image
+                            src={sub.poster}
+                            alt={`${sub.title} official poster`}
+                            fill
+                            sizes="(max-width: 640px) 100vw, 420px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="space-y-2 p-5">
+                          <span className="inline-block rounded-full bg-accent/12 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-accent">
+                            {sub.badge}
+                          </span>
+                          <h3 className="font-display text-xl font-bold text-ink">
+                            {sub.title}
+                          </h3>
+                          <ul className="space-y-1.5 text-xs leading-relaxed text-ink-muted">
+                            {sub.notes.map((note) => (
+                              <li key={note}>• {note}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col gap-2 border-t border-ink/10 p-5 pt-4">
+                        <Button
+                          href={sub.registrationUrl}
+                          external
+                          variant="primary"
+                          size="md"
+                          className="w-full !rounded-full !border-0 !bg-accent !text-[#fcf6ea] hover:!bg-highlight hover:!text-[#07090f]"
+                        >
+                          {sub.registrationLabel}
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </Button>
+                        <Button
+                          href={sub.rulesUrl}
+                          external
+                          variant="outline"
+                          size="sm"
+                          className="w-full !rounded-full"
+                        >
+                          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                          {sub.rulesLabel}
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {event.auditionDates && event.auditionDates.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="font-display text-2xl font-bold text-ink">Audition Schedule</h2>
+                <div className="space-y-3 rounded-3xl border border-ink/15 bg-surface-elevated p-6">
+                  {event.auditionDates.map((line) => (
+                    <p key={line} className="flex items-start gap-2.5 text-sm font-medium text-ink">
+                      <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                      <span>{line}</span>
+                    </p>
+                  ))}
+                  {event.auditionTime && (
+                    <p className="text-xs font-mono uppercase tracking-wider text-ink-muted">
+                      Time: {event.auditionTime} · Venue: {event.auditionVenue ?? event.venue}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+
             <div className="space-y-4">
               <h2 className="font-display text-2xl font-bold text-ink">Rules &amp; Guidelines</h2>
               <ul className="space-y-3 rounded-3xl border border-ink/15 bg-surface-elevated p-6">
@@ -116,6 +203,31 @@ export default async function EventDetailPage({ params }: PageProps) {
                 ))}
               </ul>
             </div>
+
+            {event.coordinators && event.coordinators.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="font-display text-2xl font-bold text-ink">
+                  Contact Student Coordinators
+                </h2>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {event.coordinators.map((coord) => (
+                    <a
+                      key={coord.phone}
+                      href={`tel:${coord.phone.replace(/\s+/g, "")}`}
+                      className="flex flex-col gap-1 rounded-2xl border border-ink/15 bg-surface-elevated p-4 transition-colors hover:border-accent"
+                    >
+                      <span className="font-display text-sm font-bold text-ink">
+                        {coord.name}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-accent">
+                        <Phone className="h-3 w-3" aria-hidden="true" />
+                        {coord.phone}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {event.isTBA && (
               <TBA
@@ -170,16 +282,65 @@ export default async function EventDetailPage({ params }: PageProps) {
               </div>
 
               <div className="space-y-3 border-t border-[#fcf6ea]/15 pt-5">
-                <Button
-                  href={event.registrationUrl}
-                  external
-                  variant="primary"
-                  size="lg"
-                  className="w-full !rounded-full !border-0 !bg-accent !text-[#fcf6ea] hover:!bg-highlight hover:!text-[#07090f]"
-                >
-                  Register Team
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
+                {event.subEvents && event.subEvents.length > 0 ? (
+                  event.subEvents.map((sub, idx) => (
+                    <Button
+                      key={sub.id}
+                      href={sub.registrationUrl}
+                      external
+                      variant={idx === 0 ? "primary" : "secondary"}
+                      size="lg"
+                      className={
+                        idx === 0
+                          ? "w-full !rounded-full !border-0 !bg-accent !text-[#fcf6ea] hover:!bg-highlight hover:!text-[#07090f]"
+                          : "w-full !rounded-full !border !border-highlight/60 !bg-highlight/15 !text-highlight hover:!bg-highlight hover:!text-[#07090f]"
+                      }
+                    >
+                      {sub.registrationLabel}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  ))
+                ) : (
+                  <Button
+                    href={event.registrationUrl}
+                    external
+                    variant="primary"
+                    size="lg"
+                    className="w-full !rounded-full !border-0 !bg-accent !text-[#fcf6ea] hover:!bg-highlight hover:!text-[#07090f]"
+                  >
+                    Register Team
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                )}
+
+                {event.rulesUrl && (
+                  <Button
+                    href={event.rulesUrl}
+                    external
+                    variant="outline"
+                    size="md"
+                    className="w-full !rounded-full !border-[#fcf6ea]/25 !bg-[#fcf6ea]/5 !text-[#fcf6ea] hover:!border-highlight hover:!text-highlight"
+                  >
+                    <FileText className="h-4 w-4" aria-hidden="true" />
+                    Official Rules &amp; Guidelines
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Button>
+                )}
+
+                {event.whatsappUrl && (
+                  <Button
+                    href={event.whatsappUrl}
+                    external
+                    variant="outline"
+                    size="md"
+                    className="w-full !rounded-full !border-emerald-400/40 !bg-emerald-500/10 !text-emerald-300 hover:!bg-emerald-400 hover:!text-[#07090f]"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    Join Audition WhatsApp Group
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Button>
+                )}
+
                 <Button
                   href="/schedule"
                   variant="outline"

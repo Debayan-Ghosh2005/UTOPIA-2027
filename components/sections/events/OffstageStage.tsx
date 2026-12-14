@@ -39,7 +39,7 @@ export function OffstageStage({
   return (
     <div className="bg-[#08090d] text-[#fcf6ea]">
       {/* Floating Top Bar matching Day 1 & Day 2 */}
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-24 sm:px-8 sm:pt-28">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-28 sm:px-8 sm:pt-32 lg:pt-28">
         <button
           type="button"
           onClick={() => onSwitchView("choose")}

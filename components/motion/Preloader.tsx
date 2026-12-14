@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { Logo } from "@/components/brand/Logo";
 import { useMotionSystem } from "@/components/motion/MotionProvider";
 import { useSkin } from "@/components/skins/SkinProvider";
+import { BRAND_ASSETS } from "@/data/brand";
 import { SITE_CONFIG } from "@/data/site";
 import { beatClock, NAMED_EASINGS, strokeDraw, useDeviceCapabilities } from "@/lib/motion";
 
@@ -101,7 +103,7 @@ export function Preloader() {
       return;
     }
 
-    const loadDur = tier === "desktop" ? 0.32 : 0.16;
+    const loadDur = tier === "desktop" ? 0.85 : 0.35;
     const strokePaths = overlay.querySelectorAll<SVGGeometryElement>(".preloader-draw");
     const drawTween = strokeDraw(strokePaths, {
       duration: loadDur * 0.85,
@@ -216,29 +218,34 @@ export function Preloader() {
         </button>
       </div>
 
-      {/* Centered Threshold Reticle + Audio Opt-In */}
+      {/* Centered Threshold Reticle + Official Approved Flame Logo */}
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center justify-center px-6 text-center">
-        <div className="relative flex h-44 w-44 items-center justify-center sm:h-56 sm:w-56">
+        <div className="relative flex h-48 w-48 items-center justify-center sm:h-60 sm:w-60">
           <div className="absolute inset-0 rounded-full border border-[#fcf6ea]/15" />
           <InteractiveRing
             className="h-full w-full text-highlight/80"
             drawClass="preloader-draw"
           />
-          <div ref={sealRef} className="absolute flex flex-col items-center justify-center gap-1">
-            <span className="font-display text-5xl font-bold leading-none tracking-tight text-[#fcf6ea] tabular-nums-strict sm:text-6xl">
-              {String(count).padStart(3, "0")}
-            </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.26em] text-[#fcf6ea]/65">
-              29–30 Jan 2027 · MCKVIE
-            </span>
+          <div
+            ref={sealRef}
+            className="relative flex h-32 w-32 flex-col items-center justify-center overflow-hidden rounded-[1.75rem] border border-[#fcf6ea]/25 bg-[#2E2320] p-1.5 shadow-[0_22px_60px_rgba(228,61,37,0.35)] sm:h-40 sm:w-40"
+          >
+            <Image
+              src={BRAND_ASSETS.assets.officialLogoJpg}
+              alt="UTOPIA 2K27 Official Approved Logo"
+              width={160}
+              height={160}
+              priority
+              className="h-full w-full rounded-[1.35rem] object-contain"
+            />
           </div>
         </div>
 
-        <p className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] text-[#fcf6ea] sm:text-4xl">
+        <p className="mt-4 font-display text-3xl font-extrabold uppercase tracking-[-0.03em] text-[#fcf6ea] sm:text-4xl">
           {SITE_CONFIG.name}
         </p>
         <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.24em] text-highlight">
-          {skin.label} · {skin.motion.beatClock.bpm} BPM
+          Theme: {skin.label} · {String(count).padStart(3, "0")}%
         </p>
 
         <div className="mt-5 h-[2px] w-full max-w-xs overflow-hidden rounded-full bg-[#fcf6ea]/15">

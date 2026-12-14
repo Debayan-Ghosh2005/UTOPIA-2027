@@ -46,25 +46,103 @@ export function Logo({
       : "text-ink-muted";
 
   if (BRAND_ASSETS.isFinalLogo) {
-    const src =
-      variant === "monogram"
-        ? isInkSurface
-          ? BRAND_ASSETS.assets.markMonoSvg
-          : BRAND_ASSETS.assets.markColorSvg
-        : isInkSurface
-          ? BRAND_ASSETS.assets.logoMonoLightSvg
-          : BRAND_ASSETS.assets.logoColorSvg;
+    if (variant === "monogram") {
+      return (
+        <span
+          className={cn(
+            "relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-[#2E2320] p-0.5 shadow-sm select-none",
+            isInkSurface ? "border-[#FAF1E8]/25" : "border-[#2E2320]/30",
+            className
+          )}
+        >
+          <Image
+            src={BRAND_ASSETS.assets.officialLogoJpg}
+            alt={BRAND_ASSETS.placeholderAriaLabel}
+            width={40}
+            height={40}
+            className="h-full w-full rounded-lg object-cover object-center"
+            priority
+          />
+        </span>
+      );
+    }
+
+    if (variant === "wordmark") {
+      return (
+        <span
+          title={BRAND_ASSETS.placeholderAriaLabel}
+          className={cn("inline-flex items-center gap-2.5 select-none", className)}
+        >
+          <span
+            className={cn(
+              "relative inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-[#2E2320] p-[2px] shadow-sm sm:h-9 sm:w-9",
+              isInkSurface ? "border-[#FAF1E8]/20" : "border-[#2E2320]/25"
+            )}
+          >
+            <Image
+              src={BRAND_ASSETS.assets.officialLogoJpg}
+              alt={`${BRAND_ASSETS.wordmarkPrimary} ${BRAND_ASSETS.wordmarkYear} official emblem`}
+              width={36}
+              height={36}
+              className="h-full w-full rounded-md object-cover object-center"
+              priority
+            />
+          </span>
+          <span className="inline-flex items-baseline gap-1.5 font-display text-base font-extrabold leading-none tracking-[-0.03em] sm:text-xl">
+            <span className={primaryTextColor}>{BRAND_ASSETS.wordmarkPrimary}</span>
+            <span className={isAccentSurface ? "text-accent-ink" : "text-accent"}>
+              {BRAND_ASSETS.wordmarkYear}
+            </span>
+          </span>
+        </span>
+      );
+    }
 
     return (
-      <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-        <Image
-          src={src}
-          alt={`${BRAND_ASSETS.wordmarkPrimary} ${BRAND_ASSETS.wordmarkYear}`}
-          width={variant === "monogram" ? 40 : 148}
-          height={40}
-          className="h-9 w-auto object-contain"
-          priority={variant !== "compact"}
-        />
+      <span
+        title={BRAND_ASSETS.placeholderAriaLabel}
+        className={cn("inline-flex min-w-0 items-center gap-3 select-none", className)}
+      >
+        <span
+          className={cn(
+            "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-[#2E2320] p-0.5 shadow-sm",
+            variant === "compact" ? "h-10 w-10" : "h-11 w-11 sm:h-12 sm:w-12",
+            isInkSurface ? "border-[#FAF1E8]/25" : "border-[#2E2320]/25"
+          )}
+        >
+          <Image
+            src={BRAND_ASSETS.assets.officialLogoJpg}
+            alt={BRAND_ASSETS.placeholderAriaLabel}
+            width={48}
+            height={48}
+            className="h-full w-full rounded-lg object-cover object-center"
+            priority={variant !== "compact"}
+          />
+        </span>
+        <span className="flex min-w-0 flex-col leading-none">
+          <span
+            className={cn(
+              "truncate font-display font-extrabold tracking-[-0.02em]",
+              variant === "compact" ? "text-sm sm:text-base" : "text-base sm:text-lg",
+              primaryTextColor
+            )}
+          >
+            {BRAND_ASSETS.wordmarkPrimary}{" "}
+            <span className={isAccentSurface ? "text-accent-ink" : "text-accent"}>
+              {BRAND_ASSETS.wordmarkYear}
+            </span>
+          </span>
+          {subtitle && (
+            <span
+              className={cn(
+                "mt-0.5 truncate text-[10px] font-medium uppercase tracking-[0.11em]",
+                mutedTextColor
+              )}
+            >
+              {subtitle}
+            </span>
+          )}
+        </span>
       </span>
     );
   }

@@ -41,7 +41,7 @@ export const SITE_CONFIG = {
   mapsUrl: MCKVIE_MAPS_URL,
   collegeWebsiteUrl: "https://www.mckvie.edu.in/",
   isVenueTBA: false,
-  themeStatus: "MCKV Institute of Engineering · UTOPIA 2K27",
+  themeStatus: "Theme: Echoes of Euphoria · MCKV Institute of Engineering",
   brochureUrl: "/docs/utopia-2027-sponsor-brochure.pdf",
   contactEmail: "utopiaculturalfestmckvie@gmail.com",
   hostInstitute: "MCKV Institute of Engineering",
@@ -71,7 +71,7 @@ export const SITE_CONFIG = {
       genre: "One Musical Band · Identity Undisclosed (Announcing Soon)",
       stage: "Main Stage · MCKVIE Campus",
       time: "Announcing Soon",
-      image: "/images/art/hero-courtyard.jpg",
+      image: "/gallery/1.svg",
     },
     {
       night: "Day 02 · 30 Jan 2027 · Singer",
@@ -79,7 +79,7 @@ export const SITE_CONFIG = {
       genre: "One Guest Artist · Identity Undisclosed (Announcing Soon)",
       stage: "Main Stage · MCKVIE Campus",
       time: "Announcing Soon",
-      image: "/images/art/music-alaap.jpg",
+      image: "/gallery/11.svg",
     },
     {
       night: "Day 02 · 30 Jan 2027 · DJ",
@@ -87,7 +87,7 @@ export const SITE_CONFIG = {
       genre: "One DJ · Identity Undisclosed (Announcing Soon)",
       stage: "Main Stage · MCKVIE Campus",
       time: "Announcing Soon",
-      image: "/images/art/sponsor-stage.jpg",
+      image: "/gallery/8.svg",
     },
   ],
   stats: [
@@ -124,6 +124,7 @@ export const SITE_CONFIG = {
     { label: "Schedule", href: "/schedule" },
     { label: "Gallery", href: "/gallery" },
     { label: "Team", href: "/team" },
+    { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
   socials: [

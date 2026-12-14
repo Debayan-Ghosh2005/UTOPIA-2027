@@ -14,14 +14,14 @@ const MYSTERY_ATTRACTIONS = [
     id: "day-1-attraction",
     dayLabel: "Day 01 · 29 Jan 2027",
     title: "Artist Announcing Soon",
-    image: "/images/art/artist-day1-silhouette.jpg",
-    accentHex: "#d9381e",
+    image: "/gallery/3.svg",
+    accentHex: "#E43D25",
   },
   {
     id: "day-2-attraction",
     dayLabel: "Day 02 · 30 Jan 2027",
     title: "Artist Announcing Soon",
-    image: "/images/art/artist-day2-silhouette.jpg",
+    image: "/gallery/9.svg",
     accentHex: "#f5b841",
   },
 ] as const;
@@ -94,11 +94,22 @@ export function LineupReveal() {
             >
               <Image
                 src={item.image}
-                alt={`${item.dayLabel} artist silhouette`}
+                alt={`${item.dayLabel} artist spotlight`}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                className="object-cover object-center opacity-55 brightness-50 contrast-125 grayscale transition-transform duration-700 group-hover:scale-105"
               />
+              {/* Crisp Artist Silhouette Cutout Over Real Stage Lights */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 200 260"
+                className="pointer-events-none absolute bottom-0 left-1/2 h-[78%] w-auto -translate-x-1/2 text-[#070910] opacity-90 drop-shadow-[0_-12px_36px_rgba(245,184,65,0.28)]"
+              >
+                <path
+                  d="M100 28c14 0 24 11 24 26s-10 26-24 26-24-11-24-26 10-26 24-26zm-48 112c6-26 24-44 48-44s42 18 48 44l14 78c2 12-5 24-17 26-10 2-19-4-22-14l-10-40h-26l-10 40c-3 10-12 16-22 14-12-2-19-14-17-26l14-78z"
+                  fill="currentColor"
+                />
+              </svg>
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-hover:opacity-90"

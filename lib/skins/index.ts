@@ -6,7 +6,7 @@ import { retroReimaginedSkin } from "@/lib/skins/retroReimagined";
 import { symphonyOfDreamsSkin } from "@/lib/skins/symphonyOfDreams";
 import { traditionMeetsTomorrowSkin } from "@/lib/skins/traditionMeetsTomorrow";
 
-export const DEFAULT_SKIN_ID: ThemeSkinId = "tradition-meets-tomorrow";
+export const DEFAULT_SKIN_ID: ThemeSkinId = "echoes-of-euphoria";
 
 export const THEME_SKINS: Record<ThemeSkinId, ThemeSkin> = {
   "tradition-meets-tomorrow": traditionMeetsTomorrowSkin,

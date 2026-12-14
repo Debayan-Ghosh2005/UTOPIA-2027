@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
 type ShaderMode = "off" | "flare" | "prism" | "bend";
 
 const PRESET_IMAGES = [
-  { id: "courtyard", label: "Courtyard Twilight", src: "/images/art/hero-courtyard.jpg" },
-  { id: "nritya", label: "Nritya Silk", src: "/images/art/dance-nritya.jpg" },
-  { id: "alaap", label: "Alaap & Brass", src: "/images/art/music-alaap.jpg" },
-  { id: "stage", label: "Main Stage Pavilion", src: "/images/art/sponsor-stage.jpg" },
+  { id: "courtyard", label: "Courtyard Stage", src: "/gallery/2.svg" },
+  { id: "nritya", label: "Classical Mandala", src: "/gallery/14.svg" },
+  { id: "alaap", label: "Neon Guitarist", src: "/gallery/10.svg" },
+  { id: "stage", label: "Confetti Encore", src: "/gallery/7.svg" },
 ] as const;
 
 const SHADER_MODES: Array<{ id: ShaderMode; label: string; modeIndex: number; hint: string }> = [

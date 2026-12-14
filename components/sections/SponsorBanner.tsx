@@ -11,7 +11,7 @@ export function SponsorBanner() {
     <section className="relative overflow-hidden border-t border-[#fcf6ea]/15 bg-[#070910] py-20 text-[#fcf6ea]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Image
-          src="/images/art/sponsor-stage.jpg"
+          src="/gallery/6.svg"
           alt=""
           fill
           sizes="100vw"

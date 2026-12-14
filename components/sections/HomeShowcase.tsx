@@ -49,7 +49,7 @@ export function HomeShowcase() {
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <Image
-            src="/images/art/sponsor-stage.jpg"
+            src="/gallery/4.svg"
             alt=""
             fill
             sizes="100vw"

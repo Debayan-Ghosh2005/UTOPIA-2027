@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin, Plus } from "lucide-react";
 import { AboutActs } from "@/components/sections/AboutActs";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { TransitionLink } from "@/components/ui/TransitionLink";
@@ -16,19 +17,19 @@ const HERO_SLIDES = [
   {
     id: "transform",
     tagline: "Transform campus, keep the spirit.",
-    image: "/images/art/hero-courtyard.jpg",
+    image: "/gallery/29.svg",
     location: "Main Courtyard · Noon",
   },
   {
     id: "gather",
     tagline: "Celebrate rhythm rather than silence.",
-    image: "/images/art/baithak-dusk.jpg",
+    image: "/gallery/6.svg",
     location: "Amphitheatre Steps · Dusk",
   },
   {
     id: "ignite",
     tagline: "Gather where culture comes alive.",
-    image: "/images/art/dance-nritya.jpg",
+    image: "/gallery/2.svg",
     location: "Floodlit Main Stage · Night",
   },
 ] as const;
@@ -39,7 +40,7 @@ const FEATURED_STAGES = [
     title: "Movement & Silk",
     tag: "DANCE",
     location: "Amphitheatre",
-    image: "/images/art/dance-nritya.jpg",
+    image: "/images/events/dance-group-audition.jpg",
     href: "/events",
   },
   {
@@ -47,7 +48,7 @@ const FEATURED_STAGES = [
     title: "Electric Acoustics",
     tag: "MUSIC",
     location: "Main Stage",
-    image: "/images/art/music-alaap.jpg",
+    image: "/gallery/10.svg",
     href: "/events",
   },
   {
@@ -55,7 +56,7 @@ const FEATURED_STAGES = [
     title: "Handloom & Theatre",
     tag: "CRAFT & STAGE",
     location: "Courtyard Lawn",
-    image: "/images/art/gallery-craft.jpg",
+    image: "/gallery/14.svg",
     href: "/gallery",
   },
   {
@@ -63,7 +64,7 @@ const FEATURED_STAGES = [
     title: "Twilight Baithak",
     tag: "ACOUSTIC",
     location: "Stone Steps",
-    image: "/images/art/baithak-dusk.jpg",
+    image: "/gallery/12.svg",
     href: "/schedule",
   },
   {
@@ -71,7 +72,7 @@ const FEATURED_STAGES = [
     title: "Partner Pavilions",
     tag: "SPONSORS",
     location: "Central Plaza",
-    image: "/images/art/sponsor-stage.jpg",
+    image: "/gallery/4.svg",
     href: "/sponsors",
   },
 ] as const;
@@ -80,35 +81,35 @@ const DISCIPLINES = [
   {
     id: "dhol",
     title: "Dhol & Courtyard",
-    image: "/images/art/hero-courtyard.jpg",
+    image: "/gallery/29.svg",
     detail:
       "Hand-painted toran banners, brass ensembles, and dhol processions announce the opening morning across every campus walkway.",
   },
   {
     id: "baithak",
     title: "Acoustic Baithaks",
-    image: "/images/art/baithak-dusk.jpg",
+    image: "/gallery/12.svg",
     detail:
       "As afternoon turns golden, classical ragas, indie guitar sets, and spoken-word ensembles gather hundreds around warm lantern steps.",
   },
   {
     id: "cyphers",
     title: "Dance Battles & Cyphers",
-    image: "/images/art/dance-cypher.jpg",
+    image: "/gallery/20.svg",
     detail:
       "Visiting college crews face off under floodlights with high-voltage choreography and raw street cyphers.",
   },
   {
     id: "fashion",
     title: "Fashion & Stage Showcase",
-    image: "/images/art/fashion-vastra.jpg",
+    image: "/images/events/l-allure-audition.jpg",
     detail:
       "L'Allure brings fashion, style, confidence, creativity, and individuality to the UTOPIA 2K27 main stage.",
   },
   {
     id: "partners",
     title: "Brand Activations",
-    image: "/images/art/sponsor-stage.jpg",
+    image: "/gallery/7.svg",
     detail:
       "Curated sampling booths, stage integrations, and experiential installations connecting youth-first brands with the campus crowd.",
   },
@@ -144,7 +145,7 @@ const EDITORIAL_STORIES = [
     category: "STAGE",
     title: "Music, Dance & Live Band Energy",
     meta: "UTOPIA 2K27 · On-Stage Competitions",
-    image: "/images/art/gallery-craft.jpg",
+    image: "/gallery/1.svg",
     href: "/events",
   },
   {
@@ -152,16 +153,16 @@ const EDITORIAL_STORIES = [
     category: "FASHION",
     title: "L'Allure: Style, Creativity & Confidence",
     meta: "UTOPIA 2K27 · Fashion Show",
-    image: "/images/art/fashion-vastra.jpg",
-    href: "/events",
+    image: "/images/events/l-allure-audition.jpg",
+    href: "/events/l-allure",
   },
   {
     id: "story-3",
-    category: "THEATRE",
-    title: "Chalk-Ring Street Theatre in the Packed Quad",
-    meta: "2 min read · Open-Air Stages",
-    image: "/images/art/gallery-theatre.jpg",
-    href: "/schedule",
+    category: "DANCE",
+    title: "Flight of Feet & Group Choreography",
+    meta: "Dec 18 & 21 Auditions · C-Block Room C-401",
+    image: "/images/events/dance-solo-duo-audition.jpg",
+    href: "/events/flight-of-feet",
   },
 ] as const;
 
@@ -806,6 +807,32 @@ export function AboutExperience() {
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 8. FAQ SECTION ON ABOUT PAGE                                      */}
+      {/* ================================================================= */}
+      <section className="border-t border-[#141414]/15 bg-bg py-20 text-[#141414] sm:py-24">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-8 lg:px-12">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent">
+                Answers &amp; Guide
+              </p>
+              <h2 className="mt-1 font-display text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+                Frequently Asked Questions
+              </h2>
+            </div>
+            <TransitionLink
+              href="/faq"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-[#141414] transition-colors hover:text-accent"
+            >
+              View full FAQ page
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </TransitionLink>
+          </div>
+          <FaqAccordion surface="light" />
         </div>
       </section>
     </div>

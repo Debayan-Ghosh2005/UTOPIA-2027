@@ -22,8 +22,8 @@ const LETTER_CONFIGS: LetterConfig[] = [
   {
     id: "letter-s",
     label: "S",
-    frontSrc: "/images/art/dance-nritya.jpg",
-    backSrc: "/images/art/fashion-vastra.jpg",
+    frontSrc: "/gallery/14.svg",
+    backSrc: "/images/events/l-allure-audition.jpg",
     grid: [
       [1, 1, 1],
       [1, 0, 0],
@@ -35,8 +35,8 @@ const LETTER_CONFIGS: LetterConfig[] = [
   {
     id: "letter-o1",
     label: "O",
-    frontSrc: "/images/art/sponsor-stage.jpg",
-    backSrc: "/images/art/gallery-crowd.jpg",
+    frontSrc: "/gallery/1.svg",
+    backSrc: "/gallery/4.svg",
     grid: [
       [1, 1, 1],
       [1, 2, 1],
@@ -48,8 +48,8 @@ const LETTER_CONFIGS: LetterConfig[] = [
   {
     id: "letter-o2",
     label: "O",
-    frontSrc: "/images/art/music-alaap.jpg",
-    backSrc: "/images/art/baithak-dusk.jpg",
+    frontSrc: "/gallery/10.svg",
+    backSrc: "/gallery/12.svg",
     grid: [
       [1, 1, 1],
       [1, 2, 1],
@@ -61,8 +61,8 @@ const LETTER_CONFIGS: LetterConfig[] = [
   {
     id: "letter-n",
     label: "N",
-    frontSrc: "/images/art/hero-courtyard.jpg",
-    backSrc: "/images/art/dance-cypher.jpg",
+    frontSrc: "/gallery/2.svg",
+    backSrc: "/gallery/20.svg",
     grid: [
       [1, 0, 0, 1],
       [1, 1, 0, 1],
@@ -74,12 +74,12 @@ const LETTER_CONFIGS: LetterConfig[] = [
 ];
 
 const ALT_BACK_FRAMES = [
-  "/images/art/hero-courtyard.jpg",
-  "/images/art/dance-cypher.jpg",
-  "/images/art/gallery-theatre.jpg",
-  "/images/art/gallery-craft.jpg",
-  "/images/art/fashion-vastra.jpg",
-  "/images/art/baithak-dusk.jpg",
+  "/gallery/6.svg",
+  "/gallery/7.svg",
+  "/gallery/8.svg",
+  "/gallery/16.svg",
+  "/gallery/26.svg",
+  "/gallery/29.svg",
 ];
 
 function SparkleCross({ angle }: { angle: number }) {
@@ -169,7 +169,7 @@ export function RevealingSoonView() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
           className="absolute inset-0 scale-110 bg-cover bg-center opacity-[0.14] blur-3xl"
-          style={{ backgroundImage: "url('/images/art/dance-nritya.jpg')" }}
+          style={{ backgroundImage: "url('/gallery/1.svg')" }}
         />
         <div
           className="absolute inset-0"

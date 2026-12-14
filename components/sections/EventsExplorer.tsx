@@ -70,7 +70,7 @@ export function EventsExplorer() {
       <RouteIntro variant="deck-fan" chapterCode="03" label="Events & Lineup" />
 
       {/* Fits cleanly inside a single viewport (zero scrolling needed) */}
-      <section className="mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col gap-3 px-4 pb-5 pt-[6.5rem] sm:gap-4 sm:px-8 lg:h-[100dvh] lg:overflow-hidden lg:pb-6 lg:pt-[calc(var(--nav-height)+1.15rem)]">
+      <section className="mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col gap-3 px-4 pb-5 pt-[7.25rem] sm:gap-4 sm:px-8 lg:h-[100dvh] lg:overflow-hidden lg:pb-6 lg:pt-[calc(var(--nav-height)+1.25rem)]">
         <h1
           className="shrink-0 font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-ink"
           style={{ fontSize: "clamp(2.2rem, 4.4vw, 3.8rem)" }}
@@ -88,12 +88,12 @@ export function EventsExplorer() {
           >
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <Image
-                src="/images/art/dance-nritya.jpg"
+                src="/images/events/dance-group-audition.jpg"
                 alt="On-Stage Events"
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-70"
+                className="object-cover opacity-65 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-80"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-[#08090d]/45 to-transparent" />
             </div>
@@ -114,12 +114,12 @@ export function EventsExplorer() {
           >
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <Image
-                src="/images/art/fashion-vastra.jpg"
+                src="/gallery/7.svg"
                 alt="Live Performances"
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-70"
+                className="object-cover opacity-60 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-75"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0d090c] via-[#0d090c]/45 to-transparent" />
             </div>

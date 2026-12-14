@@ -25,7 +25,7 @@ function FloatingDayHeader({
   onSwitchView: (mode: EventsViewMode) => void;
 }) {
   return (
-    <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-24 sm:px-8 sm:pt-28">
+    <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-28 sm:px-8 sm:pt-32 lg:pt-28">
       <button
         type="button"
         onClick={() => onSwitchView("choose")}
@@ -142,15 +142,36 @@ export function CollectorFoilCard({
           <span>{event.prizePool}</span>
           <span>{event.timeLabel}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <a
-            href={event.registrationUrl}
-            {...getExternalLinkProps(event.registrationUrl)}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-accent px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea] transition-colors hover:bg-highlight hover:text-[#07090f]"
-          >
-            Register
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+        <div className="flex flex-wrap items-center gap-2">
+          {event.subEvents?.length ? (
+            <>
+              <a
+                href={event.subEvents[0].registrationUrl}
+                {...getExternalLinkProps(event.subEvents[0].registrationUrl)}
+                className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-accent px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#fcf6ea] transition-colors hover:bg-highlight hover:text-[#07090f]"
+              >
+                Group Dance
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <a
+                href={event.subEvents[1].registrationUrl}
+                {...getExternalLinkProps(event.subEvents[1].registrationUrl)}
+                className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-highlight/50 bg-highlight/15 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-highlight transition-colors hover:bg-highlight hover:text-[#07090f]"
+              >
+                Solo &amp; Duo
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </>
+          ) : (
+            <a
+              href={event.registrationUrl}
+              {...getExternalLinkProps(event.registrationUrl)}
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-accent px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea] transition-colors hover:bg-highlight hover:text-[#07090f]"
+            >
+              Register
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
           <TransitionLink
             href={`/events/${event.slug}`}
             className="inline-flex items-center justify-center gap-1 rounded-full border border-[#fcf6ea]/25 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#fcf6ea]/85 transition-colors hover:border-highlight hover:text-highlight"
@@ -483,20 +504,41 @@ export function DayOneStage({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 pt-3 font-mono text-xs uppercase tracking-[0.18em]">
-                    <a
-                      href={activeEvent.registrationUrl}
-                      {...getExternalLinkProps(activeEvent.registrationUrl)}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-accent px-6 py-2.5 font-bold text-[#fcf6ea] transition-transform hover:-translate-y-0.5 hover:bg-highlight hover:text-[#07090f]"
-                    >
-                      Register Now
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                  <div className="flex flex-wrap items-center gap-3 pt-3 font-mono text-xs uppercase tracking-[0.16em]">
+                    {activeEvent.subEvents?.length ? (
+                      <>
+                        {activeEvent.subEvents.map((sub, idx) => (
+                          <a
+                            key={sub.id}
+                            href={sub.registrationUrl}
+                            {...getExternalLinkProps(sub.registrationUrl)}
+                            className={cn(
+                              "inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 font-bold transition-transform hover:-translate-y-0.5",
+                              idx === 0
+                                ? "bg-accent text-[#fcf6ea] hover:bg-highlight hover:text-[#07090f]"
+                                : "border border-highlight/60 bg-highlight/15 text-highlight hover:bg-highlight hover:text-[#07090f]"
+                            )}
+                          >
+                            {sub.registrationLabel}
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </a>
+                        ))}
+                      </>
+                    ) : (
+                      <a
+                        href={activeEvent.registrationUrl}
+                        {...getExternalLinkProps(activeEvent.registrationUrl)}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-accent px-6 py-2.5 font-bold text-[#fcf6ea] transition-transform hover:-translate-y-0.5 hover:bg-highlight hover:text-[#07090f]"
+                      >
+                        Register Now
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
                     <TransitionLink
                       href={`/events/${activeEvent.slug}`}
                       className="inline-flex items-center gap-1.5 text-[#fcf6ea]/75 transition-colors hover:text-[#fcf6ea]"
                     >
-                      Rulebook
+                      Rulebook &amp; Posters
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </TransitionLink>
                   </div>

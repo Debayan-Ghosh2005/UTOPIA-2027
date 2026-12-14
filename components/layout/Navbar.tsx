@@ -11,7 +11,7 @@ import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { MOTION_TOKENS, useBeatClock } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const LIGHT_TOP_ROUTES = ["/events", "/team", "/contact", "/dev"];
+const DARK_SURFACE_NAV = true;
 
 function EqualizerIndicator({
   enabled,
@@ -56,7 +56,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const mobileNavRef = useRef<HTMLElement>(null);
 
-  const useLightTopBar = LIGHT_TOP_ROUTES.some((r) => pathname.startsWith(r));
+  const useLightTopBar = !DARK_SURFACE_NAV;
 
   useEffect(() => {
     const navEl = mobileNavRef.current;
@@ -80,24 +80,20 @@ export function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-[60] transition-colors duration-300 backdrop-blur-xl",
-        useLightTopBar
-          ? scrolled
-            ? "bg-[#F4EFE4]/95 shadow-[0_8px_28px_rgba(20,20,20,0.08)]"
-            : "bg-bg/90"
-          : scrolled
-            ? "bg-[#07080d]/92 shadow-[0_10px_32px_rgba(0,0,0,0.45)]"
-            : "bg-[#07080d]/78"
+        scrolled
+          ? "bg-[#161110]/96 shadow-[0_10px_32px_rgba(0,0,0,0.45)]"
+          : "bg-[#161110]/84"
       )}
     >
-      <div className="mx-auto flex h-[var(--nav-height)] max-w-[1440px] items-center justify-between gap-3 px-4 max-[359px]:gap-2 max-[359px]:px-3 sm:px-8 lg:px-10">
-        {/* Left Wordmark — clean UTOPIA 2K27 text only, zero U'27 emblem or date below */}
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-8 lg:h-[var(--nav-height)] lg:gap-3 lg:px-10">
+        {/* Official Approved UTOPIA 2K27 Emblem & Wordmark */}
         <TransitionLink
           href="/"
           className="group flex min-w-0 shrink-0 items-center py-1 transition-opacity duration-200 hover:opacity-90"
         >
           <Logo
             variant="wordmark"
-            surface={useLightTopBar ? "paper" : "ink"}
+            surface="ink"
             className="min-w-0"
           />
         </TransitionLink>
@@ -114,26 +110,19 @@ export function Navbar() {
                 href={item.href}
                 className={cn(
                   "relative rounded-full px-3 py-1.5 text-[13px] font-medium tracking-wide transition-colors duration-fast xl:px-3.5",
-                  useLightTopBar
-                    ? isActive
-                      ? "text-[#F5F4F0]"
-                      : "text-[#141414]/80 hover:text-[#141414]"
-                    : isActive
-                      ? "text-[#0B0B0C]"
-                      : "text-[#F5F4F0]/85 hover:text-[#F5F4F0]"
+                  isActive
+                    ? "text-[#161110]"
+                    : "text-[#FAF1E8]/85 hover:text-[#FAF1E8]"
                 )}
               >
                 {isActive && (
                   <motion.span
                     layoutId="desktop-nav-pill"
                     transition={MOTION_TOKENS.springs.spring}
-                    className={cn(
-                      "absolute inset-0 -z-10 rounded-full",
-                      useLightTopBar ? "bg-[#141414]" : "bg-[#F5F4F0]"
-                    )}
+                    className="absolute inset-0 z-0 rounded-full bg-[#FAF1E8]"
                   />
                 )}
-                {item.label}
+                <span className="relative z-10">{item.label}</span>
               </TransitionLink>
             );
           })}
@@ -149,12 +138,10 @@ export function Navbar() {
               soundEnabled ? "Sound On, click to mute audio" : "Sound Off, click to enable audio"
             }
             className={cn(
-              "inline-flex h-9 items-center gap-2 rounded-full border px-3 text-[11px] font-medium transition-all max-[359px]:px-2.5 sm:px-3.5",
+              "inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium transition-all sm:h-9 sm:gap-2 sm:px-3.5",
               soundEnabled
                 ? "border-highlight/60 bg-[#0B0B0C]/90 text-highlight"
-                : useLightTopBar
-                  ? "border-[#141414]/20 bg-[#F5F4F0]/90 text-[#141414]/85 hover:border-[#141414]"
-                  : "border-[#F5F4F0]/22 bg-[#F5F4F0]/10 text-[#F5F4F0]/90 hover:border-[#F5F4F0]/55"
+                : "border-[#FAF1E8]/22 bg-[#FAF1E8]/10 text-[#FAF1E8]/90 hover:border-[#FAF1E8]/55"
             )}
           >
             <EqualizerIndicator
@@ -170,12 +157,7 @@ export function Navbar() {
           <TransitionLink
             href={SPONSORS_PATH}
             data-cursor="magnetic"
-            className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-all duration-fast active:scale-95 max-[359px]:px-2.5 sm:h-10 sm:px-5",
-              useLightTopBar
-                ? "bg-[#141414] text-[#F5F4F0] hover:bg-accent"
-                : "bg-[#F5F4F0] text-[#0B0B0C] hover:bg-highlight"
-            )}
+            className="inline-flex h-8 items-center gap-1 rounded-full bg-accent px-3 text-[11px] font-semibold text-[#FAF1E8] shadow-sm transition-all duration-fast hover:bg-highlight hover:text-[#161110] active:scale-95 max-[359px]:px-2.5 sm:h-10 sm:gap-1.5 sm:px-5 sm:text-xs"
           >
             <span className="hidden sm:inline">Become a Sponsor</span>
             <span className="sm:hidden">Sponsor</span>
@@ -188,7 +170,7 @@ export function Navbar() {
       <nav
         ref={mobileNavRef}
         aria-label="Mobile Navigation"
-        className="no-scrollbar flex items-center gap-1 overflow-x-auto px-3 py-1.5 lg:hidden"
+        className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-3 pb-2 pt-0.5 lg:hidden"
       >
         {SITE_CONFIG.navItems.map((item) => {
           const isActive =
@@ -201,13 +183,9 @@ export function Navbar() {
               data-active={isActive ? "true" : undefined}
               className={cn(
                 "shrink-0 rounded-full px-3 py-1 text-xs font-medium tracking-wide transition-colors",
-                useLightTopBar
-                  ? isActive
-                    ? "bg-[#141414] text-[#F5F4F0]"
-                    : "text-[#141414]/75 hover:text-[#141414]"
-                  : isActive
-                    ? "bg-[#F5F4F0] text-[#0B0B0C]"
-                    : "text-[#F5F4F0]/80 hover:text-[#F5F4F0]"
+                isActive
+                  ? "bg-accent text-[#FAF1E8]"
+                  : "bg-[#FAF1E8]/[0.06] text-[#FAF1E8]/85 hover:bg-[#FAF1E8]/15 hover:text-[#FAF1E8]"
               )}
             >
               {item.label}

@@ -82,7 +82,7 @@ export function HomeHero() {
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <Image
-          src="/images/art/hero-courtyard.jpg"
+          src="/gallery/2.svg"
           alt=""
           fill
           priority

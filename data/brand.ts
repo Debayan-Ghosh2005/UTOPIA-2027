@@ -17,6 +17,7 @@ export interface BrandAssetsConfig {
     markMonoSvg: string;
     favicon512Png: string;
     ogBadgeSvg: string;
+    officialLogoJpg: string;
   };
   clearSpaceRatio: number; // minimum 0.5x emblem height padding
   minWidthPx: {
@@ -26,20 +27,21 @@ export interface BrandAssetsConfig {
 }
 
 export const BRAND_ASSETS: BrandAssetsConfig = {
-  isFinalLogo: false,
+  isFinalLogo: true,
   wordmarkPrimary: "UTOPIA",
   wordmarkYear: "2K27",
-  monogramText: "U'27",
-  placeholderAriaLabel: "UTOPIA 2K27 — MCKV Institute of Engineering",
-  placeholderNotice: "MCKVIE, Liluah • 29–30 January 2027",
+  monogramText: "U2K27",
+  placeholderAriaLabel: "UTOPIA 2K27 — MCKV Institute of Engineering Official Logo",
+  placeholderNotice: "Theme: Echoes of Euphoria · 29–30 January 2027",
   assets: {
-    logoColorSvg: "/brand/logo-color.svg",
-    logoMonoInkSvg: "/brand/logo-mono-ink.svg",
-    logoMonoLightSvg: "/brand/logo-mono-light.svg",
-    markColorSvg: "/brand/mark-color.svg",
-    markMonoSvg: "/brand/mark-mono.svg",
-    favicon512Png: "/brand/icon-512.png",
-    ogBadgeSvg: "/brand/mark-color.svg",
+    logoColorSvg: "/brand/official-logo.jpg",
+    logoMonoInkSvg: "/brand/official-logo.jpg",
+    logoMonoLightSvg: "/brand/official-logo.jpg",
+    markColorSvg: "/brand/official-logo.jpg",
+    markMonoSvg: "/brand/official-logo.jpg",
+    favicon512Png: "/brand/official-logo.jpg",
+    ogBadgeSvg: "/brand/official-logo.jpg",
+    officialLogoJpg: "/brand/official-logo.jpg",
   },
   clearSpaceRatio: 0.5,
   minWidthPx: {

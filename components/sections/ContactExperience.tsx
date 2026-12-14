@@ -250,7 +250,7 @@ export function ContactExperience() {
             {/* Campus Address & Google Maps Card */}
             <div className="relative flex-1 overflow-hidden rounded-3xl border border-ink/20 bg-[#070910] p-6 text-[#fcf6ea]">
               <Image
-                src="/images/art/hero-courtyard.jpg"
+                src="/gallery/29.svg"
                 alt="MCKV Institute of Engineering campus courtyard"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
