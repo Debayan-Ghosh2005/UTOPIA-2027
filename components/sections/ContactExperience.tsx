@@ -161,7 +161,7 @@ export function ContactExperience() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Aditi Sen / Brand Team"
-                      className="mt-2 w-full border-b-2 border-ink/25 bg-transparent py-2.5 text-base font-medium text-ink placeholder:text-ink-subtle/60 focus:border-accent focus:outline-none"
+                      className="mt-2 w-full border-b-2 border-ink/30 bg-transparent py-2.5 text-base font-medium text-ink placeholder:text-ink-subtle focus:border-highlight focus:outline-none"
                     />
                     {errors.name && (
                       <p className="mt-1.5 text-xs font-medium text-accent">{errors.name}</p>
@@ -181,7 +181,7 @@ export function ContactExperience() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="partnerships@company.com"
-                      className="mt-2 w-full border-b-2 border-ink/25 bg-transparent py-2.5 text-base font-medium text-ink placeholder:text-ink-subtle/60 focus:border-accent focus:outline-none"
+                      className="mt-2 w-full border-b-2 border-ink/30 bg-transparent py-2.5 text-base font-medium text-ink placeholder:text-ink-subtle focus:border-highlight focus:outline-none"
                     />
                     {errors.email && (
                       <p className="mt-1.5 text-xs font-medium text-accent">{errors.email}</p>
@@ -303,7 +303,7 @@ export function ContactExperience() {
           {/* Direct Coordinator Desk */}
           <div className="flex flex-col gap-6 lg:col-span-5">
             <div className="rounded-3xl border border-ink/15 bg-surface p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-highlight">
                 Direct Partnership Email
               </p>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -313,7 +313,7 @@ export function ContactExperience() {
                 <button
                   type="button"
                   onClick={() => void copyMainEmail()}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-highlight"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-highlight hover:bg-highlight hover:text-highlight-ink"
                 >
                   <Copy className="h-3 w-3" aria-hidden="true" />
                   {copied ? "Copied" : "Copy"}
@@ -323,7 +323,7 @@ export function ContactExperience() {
 
             {officialDesk && (
               <div className="rounded-3xl border border-ink/15 bg-surface-elevated p-6 shadow-elev-1">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-highlight">
                   {officialDesk.role}
                 </p>
                 <h2 className="mt-1 font-display text-xl font-bold text-ink">{officialDesk.name}</h2>
@@ -337,7 +337,7 @@ export function ContactExperience() {
             )}
 
             <div className="flex flex-1 flex-col rounded-3xl border border-ink/15 bg-surface-elevated p-6 shadow-elev-1">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-highlight">
                 Direct Contacts
               </p>
               <div className="mt-4 flex flex-1 flex-col divide-y divide-ink/10">

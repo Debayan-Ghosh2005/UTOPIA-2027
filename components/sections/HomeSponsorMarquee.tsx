@@ -21,7 +21,7 @@ function SponsorLogoTile({ sponsor }: { sponsor: HomeSponsorLogo }) {
               className="object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </div>
-          <span className="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#141414]/75">
+          <span className="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#141414]">
             {sponsor.name}
           </span>
         </>

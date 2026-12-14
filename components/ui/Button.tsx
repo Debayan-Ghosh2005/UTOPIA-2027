@@ -40,7 +40,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   outline:
     "bg-transparent text-ink border border-border-strong hover:border-ink hover:bg-surface active:translate-y-[1px] font-medium",
   ghost:
-    "bg-transparent text-ink-muted hover:text-ink hover:bg-surface border border-transparent font-medium",
+    "bg-transparent text-ink/85 hover:text-ink hover:bg-surface border border-transparent font-medium",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

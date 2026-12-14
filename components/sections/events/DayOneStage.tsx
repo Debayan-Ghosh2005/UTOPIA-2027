@@ -483,22 +483,22 @@ export function DayOneStage({
                     {activeEvent.subtitle} · {activeEvent.dateLabel}
                   </div>
 
-                  <h1 className="font-display text-3xl font-light uppercase tracking-[0.04em] text-[#fcf6ea] sm:text-5xl">
+                  <h1 className="font-display text-3xl font-bold uppercase tracking-[-0.02em] text-[#fcf6ea] sm:text-5xl">
                     {activeEvent.title}
                   </h1>
 
-                  <div className="space-y-2.5 border-t border-[#fcf6ea]/15 pt-4 font-mono text-xs">
+                  <div className="space-y-2.5 border-t border-[#fcf6ea]/20 pt-4 font-mono text-xs">
                     <div className="flex items-center justify-between gap-4">
-                      <span className="text-[#fcf6ea]/50">01 &nbsp; PRIZE POOL</span>
-                      <span className="text-[#fcf6ea]/90">{activeEvent.prizePool}</span>
+                      <span className="text-[#fcf6ea]/75">01 &nbsp; PRIZE POOL</span>
+                      <span className="font-semibold text-[#fcf6ea]">{activeEvent.prizePool}</span>
                     </div>
                     <div className="flex items-center justify-between gap-4">
-                      <span className="text-[#fcf6ea]/50">02 &nbsp; TEAM SIZE</span>
-                      <span className="text-[#fcf6ea]/90">{activeEvent.teamSize}</span>
+                      <span className="text-[#fcf6ea]/75">02 &nbsp; TEAM SIZE</span>
+                      <span className="font-semibold text-[#fcf6ea]">{activeEvent.teamSize}</span>
                     </div>
                     <div className="flex items-center justify-between gap-4">
-                      <span className="text-[#fcf6ea]/50">03 &nbsp; STAGE &amp; TIME</span>
-                      <span className="text-[#fcf6ea]/90">
+                      <span className="text-[#fcf6ea]/75">03 &nbsp; STAGE &amp; TIME</span>
+                      <span className="font-semibold text-[#fcf6ea]">
                         {activeEvent.timeLabel} · {activeEvent.venue}
                       </span>
                     </div>
@@ -547,7 +547,7 @@ export function DayOneStage({
             </div>
           </div>
 
-          <div className="relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#fcf6ea]/55 sm:px-8">
+          <div className="relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#fcf6ea]/75 sm:px-8">
             <span>
               0{activeIdx + 1} / 0{events.length} · Scroll Wheel To Rotate Orbit
             </span>

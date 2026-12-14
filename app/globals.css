@@ -90,14 +90,14 @@
   --color-surface: hsl(14, 16%, 9%);
   --color-surface-elevated: hsl(14, 20%, 13%);
 
-  --color-border: hsla(32, 52%, 95%, 0.14);
-  --color-border-strong: hsla(32, 52%, 95%, 0.28);
+  --color-border: hsla(32, 52%, 95%, 0.16);
+  --color-border-strong: hsla(32, 52%, 95%, 0.34);
 
   --ink-h: 32;
   --ink-s: 52%;
   --color-text: hsl(var(--ink-h), var(--ink-s), 95%);
-  --color-text-muted: hsla(32, 42%, 92%, 0.74);
-  --color-text-subtle: hsla(32, 32%, 88%, 0.56);
+  --color-text-muted: hsla(32, 48%, 94%, 0.82);
+  --color-text-subtle: hsla(32, 36%, 90%, 0.72);
   --color-ink-inverted: hsl(14, 22%, 8%);
 
   --accent-h: 8;
@@ -259,11 +259,17 @@
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     line-height: 1.65;
+    letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), Georgia, serif;
+    text-wrap: balance;
   }
 
   :focus-visible {

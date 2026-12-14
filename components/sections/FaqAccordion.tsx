@@ -79,12 +79,12 @@ export function FaqAccordion({
                 className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors sm:px-7 sm:py-6"
               >
                 <div className="space-y-1">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-highlight">
                     {item.category}
                   </span>
                   <h3
                     className={cn(
-                      "font-display text-lg font-bold tracking-tight sm:text-xl",
+                      "font-display text-lg font-bold leading-snug tracking-tight sm:text-xl",
                       isDark ? "text-[#FAF1E8]" : "text-[#2E2320]"
                     )}
                   >

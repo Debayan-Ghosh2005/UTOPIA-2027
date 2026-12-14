@@ -50,11 +50,11 @@ export function Footer() {
               {SITE_CONFIG.name}
             </TransitionLink>
 
-            <p className="max-w-sm text-sm leading-relaxed text-[#F5F4F0]/80">
+            <p className="max-w-sm text-sm leading-relaxed text-[#F5F4F0]/85">
               {SITE_CONFIG.footerDescription}
             </p>
 
-            <div className="space-y-1.5 border-t border-[#F5F4F0]/12 pt-3 text-xs text-[#F5F4F0]/75">
+            <div className="space-y-1.5 border-t border-[#F5F4F0]/15 pt-3 text-xs text-[#F5F4F0]/85">
               <p className="font-semibold text-[#F5F4F0]">
                 {SITE_CONFIG.dateLabel} · {SITE_CONFIG.hostInstitute}
               </p>
@@ -147,7 +147,7 @@ export function Footer() {
 
         {/* Bottom Centered Copyright Strip */}
         <div className="mt-12 border-t border-[#F5F4F0]/15 pt-7 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#F5F4F0]/60">
+          <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#F5F4F0]/80">
             © 2027 {SITE_CONFIG.name} · {SITE_CONFIG.hostInstitute}. ALL RIGHTS RESERVED.
           </p>
         </div>
