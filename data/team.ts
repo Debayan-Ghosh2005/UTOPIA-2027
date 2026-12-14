@@ -80,4 +80,22 @@ export const TEAM_DATA: TeamMember[] = [
     image: "",
     phone: "+91 9903990490",
   },
+  {
+    id: "tm-7",
+    name: "Ritika Barui",
+    role: "L'Allure Coordinator",
+    group: "Event Coordinators",
+    department: "Fashion Show",
+    image: "",
+    phone: "+91 78902 52582",
+  },
+  {
+    id: "tm-8",
+    name: "Ayush Samanta",
+    role: "L'Allure Coordinator",
+    group: "Event Coordinators",
+    department: "Fashion Show",
+    image: "",
+    phone: "+91 70034 59443",
+  },
 ];

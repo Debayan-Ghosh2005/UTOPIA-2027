@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { FlightOfFeetDetail } from "@/components/sections/events/FlightOfFeetDetail";
+import { LAllureDetail } from "@/components/sections/events/LAllureDetail";
 import { SponsorBanner } from "@/components/sections/SponsorBanner";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -54,6 +55,10 @@ export default async function EventDetailPage({ params }: PageProps) {
 
   if (event.slug === "flight-of-feet") {
     return <FlightOfFeetDetail event={event} />;
+  }
+
+  if (event.slug === "l-allure") {
+    return <LAllureDetail event={event} />;
   }
 
   return (

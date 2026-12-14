@@ -129,8 +129,6 @@ export const FLIGHT_OF_FEET_PARTS: FlightOfFeetPart[] = [
     verifiedRegistrationUrl:
       "https://docs.google.com/forms/d/e/1FAIpQLSdyeSPRNT3makuLdofDgz9uN31wooQwUJo-TDX9_M9MuzQNig/viewform",
     registrationButtonLabel: "Register for Solo & Duo",
-    pendingLinksNote:
-      "Official Solo & Duo rules document shortlink requires organizer verification; complete rules are listed above.",
   },
   {
     id: "group-dance",
@@ -191,6 +189,63 @@ export const FLIGHT_OF_FEET_COORDINATORS: EventCoordinator[] = [
   { name: "Kaushani Chandra", yearDepartment: "4th Year, IT", phone: "+91 8240362076" },
   { name: "Srijani Manna", yearDepartment: "4th Year, ECE", phone: "+91 9903990490" },
 ];
+
+export interface LAllureDetails {
+  title: string;
+  subtitle: string;
+  categoryType: "Competitive";
+  intro: string;
+  eligibility: string;
+  poster: EventPoster;
+  auditionInfo: {
+    date: string;
+    time: string;
+    venue: string;
+  };
+  rules: string[];
+  registrationUrl: string;
+  rulesUrl: string;
+  closingNote: string;
+  coordinators: EventCoordinator[];
+}
+
+export const L_ALLURE_DETAILS: LAllureDetails = {
+  title: "L'ALLURE",
+  subtitle: "Fashion Show Auditions",
+  categoryType: "Competitive",
+  intro:
+    "Calling all fashion enthusiasts! The runway awaits! Showcase your confidence, creativity, personality, and unique style at L'ALLURE, the Fashion Show of UTOPIA 2K27.",
+  eligibility: "Open to all students of MCKV Institute of Engineering.",
+  poster: {
+    src: "/images/events/l-allure-poster.jpg",
+    alt: "L'ALLURE — UTOPIA 2K27 Fashion Show Auditions Official Poster",
+    label: "Fashion Show Auditions Poster",
+  },
+  auditionInfo: {
+    date: "To be announced",
+    time: "To be announced",
+    venue: "To be announced",
+  },
+  rules: [
+    "All participants must register through the official Google Form.",
+    "Report at the venue at least 15 minutes before the audition.",
+    "Wear comfortable and presentable attire suitable for a ramp walk.",
+    "Bring your own outfit, appropriate footwear, and accessories.",
+    "Each participant will get a short ramp walk to showcase confidence and stage presence.",
+    "The judges' and coordinators' decisions will be final.",
+    "Shortlisted participants must attend rehearsals before the final event.",
+    "Participants must join the official WhatsApp group for updates.",
+    "Misconduct or indiscipline may lead to disqualification.",
+  ],
+  registrationUrl: "https://forms.gle/RcJz359GKnUGyZGU9",
+  rulesUrl:
+    "https://drive.google.com/file/d/1RcZ2HcW9-ouYW8W-Mvm8AyeLM6L99GRE/view?usp=drivesdk",
+  closingNote: "Bring your style, confidence, and attitude. Own the runway!",
+  coordinators: [
+    { name: "Ritika Barui", yearDepartment: "Fashion Show Coordinator", phone: "+91 78902 52582" },
+    { name: "Ayush Samanta", yearDepartment: "Fashion Show Coordinator", phone: "+91 70034 59443" },
+  ],
+};
 
 export const EVENT_CATEGORIES: Array<"All" | EventCategory> = [
   "All",
@@ -259,23 +314,32 @@ export const EVENTS_DATA: EventItem[] = [
     slug: "l-allure",
     serial: "#03",
     title: "L'ALLURE",
-    subtitle: "Fashion Show",
+    subtitle: "Fashion Show Auditions · Competitive",
     category: "Fashion Show",
     dayTrack: "day-1",
-    tagline: "A fashion showcase celebrating style, confidence, creativity, and individuality.",
+    tagline:
+      "Calling all fashion enthusiasts! Showcase your confidence, creativity, personality, and unique style at L'ALLURE, the Fashion Show of UTOPIA 2K27.",
     description:
-      "A fashion showcase celebrating style, confidence, creativity, and individuality.",
+      "Showcase your confidence, creativity, personality, and unique style at L'ALLURE, the Fashion Show of UTOPIA 2K27. Open to all students of MCKV Institute of Engineering.",
     rules: [
-      "Detailed rules, judging criteria, and registration guidelines will be announced soon.",
+      "All participants must register through the official Google Form.",
+      "Report at the venue at least 15 minutes before the audition.",
+      "Wear comfortable and presentable attire suitable for a ramp walk.",
+      "Bring your own outfit, appropriate footwear, and accessories.",
+      "Each participant will get a short ramp walk to showcase confidence and stage presence.",
+      "The judges' and coordinators' decisions will be final.",
+      "Shortlisted participants must attend rehearsals before the final event.",
+      "Participants must join the official WhatsApp group for updates.",
+      "Misconduct or indiscipline may lead to disqualification.",
     ],
-    prizePool: "Announcing Soon",
-    teamSize: "Announcing Soon",
-    dateLabel: "29 – 30 January 2027",
-    timeLabel: "Announcing Soon",
-    venue: "Main Stage · MCKV Institute of Engineering",
-    registrationUrl: "/revealing-soon",
+    prizePool: "Competitive",
+    teamSize: "All MCKVIE Students",
+    dateLabel: "Auditions: To be announced",
+    timeLabel: "To be announced",
+    venue: "To be announced",
+    registrationUrl: "/events/l-allure",
     featured: true,
-    image: "/images/art/fashion-vastra.jpg",
+    image: "/images/events/l-allure-poster.jpg",
   },
   {
     id: "ev-on-4",
