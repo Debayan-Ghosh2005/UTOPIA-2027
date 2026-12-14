@@ -42,7 +42,7 @@ export default function FaqPage() {
           </p>
         </div>
 
-        <FaqAccordion surface="light" />
+        <FaqAccordion surface="dark" />
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-ink/15 bg-surface-elevated p-6 sm:p-8">
           <div>

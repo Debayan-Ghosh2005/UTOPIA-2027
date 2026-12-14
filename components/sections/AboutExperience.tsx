@@ -175,27 +175,27 @@ export function AboutExperience() {
       {/* ================================================================= */}
       {/* 2. WARM STONE EDITORIAL INTRO ("Re-Architecture" 3-col layout)    */}
       {/* ================================================================= */}
-      <section id="chronicle" className="relative z-10 bg-bg py-[7.5rem] text-[#141414] sm:py-[10.5rem]">
+      <section id="chronicle" className="relative z-10 bg-bg py-[7.5rem] text-ink sm:py-[10.5rem]">
         <ScrollReveal className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
           <h1
             ref={headlineRef}
-            className="max-w-6xl font-display font-bold leading-[0.98] tracking-[-0.04em] text-[#141414]"
+            className="max-w-6xl font-display font-bold leading-[0.98] tracking-[-0.04em] text-ink"
             style={{ fontSize: "clamp(2.25rem, 5.1vw, 4.75rem)" }}
           >
             {SITE_CONFIG.name}, the annual cultural program of MCKV Institute of Engineering uniting campuses across two electric winter days.
           </h1>
 
-          <div className="mt-20 border-t border-[#141414]/15 pt-12" id="institutional-logos">
+          <div className="mt-20 border-t border-ink/15 pt-12" id="institutional-logos">
             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-highlight">
                   Presented by MCKV Institute of Engineering
                 </p>
-                <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-[#141414] sm:text-2xl">
+                <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
                   Institutional Backing &amp; Festival Organizers
                 </h3>
               </div>
-              <p className="max-w-md text-xs leading-relaxed text-[#141414]/70">
+              <p className="max-w-md text-xs leading-relaxed text-ink-muted">
                 Hosted under the aegis of MCKV Institute of Engineering, Liluah, Howrah, with academic approvals and cultural heritage.
               </p>
             </div>
@@ -209,7 +209,7 @@ export function AboutExperience() {
                 <div key={idx} className="flex flex-col items-center gap-2">
                   <div
                     className={cn(
-                      "flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-2 bg-surface-elevated shadow-[0_10px_30px_rgba(20,20,20,0.12)] ring-1 ring-[#141414]/10 transition-colors duration-300",
+                      "flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-2 bg-[#FAF1E8] shadow-[0_10px_30px_rgba(0,0,0,0.4)] ring-1 ring-[#FAF1E8]/20 transition-colors duration-300",
                       logo.border
                     )}
                   >
@@ -221,7 +221,7 @@ export function AboutExperience() {
                       className={cn("h-full w-full object-contain", logo.scale)}
                     />
                   </div>
-                  <p className="max-w-[10rem] text-center font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
+                  <p className="max-w-[10rem] text-center font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-highlight">
                     {logo.name}
                   </p>
                 </div>
@@ -229,14 +229,14 @@ export function AboutExperience() {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-10 border-t border-[#141414]/15 pt-10 md:grid-cols-12">
+          <div className="mt-16 grid gap-10 border-t border-ink/15 pt-10 md:grid-cols-12">
             <div className="md:col-span-3">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#141414]/70">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
                 {SITE_CONFIG.about.eyebrow}
               </p>
             </div>
 
-            <div className="space-y-5 text-sm leading-relaxed text-[#141414]/80 sm:text-base md:col-span-6">
+            <div className="space-y-5 text-sm leading-relaxed text-ink/85 sm:text-base md:col-span-6">
               <p>{SITE_CONFIG.about.body}</p>
               <p>
                 Our conviction: an annual cultural program holds a rhythm of its own—built from morning processions, hand-painted banners, dusk performances, and floodlit stage showcases.
@@ -247,7 +247,7 @@ export function AboutExperience() {
             </div>
 
             <div className="md:col-span-3">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#141414]/70">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
                 Festival facts
               </p>
               <div className="mt-4">
@@ -257,9 +257,9 @@ export function AboutExperience() {
                   { label: "Hosted by", value: SITE_CONFIG.hostInstitute },
                   { label: "Reach us", value: SITE_CONFIG.contactEmail },
                 ].map((fact) => (
-                  <div key={fact.label} className="border-t border-[#141414]/15 py-3 first:border-t-0 first:pt-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">{fact.label}</p>
-                    <p className="mt-1 break-all text-sm font-medium text-[#141414]">{fact.value}</p>
+                  <div key={fact.label} className="border-t border-ink/15 py-3 first:border-t-0 first:pt-0">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-highlight">{fact.label}</p>
+                    <p className="mt-1 break-all text-sm font-medium text-ink">{fact.value}</p>
                   </div>
                 ))}
               </div>
@@ -430,11 +430,11 @@ export function AboutExperience() {
       {/* ================================================================= */}
       <section
         aria-labelledby="quick-faqs-heading"
-        className="border-t border-[#141414]/15 bg-bg py-[7.5rem] text-[#141414] sm:py-[10.5rem]"
+        className="border-t border-ink/15 bg-bg py-[7.5rem] text-ink sm:py-[10.5rem]"
       >
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-8">
           <ScrollReveal>
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-highlight">
               Before you arrive
             </p>
             <h2
@@ -446,7 +446,7 @@ export function AboutExperience() {
                 FAQs
               </span>
             </h2>
-            <div className="mt-12 divide-y divide-[#141414]/15 border-y border-[#141414]/15">
+            <div className="mt-12 divide-y divide-ink/15 border-y border-ink/15">
               {QUICK_FAQS.map((faq, idx) => {
                 const open = openFaqIdx === idx;
                 const panelId = `quick-faq-panel-${idx}`;
@@ -466,7 +466,7 @@ export function AboutExperience() {
                           <span
                             className={cn(
                               "font-mono text-[11px] transition-colors",
-                              open ? "text-accent" : "text-[#141414]/45 group-hover:text-accent"
+                              open ? "text-highlight" : "text-ink-subtle group-hover:text-highlight"
                             )}
                           >
                             0{idx + 1}
@@ -474,7 +474,7 @@ export function AboutExperience() {
                           <span
                             className={cn(
                               "font-display text-base font-semibold tracking-tight transition-colors sm:text-xl",
-                              open ? "text-accent" : "text-[#141414] group-hover:text-accent"
+                              open ? "text-highlight" : "text-ink group-hover:text-highlight"
                             )}
                           >
                             {faq.question}
@@ -485,7 +485,7 @@ export function AboutExperience() {
                             "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
                             open
                               ? "rotate-45 border-accent bg-accent text-accent-ink"
-                              : "border-[#141414]/30 text-[#141414] group-hover:border-accent group-hover:text-accent"
+                              : "border-ink/30 text-ink group-hover:border-highlight group-hover:text-highlight"
                           )}
                         >
                           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -495,7 +495,7 @@ export function AboutExperience() {
                     {prefersReducedMotion ? (
                       open ? (
                         <div id={panelId} role="region" aria-labelledby={buttonId}>
-                          <p className="max-w-3xl pb-6 pl-7 text-sm leading-relaxed text-[#141414]/75 sm:pl-9 sm:text-base">
+                          <p className="max-w-3xl pb-6 pl-7 text-sm leading-relaxed text-ink-muted sm:pl-9 sm:text-base">
                             {faq.answer}
                           </p>
                         </div>
@@ -513,7 +513,7 @@ export function AboutExperience() {
                             transition={{ duration: 0.35, ease: MOTION_TOKENS.easings.enter }}
                             className="overflow-hidden"
                           >
-                            <p className="max-w-3xl pb-6 pl-7 text-sm leading-relaxed text-[#141414]/75 sm:pl-9 sm:text-base">
+                            <p className="max-w-3xl pb-6 pl-7 text-sm leading-relaxed text-ink-muted sm:pl-9 sm:text-base">
                               {faq.answer}
                             </p>
                           </motion.div>
@@ -531,11 +531,11 @@ export function AboutExperience() {
       {/* ================================================================= */}
       {/* 8. FAQ SECTION ON ABOUT PAGE                                      */}
       {/* ================================================================= */}
-      <section className="border-t border-[#141414]/15 bg-bg py-20 text-[#141414] sm:py-24">
+      <section className="border-t border-ink/15 bg-bg py-20 text-ink sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 lg:px-12">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-highlight">
                 Answers &amp; Guide
               </p>
               <h2 className="mt-1 font-display text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
@@ -544,13 +544,13 @@ export function AboutExperience() {
             </div>
             <TransitionLink
               href="/faq"
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-[#141414] transition-colors hover:text-accent"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-highlight"
             >
               View full FAQ page
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </TransitionLink>
           </div>
-          <FaqAccordion surface="light" />
+          <FaqAccordion surface="dark" />
         </div>
       </section>
     </div>

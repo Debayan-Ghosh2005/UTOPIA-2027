@@ -79,11 +79,14 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-[60] transition-colors duration-300 backdrop-blur-xl",
+        "fixed inset-x-0 top-0 z-[90] transition-shadow duration-300 backdrop-blur-xl",
         scrolled
-          ? "bg-[#161110]/96 shadow-[0_10px_32px_rgba(0,0,0,0.45)]"
-          : "bg-[#161110]/84"
+          ? "bg-[#141010]/95 shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+          : "bg-[#141010]/90 shadow-[0_6px_24px_rgba(0,0,0,0.35)]"
       )}
+      style={{
+        backgroundColor: scrolled ? "rgba(18, 14, 13, 0.96)" : "rgba(18, 14, 13, 0.9)",
+      }}
     >
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-8 lg:h-[var(--nav-height)] lg:gap-3 lg:px-10">
         {/* Official Approved UTOPIA 2K27 Emblem & Wordmark */}

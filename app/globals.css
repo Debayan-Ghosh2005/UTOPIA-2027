@@ -84,21 +84,21 @@
 
 [data-theme="echoes-of-euphoria"],
 [data-skin="echoes-of-euphoria"] {
-  --paper-h: 32;
-  --paper-s: 52%;
-  --color-bg: hsl(var(--paper-h), var(--paper-s), 95%);
-  --color-surface: hsl(30, 44%, 90%);
-  --color-surface-elevated: hsl(32, 60%, 98%);
+  --paper-h: 300;
+  --paper-s: 11%;
+  --color-bg: hsl(300, 11%, 4%);
+  --color-surface: hsl(14, 16%, 9%);
+  --color-surface-elevated: hsl(14, 20%, 13%);
 
-  --color-border: hsl(24, 24%, 79%);
-  --color-border-strong: hsl(18, 22%, 52%);
+  --color-border: hsla(32, 52%, 95%, 0.14);
+  --color-border-strong: hsla(32, 52%, 95%, 0.28);
 
-  --ink-h: 14;
-  --ink-s: 20%;
-  --color-text: hsl(var(--ink-h), var(--ink-s), 15%);
-  --color-text-muted: hsl(16, 16%, 30%);
-  --color-text-subtle: hsl(16, 14%, 44%);
-  --color-ink-inverted: hsl(32, 52%, 96%);
+  --ink-h: 32;
+  --ink-s: 52%;
+  --color-text: hsl(var(--ink-h), var(--ink-s), 95%);
+  --color-text-muted: hsla(32, 42%, 92%, 0.74);
+  --color-text-subtle: hsla(32, 32%, 88%, 0.56);
+  --color-ink-inverted: hsl(14, 22%, 8%);
 
   --accent-h: 8;
   --accent-s: 79%;
@@ -106,17 +106,18 @@
   --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
   --color-accent-hover: hsl(8, 84%, 42%);
   --color-accent-ink: hsl(32, 60%, 98%);
-  --color-accent-soft: hsla(8, 79%, 49%, 0.12);
+  --color-accent-soft: hsla(8, 79%, 49%, 0.16);
 
   --highlight-h: 38;
   --highlight-s: 95%;
   --highlight-l: 56%;
   --color-highlight: hsl(var(--highlight-h), var(--highlight-s), var(--highlight-l));
-  --color-highlight-soft: hsla(38, 95%, 56%, 0.24);
-  --color-highlight-ink: hsl(14, 22%, 14%);
-  --grain-opacity: 0.03;
+  --color-highlight-soft: hsla(38, 95%, 56%, 0.22);
+  --color-highlight-ink: hsl(14, 22%, 10%);
+  --grain-opacity: 0.025;
   --font-display: var(--font-display-euphoria);
   --font-sans: var(--font-sans-dm);
+  color-scheme: dark;
 }
 
 [data-theme="retro-reimagined"],

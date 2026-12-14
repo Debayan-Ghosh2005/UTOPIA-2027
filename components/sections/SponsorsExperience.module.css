@@ -1,15 +1,16 @@
 .page {
-  --sp-night: #181917;
-  --sp-night-panel: #242520;
-  --sp-paper: #f5f2ea;
-  --sp-panel: #fffcf5;
-  --sp-ink: #20211c;
-  --sp-muted: #55574b;
-  --sp-light-muted: #cfcbbe;
-  --sp-gold: #e9ca83;
-  --sp-gold-dark: #74551e;
-  --sp-line: #d9d2c1;
-  --sp-night-line: #4d493d;
+  --sp-night: #09080A;
+  --sp-night-panel: #141010;
+  --sp-paper: #0E0B0B;
+  --sp-panel: #171312;
+  --sp-ink: #FAF1E8;
+  --sp-muted: #CFC6BC;
+  --sp-light-muted: #CFC6BC;
+  --sp-gold: #F5B841;
+  --sp-gold-dark: #F5B841;
+  --sp-accent: #E43D25;
+  --sp-line: #2E2523;
+  --sp-night-line: #2E2523;
   background: var(--sp-paper);
   color: var(--sp-ink);
 }
@@ -113,8 +114,8 @@
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
 
-.goldButton { border-radius: .42rem; background: var(--sp-gold); color: var(--sp-ink); padding: .7rem .95rem; }
-.goldButton:hover { background: var(--sp-panel); }
+.goldButton { border-radius: .42rem; background: var(--sp-gold); color: #141010; padding: .7rem .95rem; }
+.goldButton:hover { background: var(--sp-accent); color: #FAF1E8; }
 .lightLink, .backLink { color: var(--sp-paper); }
 .lightLink:hover, .backLink:hover { color: var(--sp-gold); }
 .page :where(a, button):focus-visible { outline: 2px solid var(--sp-gold-dark); outline-offset: 4px; }
@@ -176,12 +177,12 @@
   justify-content: space-between;
   margin-top: auto;
   padding: .65rem .85rem;
-  border: 1px solid var(--sp-ink);
+  border: 1px solid var(--sp-accent);
   border-radius: .4rem;
-  background: var(--sp-ink);
-  color: var(--sp-paper);
+  background: var(--sp-accent);
+  color: #FAF1E8;
 }
-.tierButton:hover { background: var(--sp-gold); color: var(--sp-ink); border-color: var(--sp-gold-dark); }
+.tierButton:hover { background: var(--sp-gold); color: #141010; border-color: var(--sp-gold); }
 
 .eventBridge {
   background: linear-gradient(to bottom, var(--sp-paper) 50%, var(--sp-night) 50%);
@@ -206,7 +207,7 @@
   min-height: 2.85rem;
   padding: .8rem clamp(.95rem, 3vw, 1.55rem);
   background: var(--sp-gold);
-  color: var(--sp-ink);
+  color: #141010;
   font-size: .92rem;
   font-weight: 700;
 }

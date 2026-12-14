@@ -43,16 +43,16 @@ function buildMemberCardTexture(
     const isInkVariant = idx % 4 === 1;
 
     const bg = isCrimsonVariant
-      ? "#b92b15"
+      ? "#c7321c"
       : isInkVariant
-        ? "#14161f"
+        ? "#181312"
         : "#fcfaf5";
-    const fg = isCrimsonVariant || isInkVariant ? "#fcf6ea" : "#111217";
+    const fg = isCrimsonVariant || isInkVariant ? "#FAF1E8" : "#161211";
     const muted =
       isCrimsonVariant || isInkVariant
-        ? "rgba(252, 246, 234, 0.72)"
-        : "rgba(17, 18, 23, 0.62)";
-    const slotBg = isCrimsonVariant ? "#8c1e0d" : isInkVariant ? "#1d2130" : "#eae6dc";
+        ? "rgba(250, 241, 232, 0.72)"
+        : "rgba(22, 18, 17, 0.62)";
+    const slotBg = isCrimsonVariant ? "#932312" : isInkVariant ? "#241b19" : "#eae4da";
     const borderCol =
       isCrimsonVariant || isInkVariant
         ? "rgba(252, 246, 234, 0.22)"

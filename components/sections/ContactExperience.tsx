@@ -200,10 +200,10 @@ export function ContactExperience() {
                     id="contact-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="mt-2 w-full border-b-2 border-ink/25 bg-transparent py-2.5 text-base font-medium text-ink focus:border-accent focus:outline-none"
+                    className="mt-2 w-full border-b-2 border-ink/25 bg-[#161211] px-2 py-2.5 text-base font-medium text-ink focus:border-accent focus:outline-none"
                   >
                     {INQUIRY_TOPICS.map((t) => (
-                      <option key={t} value={t}>
+                      <option key={t} value={t} className="bg-[#161211] text-[#FAF1E8]">
                         {t}
                       </option>
                     ))}
