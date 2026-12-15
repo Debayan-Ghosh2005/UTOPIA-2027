@@ -15,7 +15,7 @@ import { EventItem } from "@/data/events";
 import { useDeviceCapabilities } from "@/lib/motion";
 import { cn, getExternalLinkProps } from "@/lib/utils";
 
-export type EventsViewMode = "choose" | "day-1" | "offstage";
+export type EventsViewMode = "choose" | "day-1" | "day-2" | "offstage";
 
 function FloatingDayHeader({
   activeView,
@@ -38,7 +38,8 @@ function FloatingDayHeader({
       <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
         {(
           [
-            { id: "day-1", label: "On-Stage Competition" },
+            { id: "day-1", label: "On-Stage Events" },
+            { id: "day-2", label: "Live Performances" },
             { id: "offstage", label: "Off-Stage Events" },
           ] as const
         ).map((tab) => (
@@ -108,17 +109,13 @@ export function CollectorFoilCard({
 
       <div className="relative z-10 overflow-hidden rounded-xl bg-[#07080d]">
         <div className="relative aspect-[4/5] w-full overflow-hidden">
-          {event.slug === "octet" || event.slug === "band-performance" ? (
-            <div className="flex h-full w-full flex-col justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(232,68,42,0.16),transparent_60%),#08090e] p-5" />
-          ) : (
-            <Image
-              src={event.image}
-              alt={`${event.title} — ${event.subtitle}`}
-              fill
-              sizes="(max-width: 768px) 85vw, 280px"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          )}
+          <Image
+            src={event.image}
+            alt={`${event.title} — ${event.subtitle}`}
+            fill
+            sizes="(max-width: 768px) 85vw, 280px"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090a10] via-[#090a10]/20 to-transparent" />
           <div className="absolute inset-x-3 top-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
             <span className="rounded bg-[#07080d]/85 px-2 py-0.5 text-highlight backdrop-blur-sm">
@@ -398,19 +395,13 @@ export function DayOneStage({
                             : "border-[#fcf6ea]/20 hover:border-[#fcf6ea]/70"
                         )}
                       >
-                        {node.event.slug === "octet" || node.event.slug === "band-performance" ? (
-                          <div className="flex h-full w-full items-center justify-center bg-[#121319] px-1 text-center font-mono text-[9px] font-bold uppercase tracking-wider text-[#fcf6ea]">
-                            {node.event.serial}
-                          </div>
-                        ) : (
-                          <Image
-                            src={node.event.image}
-                            alt={node.event.title}
-                            fill
-                            sizes="68px"
-                            className="object-cover"
-                          />
-                        )}
+                        <Image
+                          src={node.event.image}
+                          alt={node.event.title}
+                          fill
+                          sizes="68px"
+                          className="object-cover"
+                        />
                       </button>
                     );
                   })}
@@ -433,13 +424,7 @@ export function DayOneStage({
                         : "border-[#fcf6ea]/20 opacity-60"
                     )}
                   >
-                    {ev.slug === "octet" || ev.slug === "band-performance" ? (
-                      <div className="flex h-full w-full items-center justify-center bg-[#121319] font-mono text-[9px] font-bold text-[#fcf6ea]">
-                        {ev.serial}
-                      </div>
-                    ) : (
-                      <Image src={ev.image} alt={ev.title} fill sizes="64px" className="object-cover" />
-                    )}
+                    <Image src={ev.image} alt={ev.title} fill sizes="64px" className="object-cover" />
                   </button>
                 ))}
               </div>
@@ -452,19 +437,13 @@ export function DayOneStage({
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-10 -right-8 hidden aspect-square w-64 overflow-hidden border border-[#fcf6ea]/15 bg-[#1b1c22] opacity-80 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:block lg:w-72"
                 >
-                  {backingEvent.slug === "octet" || backingEvent.slug === "band-performance" ? (
-                    <div className="flex h-full w-full items-center justify-center bg-[#16171d] font-display text-2xl font-extrabold uppercase tracking-tight text-[#fcf6ea]/25">
-                      {backingEvent.title}
-                    </div>
-                  ) : (
-                    <Image
-                      src={backingEvent.image}
-                      alt=""
-                      fill
-                      sizes="288px"
-                      className="object-cover saturate-75"
-                    />
-                  )}
+                  <Image
+                    src={backingEvent.image}
+                    alt=""
+                    fill
+                    sizes="288px"
+                    className="object-cover saturate-75"
+                  />
                 </div>
 
                 <AnimatePresence mode="popLayout">
@@ -476,33 +455,14 @@ export function DayOneStage({
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     className="relative z-10 aspect-square w-72 overflow-hidden border border-[#fcf6ea]/25 bg-[#16171d] shadow-[0_32px_90px_rgba(0,0,0,0.78)] sm:w-80 lg:w-[340px]"
                   >
-                    {activeEvent.slug === "octet" || activeEvent.slug === "band-performance" ? (
-                      <div className="flex h-full w-full flex-col justify-between bg-[radial-gradient(circle_at_30%_25%,rgba(232,68,42,0.18),transparent_65%),#121319] p-7">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-highlight">
-                          {activeEvent.serial} · {activeEvent.category}
-                        </span>
-                        <div>
-                          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#fcf6ea]/65">
-                            {activeEvent.subtitle}
-                          </p>
-                          <p className="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-[#fcf6ea]">
-                            {activeEvent.title}
-                          </p>
-                        </div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#fcf6ea]/55">
-                          On-Stage Competition
-                        </span>
-                      </div>
-                    ) : (
-                      <Image
-                        src={activeEvent.image}
-                        alt={`${activeEvent.title} — ${activeEvent.subtitle}`}
-                        fill
-                        sizes="(max-width: 768px) 85vw, 340px"
-                        className="object-cover"
-                        priority
-                      />
-                    )}
+                    <Image
+                      src={activeEvent.image}
+                      alt={`${activeEvent.title} — ${activeEvent.subtitle}`}
+                      fill
+                      sizes="(max-width: 768px) 85vw, 340px"
+                      className="object-cover"
+                      priority
+                    />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -613,17 +573,51 @@ export function DayOneStage({
         </section>
       </div>
 
-      {/* ACT 2 (Scrolled below Orbit): 3D Foil Collector Cards */}
+      {/* ACT 2 (Scrolled below Orbit): Video 2 (00:01–00:05) Diagonal Cutaway + 3D Foil Collector Cards */}
       <section
         aria-label="Day 1 Signature Collector Deck"
-        className="relative overflow-hidden border-t border-[#fcf6ea]/10 bg-[#09090d] px-4 py-20 sm:px-8 sm:py-28"
+        className="relative overflow-hidden border-t border-[#fcf6ea]/10 bg-[#09090d] px-4 py-24 sm:px-8 sm:py-32"
       >
+        {/* Diagonal Slanted Horizon Overlay echoing Video 2 00:01 */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#121316] to-transparent"
         />
+        {/* Giant Background Watermark Typography */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none overflow-hidden text-center font-display font-extrabold uppercase leading-none tracking-[-0.05em] text-[#fcf6ea]/[0.04]"
+          style={{ fontSize: "clamp(4.5rem, 16vw, 14rem)" }}
+        >
+          SIGNATURE STAGE
+        </div>
 
-        <div className="relative z-10 mx-auto max-w-[1380px]">
+        {/* Field Yard-Line / Stage Marks along bottom background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-8 mx-auto flex max-w-[1380px] justify-between px-8 font-mono text-2xl font-bold tracking-widest text-[#fcf6ea]/[0.06] sm:text-4xl"
+        >
+          <span>OCTET</span>
+          <span>FLIGHT OF FEET</span>
+          <span>L&apos;ALLURE</span>
+          <span>BANDS</span>
+        </div>
+
+        <div className="relative z-10 mx-auto -mt-6 max-w-[1380px]">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-highlight">
+                UTOPIA 2K27 · On-Stage Lineup
+              </span>
+              <h2 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+                On-Stage Competitions
+              </h2>
+            </div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#fcf6ea]/55">
+              Hover Cards To Tilt · Tap Register
+            </span>
+          </div>
+
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {events.map((event, idx) => (
               <CollectorFoilCard

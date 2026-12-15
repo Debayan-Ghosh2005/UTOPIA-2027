@@ -10,7 +10,6 @@ import { SponsorBanner } from "@/components/sections/SponsorBanner";
 import { Badge } from "@/components/ui/Badge";
 import { TBA } from "@/components/ui/TBA";
 import { SCHEDULE_DAYS, SCHEDULE_SLOTS } from "@/data/schedule";
-import { EVENT_CATEGORIES } from "@/data/events";
 import { useBeatClock, useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +17,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function ScheduleTimeline() {
   const [activeDay, setActiveDay] = useState<"day-1" | "day-2">("day-1");
-  const [categoryFilter, setCategoryFilter] = useState<string>("All");
   const [activeSlotIdx, setActiveSlotIdx] = useState<number>(0);
 
   const dialContainerRef = useRef<HTMLDivElement>(null);
@@ -30,19 +28,14 @@ export function ScheduleTimeline() {
   const InteractiveRing = skin.motifs.InteractiveRing;
 
   const dayMeta = SCHEDULE_DAYS.find((d) => d.id === activeDay) ?? SCHEDULE_DAYS[0];
-  const categories = useMemo(() => ["All", "Ceremony", ...EVENT_CATEGORIES.filter((c) => c !== "All")], []);
 
   const slots = useMemo(() => {
-    return SCHEDULE_SLOTS.filter((slot) => {
-      const dayMatch = slot.day === activeDay;
-      const catMatch = categoryFilter === "All" || slot.category === categoryFilter;
-      return dayMatch && catMatch;
-    });
-  }, [activeDay, categoryFilter]);
+    return SCHEDULE_SLOTS.filter((slot) => slot.day === activeDay);
+  }, [activeDay]);
 
   useEffect(() => {
     setActiveSlotIdx(0);
-  }, [activeDay, categoryFilter]);
+  }, [activeDay]);
 
   // Desktop sticky Astrolabe Clock Hand synced to scroll depth
   useEffect(() => {
@@ -128,25 +121,6 @@ export function ScheduleTimeline() {
               );
             })}
           </div>
-        </div>
-
-        {/* Category Filter Chips */}
-        <div className="mt-6 flex flex-wrap gap-1.5">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategoryFilter(cat)}
-              className={cn(
-                "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
-                categoryFilter === cat
-                  ? "bg-[#fcf6ea] text-[#07090f] font-semibold"
-                  : "border border-[#fcf6ea]/15 bg-[#fcf6ea]/[0.04] text-[#fcf6ea]/75 hover:border-[#fcf6ea]/35"
-              )}
-            >
-              {cat}
-            </button>
-          ))}
         </div>
 
         {/* Desktop Astrolabe + Scannable Program Slots */}
