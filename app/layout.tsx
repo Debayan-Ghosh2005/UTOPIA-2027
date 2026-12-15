@@ -1,19 +1,21 @@
 import { Suspense, type CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { CanvasRuler } from "@/components/motion/CanvasRuler";
-import { CustomCursor } from "@/components/motion/CustomCursor";
-import { MotionDebugHUD } from "@/components/motion/MotionDebugHUD";
-import { MotionProvider, PageTransitionStage } from "@/components/motion/MotionProvider";
-import { Preloader } from "@/components/motion/Preloader";
-import { ThemeRuntime } from "@/components/motion/ThemeRuntime";
-import { SkinProvider } from "@/components/skins/SkinProvider";
-import { SITE_CONFIG } from "@/data/site";
-import { FESTIVAL_COLORS } from "@/data/brand";
-import { ENV } from "@/lib/env";
-import { activeSkin } from "@/lib/skins/config";
-import { SKIN_FONT_CLASSES } from "@/lib/skins/fonts";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import {
+  CanvasRuler,
+  CustomCursor,
+  MotionDebugHUD,
+  MotionProvider,
+  PageTransitionStage,
+  SkinProvider,
+  ThemeRuntime,
+} from "@/components/MotionSystem";
+import { Preloader } from "@/components/Preloader";
+import { FESTIVAL_COLORS, SITE_CONFIG } from "@/data/site";
+import { ENV } from "@/lib/utils";
+import { SKIN_FONT_CLASSES } from "@/lib/fonts";
+import { activeSkin } from "@/lib/theme";
 import "./globals.css";
 
 export const viewport: Viewport = {

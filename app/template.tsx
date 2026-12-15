@@ -3,7 +3,7 @@
 import { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { MOTION_TOKENS } from "@/lib/motion";
-import { useDeviceTier } from "@/lib/useDeviceTier";
+import { useDeviceTier } from "@/lib/motion";
 
 export default function Template({ children }: { children: ReactNode }) {
   const { tier, prefersReducedMotion } = useDeviceTier();

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { GalleryArchive } from "@/components/sections/GalleryArchive";
+import { GalleryArchive } from "./GalleryArchive";
 import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { ENV } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Gallery",

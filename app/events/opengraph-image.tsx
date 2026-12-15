@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { BRAND_ASSETS } from "@/data/brand";
-import { activeSkin } from "@/lib/skins/config";
+import { BRAND_ASSETS } from "@/data/site";
+import { activeSkin } from "@/lib/theme";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

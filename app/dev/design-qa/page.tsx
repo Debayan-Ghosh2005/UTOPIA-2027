@@ -1,9 +1,12 @@
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { ImageTextVariant, ImageWithText } from "@/components/ui/ImageWithText";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import {
+  Badge,
+  Button,
+  Card,
+  type ImageTextVariant,
+  ImageWithText,
+  SectionHeading,
+} from "@/components/ui";
 
 const IMAGE_VARIANTS: ImageTextVariant[] = [
   "overlay",

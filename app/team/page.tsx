@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { TeamDirectory } from "@/components/sections/TeamDirectory";
+import { TeamDirectory } from "./TeamDirectory";
 import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { ENV } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Team",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { AboutExperience } from "@/components/sections/AboutExperience";
+import { AboutExperience } from "./AboutExperience";
 import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { ENV } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About",

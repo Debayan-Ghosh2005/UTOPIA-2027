@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { EVENTS_DATA } from "@/data/events";
-import { ENV } from "@/lib/env";
+import { ENV } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

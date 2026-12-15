@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { FESTIVAL_COLORS } from "@/data/brand";
-import { SPONSOR_STATS } from "@/data/sponsors";
+import { FESTIVAL_COLORS, SPONSOR_STATS } from "@/data/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

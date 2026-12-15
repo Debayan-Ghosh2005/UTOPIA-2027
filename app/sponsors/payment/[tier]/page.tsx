@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { SponsorPackageArtwork } from "@/components/sections/SponsorPackageArtwork";
-import { SPONSOR_SUBMISSION_URL, SPONSOR_TIERS } from "@/data/sponsors";
-import styles from "@/components/sections/SponsorsExperience.module.css";
+import { SponsorPackageArtwork } from "@/app/sponsors/SponsorPackageArtwork";
+import { SPONSOR_SUBMISSION_URL, SPONSOR_TIERS } from "@/data/site";
+import styles from "@/app/sponsors/SponsorsExperience.module.css";
 
 export const metadata: Metadata = {
   title: "Sponsorship next steps",

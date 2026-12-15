@@ -14,22 +14,19 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import { RouteIntro } from "@/components/motion/RouteIntro";
-import { FlightOfFeetDetail } from "@/components/sections/events/FlightOfFeetDetail";
-import { LAllureDetail } from "@/components/sections/events/LAllureDetail";
-import { MusicEventDetail } from "@/components/sections/events/MusicEventDetail";
-import { SponsorBanner } from "@/components/sections/SponsorBanner";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { TBA } from "@/components/ui/TBA";
+import { RouteIntro } from "@/components/MotionSystem";
+import { FlightOfFeetDetail } from "./FlightOfFeetDetail";
+import { LAllureDetail } from "./LAllureDetail";
+import { MusicEventDetail } from "./MusicEventDetail";
+import { SponsorBanner } from "@/components/SponsorBanner";
+import { Badge, Button, TBA } from "@/components/ui";
 import {
   BAND_PERFORMANCE_DETAILS,
   EVENTS_DATA,
   OCTET_DETAILS,
 } from "@/data/events";
 import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
-import { isExternalHref } from "@/lib/utils";
+import { ENV, isExternalHref } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -67,14 +64,6 @@ export default async function EventDetailPage({ params }: PageProps) {
 
   if (event.slug === "l-allure") {
     return <LAllureDetail event={event} />;
-  }
-
-  if (event.slug === "octet") {
-    return <MusicEventDetail event={event} details={OCTET_DETAILS} />;
-  }
-
-  if (event.slug === "band-performance") {
-    return <MusicEventDetail event={event} details={BAND_PERFORMANCE_DETAILS} />;
   }
 
   if (event.slug === "octet") {
@@ -331,16 +320,6 @@ export default async function EventDetailPage({ params }: PageProps) {
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   ))
-                ) : event.registrationUrl === `/events/${event.slug}` ? (
-                  <Button
-                    href="/revealing-soon"
-                    variant="outline"
-                    size="md"
-                    className="w-full !rounded-full !border-[#fcf6ea]/25 !bg-[#fcf6ea]/5 !text-[#fcf6ea] hover:!border-highlight hover:!text-highlight"
-                  >
-                    Updates Announcing Soon
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
                 ) : event.registrationUrl === `/events/${event.slug}` ? (
                   <Button
                     href="/revealing-soon"

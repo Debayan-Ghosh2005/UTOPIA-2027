@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { EventsExplorer } from "@/components/sections/EventsExplorer";
+import { EventsExplorer } from "./EventsExplorer";
 import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { ENV } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Events",

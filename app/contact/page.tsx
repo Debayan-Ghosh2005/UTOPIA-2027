@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ContactExperience } from "@/components/sections/ContactExperience";
+import { ContactExperience } from "./ContactExperience";
 import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { ENV } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact",
