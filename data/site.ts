@@ -124,7 +124,6 @@ export const SITE_CONFIG = {
     { label: "Schedule", href: "/schedule" },
     { label: "Gallery", href: "/gallery" },
     { label: "Team", href: "/team" },
-    { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
   socials: [

@@ -9,7 +9,6 @@ import {
   DayOneStage,
   EventsViewMode,
 } from "@/components/sections/events/DayOneStage";
-import { DayTwoStage } from "@/components/sections/events/DayTwoStage";
 import { OffstageStage } from "@/components/sections/events/OffstageStage";
 import { EVENTS_DATA } from "@/data/events";
 
@@ -18,10 +17,6 @@ export function EventsExplorer() {
 
   const day1Events = useMemo(
     () => EVENTS_DATA.filter((e) => e.dayTrack === "day-1"),
-    []
-  );
-  const day2Events = useMemo(
-    () => EVENTS_DATA.filter((e) => e.dayTrack === "day-2"),
     []
   );
   const offstageEvents = useMemo(
@@ -39,18 +34,8 @@ export function EventsExplorer() {
   if (activeView === "day-1") {
     return (
       <div className="bg-[#121316]">
-        <RouteIntro variant="deck-fan" chapterCode="03" label="On-Stage Events" />
+        <RouteIntro variant="deck-fan" chapterCode="03" label="On-Stage Competition" />
         <DayOneStage events={day1Events} onSwitchView={switchView} />
-      </div>
-    );
-  }
-
-  if (activeView === "day-2") {
-    return (
-      <div className="bg-[#09090d]">
-        <RouteIntro variant="deck-fan" chapterCode="03" label="Live Performances" />
-        <DayTwoStage events={day2Events} onSwitchView={switchView} />
-        <SponsorBanner />
       </div>
     );
   }
@@ -78,21 +63,21 @@ export function EventsExplorer() {
           Explore Events.
         </h1>
 
-        {/* On-Stage & Live Performances dominate the viewport cleanly */}
-        <div className="grid flex-1 gap-3.5 md:grid-cols-2 md:gap-5">
+        <div className="grid flex-1 gap-4 md:grid-cols-12 md:gap-5">
+          {/* Primary Wide Tile: On-Stage Competition */}
           <button
             type="button"
             onClick={() => switchView("day-1")}
             data-cursor="view"
-            className="group relative flex min-h-[210px] items-end overflow-hidden rounded-[1.75rem] border border-ink/20 bg-[#08090d] p-6 text-left text-[#fcf6ea] shadow-elev-3 transition-transform duration-500 hover:-translate-y-1 sm:rounded-[2rem] sm:p-9"
+            className="group relative flex min-h-[260px] items-end overflow-hidden rounded-[1.75rem] border border-ink/20 bg-[#08090d] p-6 text-left text-[#fcf6ea] shadow-elev-3 transition-transform duration-500 hover:-translate-y-1 sm:rounded-[2rem] sm:p-9 md:col-span-7"
           >
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <Image
                 src="/images/events/dance-group-audition.jpg"
-                alt="On-Stage Events"
+                alt="On-Stage Competition"
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 58vw"
                 className="object-cover opacity-65 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-80"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-[#08090d]/45 to-transparent" />
@@ -102,51 +87,41 @@ export function EventsExplorer() {
               className="relative z-10 font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em]"
               style={{ fontSize: "clamp(2.6rem, 5vw, 4.5rem)" }}
             >
-              On-Stage Events
+              On-Stage Competition
             </h2>
           </button>
 
+          {/* Secondary Tile: Off-Stage Events */}
           <button
             type="button"
-            onClick={() => switchView("day-2")}
+            onClick={() => switchView("offstage")}
             data-cursor="view"
-            className="group relative flex min-h-[210px] items-end overflow-hidden rounded-[1.75rem] border border-ink/20 bg-[#120d10] p-6 text-left text-[#fcf6ea] shadow-elev-3 transition-transform duration-500 hover:-translate-y-1 sm:rounded-[2rem] sm:p-9"
+            className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[1.75rem] border border-ink/20 bg-[#0b0d14] p-6 text-left text-[#fcf6ea] shadow-elev-3 transition-transform duration-500 hover:-translate-y-1 sm:rounded-[2rem] sm:p-9 md:col-span-5"
           >
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <Image
-                src="/gallery/7.svg"
-                alt="Live Performances"
+                src="/gallery/29.svg"
+                alt="Off-Stage Events"
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover opacity-60 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-75"
+                sizes="(max-width: 768px) 100vw, 42vw"
+                className="object-cover opacity-45 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-65"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d090c] via-[#0d090c]/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-[#08090d]/55 to-transparent" />
             </div>
+
+            <span className="relative z-10 self-end inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 text-[#fcf6ea] transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-highlight group-hover:text-[#07090f]">
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </span>
 
             <h2
               className="relative z-10 font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em]"
-              style={{ fontSize: "clamp(2.6rem, 5vw, 4.5rem)" }}
+              style={{ fontSize: "clamp(2.4rem, 4.2vw, 3.8rem)" }}
             >
-              Live Performances
+              Off-Stage Events
             </h2>
           </button>
         </div>
-
-        {/* Full-Width Off-Stage Events Card Directly Below Both — Zero Scrolling */}
-        <button
-          type="button"
-          onClick={() => switchView("offstage")}
-          data-cursor="view"
-          className="group flex shrink-0 items-center justify-between rounded-[1.5rem] border border-ink/20 bg-[#0b0d14] px-6 py-5 text-left text-[#fcf6ea] shadow-elev-3 transition-colors duration-300 hover:bg-[#141826] sm:rounded-[1.75rem] sm:px-9 sm:py-6"
-        >
-          <h2 className="font-display text-2xl font-extrabold uppercase tracking-[-0.03em] sm:text-4xl">
-            Off-Stage Events
-          </h2>
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 text-[#fcf6ea] transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-highlight group-hover:text-[#07090f]">
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </span>
-        </button>
       </section>
     </div>
   );

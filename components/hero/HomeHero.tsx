@@ -123,11 +123,8 @@ export function HomeHero() {
           </a>
         </div>
 
-        {/* Sculptural Clean Title + Official Flame Crest Payoff */}
-        <div
-          ref={titleGroupRef}
-          className="my-auto flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:py-12"
-        >
+        {/* Sculptural Clean Title Only (No NOW MAKE IT / subheadline / gallery clutter) */}
+        <div ref={titleGroupRef} className="my-auto py-8 sm:py-12">
           <h1
             className="mix-difference-hero hero-stagger font-display font-extrabold uppercase leading-[0.86] tracking-[-0.045em]"
             style={{ fontSize: "clamp(4rem, 14.5vw, 11.5rem)" }}
@@ -135,17 +132,6 @@ export function HomeHero() {
             <span className="block">{SITE_CONFIG.hero.headlineLines[0]}</span>
             <span className="block italic text-highlight">{SITE_CONFIG.hero.headlineLines[1]}</span>
           </h1>
-
-          <div className="hero-stagger hidden shrink-0 items-center justify-center overflow-hidden rounded-[2rem] border border-[#FAF1E8]/20 bg-[#2E2320]/90 p-3 shadow-[0_24px_70px_rgba(228,61,37,0.28)] backdrop-blur-md lg:flex lg:h-52 lg:w-52">
-            <Image
-              src="/brand/official-logo.jpg"
-              alt="UTOPIA 2K27 Official Approved Logo"
-              width={200}
-              height={200}
-              priority
-              className="h-full w-full rounded-[1.4rem] object-contain"
-            />
-          </div>
         </div>
 
         {/* Primary Sponsor & Event CTAs + Designer Architectural Countdown */}

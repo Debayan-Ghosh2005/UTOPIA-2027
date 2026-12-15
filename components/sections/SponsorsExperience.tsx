@@ -5,7 +5,6 @@ import {
   Recycle, Sparkles, Theater, Utensils,
 } from "lucide-react";
 import { SIDE_SPONSOR_EVENTS, SPONSOR_TIERS } from "@/data/sponsors";
-import { FaqAccordion } from "./FaqAccordion";
 import { SponsorEventCarousel } from "./SponsorEventCarousel";
 import { SponsorReach } from "./SponsorReach";
 import styles from "./SponsorsExperience.module.css";
@@ -115,19 +114,6 @@ export function SponsorsExperience() {
               Discuss an event partnership <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="sponsors-faq-title">
-        <div className={styles.shell}>
-          <header className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}><span /> Partnership FAQ</p>
-              <h2 id="sponsors-faq-title">Frequently asked questions</h2>
-            </div>
-            <p>Quick answers on deliverables, stalls, LED branding, and custom brand partnerships.</p>
-          </header>
-          <FaqAccordion surface="dark" defaultCategory="Sponsors & Partners" showCategoryTabs={false} />
         </div>
       </section>
     </div>

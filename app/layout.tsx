@@ -86,8 +86,8 @@ export default function RootLayout({
         {/* Subtle canvas grain overlay driven by active skin opacity */}
         <div
           aria-hidden="true"
-          className="paper-grain-overlay pointer-events-none fixed inset-0 z-[95] mix-blend-soft-light"
-          style={{ opacity: "var(--grain-opacity, 0.025)" }}
+          className="paper-grain-overlay pointer-events-none fixed inset-0 z-[95] mix-blend-multiply"
+          style={{ opacity: "var(--grain-opacity, 0.03)" }}
         />
 
         {/* Global Monet-inspired water reflection SVG displacement filter */}

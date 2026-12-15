@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/schedule",
     "/gallery",
     "/team",
-    "/faq",
     "/contact",
   ].map((route) => ({
     url: `${ENV.siteUrl}${route}`,

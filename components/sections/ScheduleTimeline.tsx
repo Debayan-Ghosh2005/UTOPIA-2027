@@ -9,7 +9,6 @@ import { useSkin } from "@/components/skins/SkinProvider";
 import { SponsorBanner } from "@/components/sections/SponsorBanner";
 import { Badge } from "@/components/ui/Badge";
 import { TBA } from "@/components/ui/TBA";
-import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SCHEDULE_DAYS, SCHEDULE_SLOTS } from "@/data/schedule";
 import { EVENT_CATEGORIES } from "@/data/events";
 import { useBeatClock, useDeviceCapabilities } from "@/lib/motion";
@@ -18,7 +17,7 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(ScrollTrigger);
 
 export function ScheduleTimeline() {
-  const [activeDay, setActiveDay] = useState<"auditions" | "day-1" | "day-2">("auditions");
+  const [activeDay, setActiveDay] = useState<"day-1" | "day-2">("day-1");
   const [categoryFilter, setCategoryFilter] = useState<string>("All");
   const [activeSlotIdx, setActiveSlotIdx] = useState<number>(0);
 
@@ -97,9 +96,9 @@ export function ScheduleTimeline() {
             </span>
             <h1
               className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#fcf6ea]"
-              style={{ fontSize: "clamp(2.6rem, 6.2vw, 5.4rem)" }}
+              style={{ fontSize: "clamp(2.8rem, 6.2vw, 5.4rem)" }}
             >
-              Auditions &amp; Program Schedule.
+              Schedule Announcing Soon.
             </h1>
             <p className="max-w-xl text-sm leading-relaxed text-[#fcf6ea]/75 sm:text-base">
               {dayMeta.subtitle}
@@ -204,7 +203,7 @@ export function ScheduleTimeline() {
                 : "Official Schedule"}
             </h2>
 
-            {SCHEDULE_SLOTS.length > 0 && slots.length > 0 && (
+            {slots.length > 0 ? (
               slots.map((slot, idx) => {
                 const isSelected = idx === activeSlotIdx;
                 return (
@@ -236,7 +235,7 @@ export function ScheduleTimeline() {
                             <Sparkles className="h-3 w-3" /> Flagship
                           </span>
                         )}
-                        {slot.isTBA && <Badge variant="tba">Time TBA</Badge>}
+                        {slot.isTBA && <Badge variant="tba">TBA</Badge>}
                       </div>
                     </div>
 
@@ -254,31 +253,26 @@ export function ScheduleTimeline() {
                       </p>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#fcf6ea]/10 pt-3 text-xs text-[#fcf6ea]/65">
-                      <div className="flex flex-wrap items-center gap-4">
-                        <span className="inline-flex items-center gap-1.5">
-                          <MapPin className="h-3.5 w-3.5 text-highlight" aria-hidden="true" />
-                          {slot.venue}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                          {dayMeta.dateLabel}
-                        </span>
-                      </div>
-                      {slot.href && (
-                        <TransitionLink
-                          href={slot.href}
-                          className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-highlight hover:underline"
-                        >
-                          Open Event →
-                        </TransitionLink>
-                      )}
+                    <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[#fcf6ea]/10 pt-3 text-xs text-[#fcf6ea]/65">
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-highlight" aria-hidden="true" />
+                        {slot.venue}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        {dayMeta.dateLabel}
+                      </span>
                     </div>
                   </div>
                 );
               })
-            )}
-            {slots.length === 0 && (
+            ) : SCHEDULE_SLOTS.length === 0 ? (
+              <TBA
+                badgeText="29–30 Jan 2027"
+                title="Detailed Event Timings Announcing Soon"
+                description="UTOPIA 2K27 takes place on 29 & 30 January 2027 at MCKV Institute of Engineering, Liluah, Howrah. The event-wise schedule will be published here once finalised."
+              />
+            ) : (
               <TBA
                 badgeText="Filtered Out"
                 title="No schedule slots match that filter"

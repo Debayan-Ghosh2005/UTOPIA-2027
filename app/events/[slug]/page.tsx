@@ -86,31 +86,45 @@ export default async function EventDetailPage({ params }: PageProps) {
 
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-7">
-            <div className="relative aspect-[16/11] w-full overflow-hidden rounded-3xl border border-ink/15 bg-[#070910] shadow-elev-3">
-              <Image
-                src={event.image}
-                alt={`${event.title} — ${event.subtitle}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070910] via-[#070910]/35 to-transparent"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-[#fcf6ea]">
+            {event.slug === "octet" || event.slug === "band-performance" ? (
+              <div className="rounded-3xl border border-ink/15 bg-[#070910] p-6 text-[#fcf6ea] shadow-elev-3 sm:p-10">
                 <div className="flex flex-wrap gap-2">
                   <Badge variant="highlight">
                     {event.category} · {event.subtitle}
                   </Badge>
                   {event.isTBA && <Badge variant="tba">Lineup TBA</Badge>}
                 </div>
-                <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
+                <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
                   {event.title}
                 </h1>
               </div>
-            </div>
+            ) : (
+              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-3xl border border-ink/15 bg-[#070910] shadow-elev-3">
+                <Image
+                  src={event.image}
+                  alt={`${event.title} — ${event.subtitle}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070910] via-[#070910]/35 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-[#fcf6ea]">
+                  <div className="flex flex-wrap gap-2">
+                    <Badge variant="highlight">
+                      {event.category} · {event.subtitle}
+                    </Badge>
+                    {event.isTBA && <Badge variant="tba">Lineup TBA</Badge>}
+                  </div>
+                  <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
+                    {event.title}
+                  </h1>
+                </div>
+              </div>
+            )}
 
             <div className="space-y-3">
               <h2 className="font-display text-2xl font-bold text-ink">About This Stage</h2>

@@ -2,59 +2,21 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ChangeEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Expand,
-  ImagePlus,
   Move,
-  Trash2,
-  Upload,
   X,
 } from "lucide-react";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { SponsorBanner } from "@/components/sections/SponsorBanner";
-import { GALLERY_CLUSTERS, GalleryCategory, GalleryCluster } from "@/data/gallery";
+import { GALLERY_CLUSTERS, GalleryCluster } from "@/data/gallery";
 import { useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-
-const STORAGE_KEY = "utopia2k27_uploaded_gallery_v1";
-
-interface UploadedFrame {
-  src: string;
-  label: string;
-  category: GalleryCategory;
-}
-
-function resizePhotoToDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new window.Image();
-      img.onload = () => {
-        const maxDim = 1100;
-        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(img.width * scale));
-        canvas.height = Math.max(1, Math.round(img.height * scale));
-        const ctx = canvas.getContext("2d");
-        if (!ctx) {
-          resolve(String(reader.result));
-          return;
-        }
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", 0.82));
-      };
-      img.onerror = () => reject(new Error("Could not decode image"));
-      img.src = String(reader.result);
-    };
-    reader.onerror = () => reject(new Error("Could not read file"));
-    reader.readAsDataURL(file);
-  });
-}
 
 const CurvedSpatialGallery = dynamic(
   () =>
@@ -72,11 +34,6 @@ export function GalleryArchive() {
     cluster: GalleryCluster;
     frameIdx: number;
   } | null>(null);
-  const [uploadModalOpen, setUploadModalOpen] = useState(false);
-  const [uploadCategory, setUploadCategory] = useState<GalleryCategory>("Stage");
-  const [uploadBusy, setUploadBusy] = useState(false);
-  const [uploadStatus, setUploadStatus] = useState<string | null>(null);
-  const [uploadedFrames, setUploadedFrames] = useState<UploadedFrame[]>([]);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef<number>(0);
@@ -87,70 +44,7 @@ export function GalleryArchive() {
 
   const { isDesktopPointer, prefersReducedMotion, enableWebGL } = useDeviceCapabilities();
 
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as UploadedFrame[];
-        if (Array.isArray(parsed)) setUploadedFrames(parsed);
-      }
-    } catch {
-      // ignore storage read errors
-    }
-  }, []);
-
-  const persistUploads = (next: UploadedFrame[]) => {
-    setUploadedFrames(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      setUploadStatus("Browser storage is full — remove older photos or upload fewer files.");
-    }
-  };
-
-  const handlePhotoFiles = async (e: ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-    setUploadBusy(true);
-    setUploadStatus(null);
-    try {
-      const processed: UploadedFrame[] = [];
-      for (const file of Array.from(files).slice(0, 6)) {
-        const dataUrl = await resizePhotoToDataUrl(file);
-        processed.push({
-          src: dataUrl,
-          label: file.name.replace(/\.[^.]+$/, "").slice(0, 40) || "Festival Photo",
-          category: uploadCategory,
-        });
-      }
-      const combined = [...processed, ...uploadedFrames].slice(0, 12);
-      persistUploads(combined);
-      setUploadStatus(`Added ${processed.length} photo(s) live to your Gallery Preview.`);
-    } catch {
-      setUploadStatus("Could not process one or more files. Please choose valid images.");
-    } finally {
-      setUploadBusy(false);
-      e.target.value = "";
-    }
-  };
-
-  const clusters = useMemo<GalleryCluster[]>(() => {
-    if (uploadedFrames.length === 0) return GALLERY_CLUSTERS;
-    const padded: UploadedFrame[] = [...uploadedFrames];
-    while (padded.length < 6) {
-      padded.push(uploadedFrames[padded.length % uploadedFrames.length]);
-    }
-    const uploadCluster: GalleryCluster = {
-      id: "cl-uploads",
-      title: "Uploaded Festival Moments",
-      year: "2026",
-      category: uploadedFrames[0].category,
-      tags: ["LOCAL UPLOAD", "PREVIEW", "UTOPIA 2K27"],
-      summary: "Photos uploaded directly via Website Photo Upload.",
-      frames: padded.slice(0, 6).map((f) => ({ src: f.src, label: f.label })),
-    };
-    return [uploadCluster, ...GALLERY_CLUSTERS];
-  }, [uploadedFrames]);
+  const clusters = GALLERY_CLUSTERS;
   const cycleCount = 3;
   const centerCycle = Math.floor(cycleCount / 2);
 
@@ -368,10 +262,10 @@ export function GalleryArchive() {
               isOpen={Boolean(zoomedCluster)}
             />
 
-            {/* Bottom Hover Cluster Indicator + Upload Button */}
+            {/* Bottom Hover Cluster Indicator */}
             <div
               className={cn(
-                "pointer-events-none absolute inset-x-0 bottom-6 z-20 flex flex-wrap items-center justify-center gap-3 px-4 transition-opacity duration-300",
+                "pointer-events-none absolute inset-x-0 bottom-6 z-20 flex justify-center px-4 transition-opacity duration-300",
                 zoomedCluster ? "opacity-0" : "opacity-100"
               )}
             >
@@ -384,19 +278,10 @@ export function GalleryArchive() {
                   </span>
                 ) : (
                   <span>
-                    Archive Live · Drag Or Scroll Slowly · Click Any Grid
+                    Archive Live · Drag Or Scroll Slowly Through The Horizon · Click Any Grid
                   </span>
                 )}
               </div>
-
-              <button
-                type="button"
-                onClick={() => setUploadModalOpen(true)}
-                className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-accent/60 bg-accent px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FAF1E8] shadow-[0_12px_30px_rgba(228,61,37,0.35)] transition-colors hover:bg-highlight hover:text-[#161110]"
-              >
-                <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
-                Upload Photos
-              </button>
             </div>
           </section>
         </div>
@@ -405,26 +290,16 @@ export function GalleryArchive() {
         /* MOBILE / REDUCED-MOTION TOUCH CLUSTER GALLERY                     */
         /* ================================================================= */
         <section className="mx-auto max-w-[1360px] px-4 pb-16 pt-32 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#fcf6ea]/15 pb-6">
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight">
-                Spatial Archive · {clusters.length} Clusters
-              </span>
-              <h1 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-[-0.04em]">
-                Past Editions Grid.
-              </h1>
-              <p className="mt-2 text-sm text-[#fcf6ea]/75">
-                Tap any multi-frame grid to open smoothly into the infinite showcase.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setUploadModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-accent/60 bg-accent px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FAF1E8] transition-colors hover:bg-highlight hover:text-[#161110]"
-            >
-              <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
-              Upload Photos
-            </button>
+          <div className="border-b border-[#fcf6ea]/15 pb-6">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight">
+              Spatial Archive · {clusters.length} Clusters
+            </span>
+            <h1 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-[-0.04em]">
+              Past Editions Grid.
+            </h1>
+            <p className="mt-2 text-sm text-[#fcf6ea]/75">
+              Tap any multi-frame grid to open smoothly into the infinite showcase.
+            </p>
           </div>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -632,134 +507,6 @@ export function GalleryArchive() {
                 </div>
               </div>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Website Photo Upload Modal */}
-      <AnimatePresence>
-        {uploadModalOpen && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Website Photo Upload"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[92] flex items-center justify-center bg-[#07080d]/85 p-4 backdrop-blur-xl"
-            onClick={() => setUploadModalOpen(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.96, y: 12 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.96, y: 12 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-3xl border border-[#fcf6ea]/20 bg-[#121010] p-6 text-[#FAF1E8] shadow-2xl sm:p-8"
-            >
-              <div className="flex items-start justify-between gap-4 border-b border-[#fcf6ea]/15 pb-4">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
-                    Gallery Tooling
-                  </span>
-                  <h2 className="mt-1 font-display text-2xl font-bold">
-                    Website Photo Upload
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setUploadModalOpen(false)}
-                  aria-label="Close photo upload dialog"
-                  className="rounded-full border border-[#fcf6ea]/20 p-2 text-[#fcf6ea]/80 hover:border-highlight hover:text-highlight"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="mt-5 space-y-5">
-                <div>
-                  <label className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#fcf6ea]/70">
-                    Category Tag
-                  </label>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {(["Stage", "Dance", "Music", "Crowd", "Backstage"] as GalleryCategory[]).map((cat) => (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setUploadCategory(cat)}
-                        className={cn(
-                          "rounded-full px-3 py-1 text-xs font-medium transition-colors",
-                          uploadCategory === cat
-                            ? "bg-accent text-[#FAF1E8]"
-                            : "border border-[#fcf6ea]/20 text-[#fcf6ea]/75 hover:border-[#fcf6ea]/50"
-                        )}
-                      >
-                        {cat}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#fcf6ea]/25 bg-[#1a1615] p-8 text-center transition-colors hover:border-highlight">
-                  <Upload className="h-6 w-6 text-highlight" aria-hidden="true" />
-                  <span className="text-sm font-semibold">
-                    {uploadBusy ? "Processing photos..." : "Select photos to add to Gallery Preview"}
-                  </span>
-                  <span className="text-xs text-[#fcf6ea]/60">
-                    JPG, PNG, WebP or SVG · Stored locally in browser &amp; added to Grid
-                  </span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    disabled={uploadBusy}
-                    onChange={(e) => void handlePhotoFiles(e)}
-                    className="sr-only"
-                  />
-                </label>
-
-                {uploadStatus && (
-                  <p className="rounded-xl border border-highlight/30 bg-highlight/10 px-4 py-2.5 text-xs text-highlight">
-                    {uploadStatus}
-                  </p>
-                )}
-
-                {uploadedFrames.length > 0 && (
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs text-[#fcf6ea]/75">
-                      <span>Uploaded in this browser ({uploadedFrames.length}/12)</span>
-                      <button
-                        type="button"
-                        onClick={() => persistUploads([])}
-                        className="inline-flex items-center gap-1 text-accent hover:underline"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        Clear All
-                      </button>
-                    </div>
-                    <div className="grid grid-cols-4 gap-2">
-                      {uploadedFrames.map((uf, idx) => (
-                        <div key={idx} className="relative aspect-square overflow-hidden rounded-lg border border-[#fcf6ea]/15">
-                          <Image
-                            src={uf.src}
-                            alt={uf.label}
-                            fill
-                            unoptimized
-                            sizes="100px"
-                            className="object-cover"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <p className="border-t border-[#fcf6ea]/10 pt-3 text-[11px] leading-relaxed text-[#fcf6ea]/60">
-                  Note for Organizers: For permanent site-wide publishing across all visitors on Vercel, drop compressed photos into{" "}
-                  <code className="rounded bg-[#fcf6ea]/10 px-1 py-0.5 text-[#FAF1E8]">public/gallery/</code>{" "}
-                  and register them in <code className="rounded bg-[#fcf6ea]/10 px-1 py-0.5 text-[#FAF1E8]">data/gallery.ts</code>.
-                </p>
-              </div>
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
