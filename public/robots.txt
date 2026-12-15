@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dev/
+Disallow: /api/
+Disallow: /revealing-soon
+
+Host: https://utopia-2027.vercel.app
+Sitemap: https://utopia-2027.vercel.app/sitemap.xml

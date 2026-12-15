@@ -16,14 +16,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${ENV.siteUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: route === "" || route === "/sponsors" ? 1 : 0.8,
+    priority:
+      route === "" || route === "/sponsors"
+        ? 1
+        : route === "/events"
+          ? 0.9
+          : 0.8,
   }));
 
   const eventRoutes = EVENTS_DATA.map((ev) => ({
     url: `${ENV.siteUrl}/events/${ev.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: 0.7,
+    priority: 0.8,
   }));
 
   return [...staticRoutes, ...eventRoutes];
