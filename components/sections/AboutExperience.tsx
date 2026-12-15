@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { Plus } from "lucide-react";
 import { AboutActs } from "@/components/sections/AboutActs";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
@@ -34,6 +35,25 @@ const HERO_SLIDES = [
     body: "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering — celebrating music, dance, art, fashion, creativity, and student talent across on-stage competitions, off-stage events, and upcoming live performances.",
     image: "/gallery/14.svg",
     location: "29–30 January 2027 · MCKVIE Campus",
+  },
+] as const;
+
+const ABOUT_FAQS = [
+  {
+    q: "When and where is UTOPIA 2K27 hosted?",
+    a: "Tentatively scheduled for 29–30 January 2027 at the MCKV Institute of Engineering campus in Liluah, Howrah, West Bengal.",
+  },
+  {
+    q: "How do students register for competitions?",
+    a: "Visit the Events page to check audition schedules, eligibility, and official registration links. Dance (Flight of Feet & Group Dance) and Fashion Show (L'Allure) registration forms are currently active.",
+  },
+  {
+    q: "How can brands partner or sponsor UTOPIA 2K27?",
+    a: "Explore partnership tiers on the Sponsors page and submit the Become a Sponsor form, or contact our student desk directly through the Contact page.",
+  },
+  {
+    q: "When will the day-wise schedule and guest lineup be announced?",
+    a: "Final day-wise timings and performing guest artists will be unveiled progressively on the Schedule and Home pages ahead of the festival.",
   },
 ] as const;
 
@@ -79,6 +99,7 @@ export function AboutExperience() {
   );
 
   const [slideIdx, setSlideIdx] = useState(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   // Auto-advance hero slideshow like pda.archi
   useEffect(() => {
@@ -397,6 +418,54 @@ export function AboutExperience() {
           </motion.div>
         </section>
       </div>
+
+      {/* ================================================================= */}
+      {/* 5. COMPACT FAQ SECTION AT END OF ABOUT PAGE                       */}
+      {/* ================================================================= */}
+      <section aria-label="Frequently Asked Questions" className="border-t border-[#141414]/15 bg-bg py-16 text-[#141414] sm:py-24">
+        <div className="mx-auto grid max-w-[1400px] gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:px-12">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+              Quick Answers
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#141414] sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="divide-y divide-[#141414]/15 border-y border-[#141414]/15 lg:col-span-8">
+            {ABOUT_FAQS.map((item, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div key={item.q}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-accent"
+                  >
+                    <span className="font-display text-lg font-semibold tracking-tight sm:text-xl">
+                      {item.q}
+                    </span>
+                    <Plus
+                      aria-hidden="true"
+                      className={cn(
+                        "h-4 w-4 shrink-0 text-accent transition-transform duration-200",
+                        isOpen && "rotate-45"
+                      )}
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="max-w-2xl pb-5 text-sm leading-relaxed text-[#141414]/75 sm:text-base">
+                      {item.a}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
