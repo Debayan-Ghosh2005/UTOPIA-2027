@@ -16,9 +16,9 @@ const MYSTERY_ATTRACTIONS = [
     categoryLabel: "Guest Artist",
     title: "Artist Announcing Soon",
     subtitle: "One Guest Artist · Identity Undisclosed",
-    image: "/gallery/3.svg",
+    image: "/images/art/artist-day1-silhouette.jpg",
     alt: "Day 01 guest artist silhouette",
-    accentHex: "#E43D25",
+    accentHex: "#d9381e",
   },
   {
     id: "day-2-attraction",
@@ -26,7 +26,7 @@ const MYSTERY_ATTRACTIONS = [
     categoryLabel: "Band & DJ",
     title: "Band & DJ Announcing Soon",
     subtitle: "One Musical Band & One DJ · Identities Undisclosed",
-    image: "/gallery/9.svg",
+    image: "/images/art/artist-day2-silhouette.jpg",
     alt: "Day 02 band and DJ silhouette",
     accentHex: "#f5b841",
   },
@@ -103,19 +103,8 @@ export function LineupReveal() {
                 alt={item.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-center opacity-55 brightness-50 contrast-125 grayscale transition-transform duration-700 group-hover:scale-105"
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
-              {/* Crisp Artist Silhouette Cutout Over Real Stage Lights */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 200 260"
-                className="pointer-events-none absolute bottom-0 left-1/2 h-[78%] w-auto -translate-x-1/2 text-[#070910] opacity-90 drop-shadow-[0_-12px_36px_rgba(245,184,65,0.28)]"
-              >
-                <path
-                  d="M100 28c14 0 24 11 24 26s-10 26-24 26-24-11-24-26 10-26 24-26zm-48 112c6-26 24-44 48-44s42 18 48 44l14 78c2 12-5 24-17 26-10 2-19-4-22-14l-10-40h-26l-10 40c-3 10-12 16-22 14-12-2-19-14-17-26l14-78z"
-                  fill="currentColor"
-                />
-              </svg>
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-hover:opacity-90"
