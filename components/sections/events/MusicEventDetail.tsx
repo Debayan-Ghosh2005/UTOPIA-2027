@@ -133,24 +133,14 @@ export function MusicEventDetail({
                     aria-hidden="true"
                   />
                 </div>
-                <div
-                  className={
-                    isBand
-                      ? "relative aspect-[16/10] w-full overflow-hidden bg-[#070910]"
-                      : "relative aspect-square w-full overflow-hidden bg-[#070910]"
-                  }
-                >
+                <div className="relative aspect-square w-full overflow-hidden bg-[#070910]">
                   <Image
                     src={details.poster.src}
                     alt={details.poster.alt}
                     fill
                     priority
                     sizes="(max-width: 640px) 100vw, 448px"
-                    className={
-                      isBand
-                        ? "object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        : "object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                    }
+                    className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
               </button>

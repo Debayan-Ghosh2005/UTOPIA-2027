@@ -356,9 +356,9 @@ export const BAND_PERFORMANCE_DETAILS: MusicTrackEventDetails = {
   eligibility: "Auditions are conducted based on submitted band performance videos.",
   mandatoryNotice: "Registration is mandatory for all participating bands.",
   poster: {
-    src: "/images/art/music-alaap.jpg",
-    alt: "UTOPIA 2K27 — Live Band Performance Artwork",
-    label: "Live Band Showcase Artwork",
+    src: "/images/events/octet-singing-poster.jpg",
+    alt: "UTOPIA 2K27 — Band Performance & Music Auditions Official Poster",
+    label: "Music Auditions Official Poster",
   },
   auditionSchedule: [],
   submissionSummary:
@@ -528,7 +528,7 @@ export const EVENTS_DATA: EventItem[] = [
     whatsappUrl: MUSIC_SHARED_LINKS.whatsappUrl,
     coordinators: MUSIC_COORDINATORS,
     featured: false,
-    image: "/images/art/music-alaap.jpg",
+    image: "/images/events/octet-singing-poster.jpg",
   },
 
   // ======================== LIVE PERFORMANCES (3 ATTRACTIONS) ========================
