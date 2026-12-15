@@ -270,6 +270,112 @@ export const L_ALLURE_DETAILS: LAllureDetails = {
   ],
 };
 
+export interface MusicAuditionRow {
+  date: string;
+  time: string;
+  venue: string;
+}
+
+export interface MusicTrackEventDetails {
+  slug: "octet" | "band-performance";
+  title: string;
+  subtitle: string;
+  categoryType: "Competitive";
+  intro: string;
+  eligibility: string;
+  mandatoryNotice: string;
+  poster: EventPoster;
+  auditionSchedule: MusicAuditionRow[];
+  submissionSummary?: string;
+  rules: string[];
+  instrumentNotes: string[];
+  registrationUrl: string;
+  rulesUrl: string;
+  whatsappUrl: string;
+  closingNote: string;
+  coordinators: EventCoordinator[];
+}
+
+export const MUSIC_SHARED_LINKS = {
+  registrationUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSexTwbtHpFlAEojyMcARuHW3zzej7sRqwoV1RL91Qi-jfMxDg/viewform",
+  rulesUrl: "https://surl.li/fcihgl",
+  whatsappUrl: "https://chat.whatsapp.com/LllRTRpUXJy7lp064O6D7W",
+} as const;
+
+export const MUSIC_COORDINATORS: EventCoordinator[] = [
+  { name: "Hindola Ghosh", yearDepartment: "Octet & Band Coordinator", phone: "+91 9547096134" },
+  { name: "Joyita Chakraborty", yearDepartment: "Octet & Band Coordinator", phone: "+91 8240688097" },
+  { name: "Subhronil Chakraborty", yearDepartment: "Octet & Band Coordinator", phone: "+91 8961630142" },
+  { name: "Tamojit Hatua", yearDepartment: "Octet & Band Coordinator", phone: "+91 8420925735" },
+];
+
+const MUSIC_INSTRUMENT_NOTES: string[] = [
+  "Participants requiring rented instruments must bear the rental costs themselves.",
+  "The college will not cover instrument rental charges.",
+];
+
+export const OCTET_DETAILS: MusicTrackEventDetails = {
+  slug: "octet",
+  title: "OCTET",
+  subtitle: "Singing Competition",
+  categoryType: "Competitive",
+  intro:
+    "Let your voice soar and take centre stage! UTOPIA 2K27 invites passionate vocalists to showcase their talent through Solo Singing auditions at OCTET.",
+  eligibility: "All candidates may attend either audition date.",
+  mandatoryNotice: "Registration is mandatory for all participants.",
+  poster: {
+    src: "/images/events/octet-singing-poster.jpg",
+    alt: "UTOPIA 2K27 — OCTET Singing Auditions Official Poster",
+    label: "Singing Auditions Official Poster",
+  },
+  auditionSchedule: [
+    { date: "18 December 2026", time: "2:00 PM – 4:00 PM", venue: "B-406" },
+    { date: "21 December 2026", time: "10:00 AM – 12:00 PM", venue: "B-412" },
+  ],
+  rules: [
+    "Participants must perform using an instrumental/karaoke track.",
+    "An audition will be conducted to shortlist participants.",
+    "Only selected participants can perform individually at the final event.",
+    "Final performances will determine the competition results.",
+    "Mashups are not allowed. Participants must perform a single song.",
+  ],
+  instrumentNotes: MUSIC_INSTRUMENT_NOTES,
+  ...MUSIC_SHARED_LINKS,
+  closingNote: "Warm up your vocals, tune your instruments, and let the music speak!",
+  coordinators: MUSIC_COORDINATORS,
+};
+
+export const BAND_PERFORMANCE_DETAILS: MusicTrackEventDetails = {
+  slug: "band-performance",
+  title: "BAND PERFORMANCE",
+  subtitle: "Live Band Performance",
+  categoryType: "Competitive",
+  intro:
+    "Tune your instruments and bring your band to the stage! UTOPIA 2K27 invites musical bands to audition by submitting a performance video.",
+  eligibility: "Auditions are conducted based on submitted band performance videos.",
+  mandatoryNotice: "Registration is mandatory for all participating bands.",
+  poster: {
+    src: "/images/art/music-alaap.jpg",
+    alt: "UTOPIA 2K27 — Live Band Performance Artwork",
+    label: "Live Band Showcase Artwork",
+  },
+  auditionSchedule: [],
+  submissionSummary:
+    "Each band must submit a 10-minute performance video through the official registration flow, with every band member clearly visible.",
+  rules: [
+    "Each band must submit a 10-minute performance video.",
+    "All band members must be clearly visible in the video.",
+    "Mashups are allowed.",
+    "Auditions will be conducted based on submitted videos.",
+    "Bands must perform the same songs during the final event as submitted in their audition video.",
+  ],
+  instrumentNotes: MUSIC_INSTRUMENT_NOTES,
+  ...MUSIC_SHARED_LINKS,
+  closingNote: "Warm up your vocals, tune your instruments, and let the music speak!",
+  coordinators: MUSIC_COORDINATORS,
+};
+
 export const EVENT_CATEGORIES: Array<"All" | EventCategory> = [
   "All",
   "Singing Competition",
@@ -289,23 +395,30 @@ export const EVENTS_DATA: EventItem[] = [
     slug: "octet",
     serial: "#01",
     title: "OCTET",
-    subtitle: "Singing Competition",
+    subtitle: "Singing Competition · Competitive",
     category: "Singing Competition",
     dayTrack: "day-1",
-    tagline: "A platform for talented singers to showcase their vocal abilities and musical creativity.",
-    description:
-      "A platform for talented singers to showcase their vocal abilities and musical creativity.",
-    rules: [
-      "Detailed rules, judging criteria, and registration guidelines will be announced soon.",
+    tagline:
+      "Let your voice soar and take centre stage! Audition for Solo Singing at OCTET, UTOPIA 2K27.",
+    description: OCTET_DETAILS.intro,
+    rules: [...OCTET_DETAILS.rules, ...OCTET_DETAILS.instrumentNotes],
+    prizePool: "Competitive",
+    teamSize: "Solo Singing",
+    dateLabel: "Auditions: 18 & 21 Dec 2026",
+    timeLabel: "2:00 PM / 10:00 AM",
+    venue: "B-406 & B-412",
+    registrationUrl: "/events/octet",
+    rulesUrl: MUSIC_SHARED_LINKS.rulesUrl,
+    whatsappUrl: MUSIC_SHARED_LINKS.whatsappUrl,
+    auditionDates: [
+      "18 December 2026 · 2:00 PM – 4:00 PM · Venue: B-406",
+      "21 December 2026 · 10:00 AM – 12:00 PM · Venue: B-412",
     ],
-    prizePool: "Announcing Soon",
-    teamSize: "Announcing Soon",
-    dateLabel: "29 – 30 January 2027",
-    timeLabel: "Announcing Soon",
-    venue: "Main Stage · MCKV Institute of Engineering",
-    registrationUrl: "/revealing-soon",
+    auditionTime: "2:00 PM – 4:00 PM (18 Dec) / 10:00 AM – 12:00 PM (21 Dec)",
+    auditionVenue: "B-406 & B-412",
+    coordinators: MUSIC_COORDINATORS,
     featured: true,
-    image: "/gallery/12.svg",
+    image: "/images/events/octet-singing-poster.jpg",
   },
   {
     id: "ev-on-2",
@@ -386,7 +499,7 @@ export const EVENTS_DATA: EventItem[] = [
     dateLabel: "Auditions: 17th & 22nd Dec",
     timeLabel: "17th & 22nd December",
     venue: "MCKV Institute of Engineering",
-    registrationUrl: "https://forms.gle/RcJz359GKnUGyZGU9",
+    registrationUrl: "/events/l-allure",
     rulesUrl:
       "https://drive.google.com/file/d/1RcZ2HcW9-ouYW8W-Mvm8AyeLM6L99GRE/view?usp=drivesdk",
     coordinators: L_ALLURE_DETAILS.coordinators,
@@ -398,23 +511,24 @@ export const EVENTS_DATA: EventItem[] = [
     slug: "band-performance",
     serial: "#04",
     title: "BAND PERFORMANCE",
-    subtitle: "Live Band Performance",
+    subtitle: "Live Band Performance · Competitive",
     category: "Live Band Performance",
     dayTrack: "day-1",
-    tagline: "A musical platform showcasing the talent, instrumental skills, and stage presence of musical bands.",
-    description:
-      "A musical platform showcasing the talent, instrumental skills, and stage presence of musical bands.",
-    rules: [
-      "Detailed rules, judging criteria, and registration guidelines will be announced soon.",
-    ],
-    prizePool: "Announcing Soon",
-    teamSize: "Announcing Soon",
-    dateLabel: "29 – 30 January 2027",
-    timeLabel: "Announcing Soon",
+    tagline:
+      "Tune your instruments and submit your 10-minute band performance video for UTOPIA 2K27 auditions.",
+    description: BAND_PERFORMANCE_DETAILS.intro,
+    rules: [...BAND_PERFORMANCE_DETAILS.rules, ...BAND_PERFORMANCE_DETAILS.instrumentNotes],
+    prizePool: "Competitive",
+    teamSize: "Musical Band",
+    dateLabel: "Video Audition Submission",
+    timeLabel: "10-Min Video",
     venue: "Main Stage · MCKV Institute of Engineering",
-    registrationUrl: "/revealing-soon",
+    registrationUrl: "/events/band-performance",
+    rulesUrl: MUSIC_SHARED_LINKS.rulesUrl,
+    whatsappUrl: MUSIC_SHARED_LINKS.whatsappUrl,
+    coordinators: MUSIC_COORDINATORS,
     featured: false,
-    image: "/gallery/1.svg",
+    image: "/images/art/music-alaap.jpg",
   },
 
   // ======================== LIVE PERFORMANCES (3 ATTRACTIONS) ========================

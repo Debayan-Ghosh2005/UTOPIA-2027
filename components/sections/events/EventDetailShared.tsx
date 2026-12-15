@@ -123,7 +123,9 @@ export function EventCoordinatorsPanel({
         className={
           coordinators.length === 2
             ? "mt-8 grid gap-5 sm:grid-cols-2"
-            : "mt-8 grid gap-5 sm:grid-cols-3"
+            : coordinators.length >= 4
+              ? "mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+              : "mt-8 grid gap-5 sm:grid-cols-3"
         }
       >
         {coordinators.map((coordinator) => (

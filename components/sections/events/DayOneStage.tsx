@@ -13,7 +13,7 @@ import {
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { EventItem } from "@/data/events";
 import { useDeviceCapabilities } from "@/lib/motion";
-import { cn, getExternalLinkProps } from "@/lib/utils";
+import { cn, getExternalLinkProps, isExternalHref } from "@/lib/utils";
 
 export type EventsViewMode = "choose" | "day-1" | "day-2" | "offstage";
 
@@ -143,26 +143,7 @@ export function CollectorFoilCard({
           <span>{event.timeLabel}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {event.subEvents?.length ? (
-            <>
-              <a
-                href={event.subEvents[0].registrationUrl}
-                {...getExternalLinkProps(event.subEvents[0].registrationUrl)}
-                className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-accent px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#fcf6ea] transition-colors hover:bg-highlight hover:text-[#07090f]"
-              >
-                Group Dance
-                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-              </a>
-              <a
-                href={event.subEvents[1].registrationUrl}
-                {...getExternalLinkProps(event.subEvents[1].registrationUrl)}
-                className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-highlight/50 bg-highlight/15 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-highlight transition-colors hover:bg-highlight hover:text-[#07090f]"
-              >
-                Solo &amp; Duo
-                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-              </a>
-            </>
-          ) : (
+          {isExternalHref(event.registrationUrl) ? (
             <a
               href={event.registrationUrl}
               {...getExternalLinkProps(event.registrationUrl)}
@@ -171,6 +152,14 @@ export function CollectorFoilCard({
               Register
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
+          ) : (
+            <TransitionLink
+              href={event.registrationUrl}
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-accent px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea] transition-colors hover:bg-highlight hover:text-[#07090f]"
+            >
+              Register
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </TransitionLink>
           )}
           <TransitionLink
             href={`/events/${event.slug}`}
@@ -505,26 +494,7 @@ export function DayOneStage({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 pt-3 font-mono text-xs uppercase tracking-[0.16em]">
-                    {activeEvent.subEvents?.length ? (
-                      <>
-                        {activeEvent.subEvents.map((sub, idx) => (
-                          <a
-                            key={sub.id}
-                            href={sub.registrationUrl}
-                            {...getExternalLinkProps(sub.registrationUrl)}
-                            className={cn(
-                              "inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 font-bold transition-transform hover:-translate-y-0.5",
-                              idx === 0
-                                ? "bg-accent text-[#fcf6ea] hover:bg-highlight hover:text-[#07090f]"
-                                : "border border-highlight/60 bg-highlight/15 text-highlight hover:bg-highlight hover:text-[#07090f]"
-                            )}
-                          >
-                            {sub.registrationLabel}
-                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                          </a>
-                        ))}
-                      </>
-                    ) : (
+                    {isExternalHref(activeEvent.registrationUrl) ? (
                       <a
                         href={activeEvent.registrationUrl}
                         {...getExternalLinkProps(activeEvent.registrationUrl)}
@@ -533,6 +503,14 @@ export function DayOneStage({
                         Register Now
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </a>
+                    ) : (
+                      <TransitionLink
+                        href={activeEvent.registrationUrl}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-accent px-6 py-2.5 font-bold text-[#fcf6ea] transition-transform hover:-translate-y-0.5 hover:bg-highlight hover:text-[#07090f]"
+                      >
+                        Register Now
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </TransitionLink>
                     )}
                     <TransitionLink
                       href={`/events/${activeEvent.slug}`}

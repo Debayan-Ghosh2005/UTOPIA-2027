@@ -15,13 +15,23 @@ import { HomeSponsorMarquee } from "@/components/sections/HomeSponsorMarquee";
 import { LineupReveal } from "@/components/sections/LineupReveal";
 import { Button } from "@/components/ui/Button";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { EVENTS_DATA, FLIGHT_OF_FEET_PARTS, L_ALLURE_DETAILS } from "@/data/events";
+import {
+  EVENTS_DATA,
+  FLIGHT_OF_FEET_PARTS,
+  L_ALLURE_DETAILS,
+  MUSIC_SHARED_LINKS,
+} from "@/data/events";
 import { SPONSORS_PATH } from "@/data/site";
 import { useDeviceCapabilities } from "@/lib/motion";
 import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 const COMPETITIONS = EVENTS_DATA.filter((event) => event.dayTrack !== "day-2");
-const LIVE_AUDITION_SLUGS = new Set(["flight-of-feet", "l-allure"]);
+const LIVE_AUDITION_SLUGS = new Set([
+  "octet",
+  "flight-of-feet",
+  "l-allure",
+  "band-performance",
+]);
 const INITIAL_SPOTLIGHT_INDEX = Math.max(
   0,
   COMPETITIONS.findIndex((event) => event.slug === "flight-of-feet")
@@ -44,6 +54,8 @@ export function HomeShowcase() {
   const activeEvent = COMPETITIONS[activeIdx] ?? COMPETITIONS[0];
   const isFlightActive = activeEvent?.slug === "flight-of-feet";
   const isLAllureActive = activeEvent?.slug === "l-allure";
+  const isMusicEventActive =
+    activeEvent?.slug === "octet" || activeEvent?.slug === "band-performance";
 
   const stepSpotlight = (delta: -1 | 1) => {
     if (COMPETITIONS.length === 0) return;
@@ -208,6 +220,18 @@ export function HomeShowcase() {
                               Competitive · MCKVIE
                             </span>
                           </>
+                        ) : isMusicEventActive ? (
+                          <>
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea]">
+                              <Flame className="h-3 w-3 text-highlight" aria-hidden="true" />
+                              Auditions Open
+                            </span>
+                            <span className="rounded-full border border-[#fcf6ea]/20 bg-[#fcf6ea]/5 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-highlight">
+                              {activeEvent.slug === "octet"
+                                ? "18 & 21 Dec · B-406 / B-412"
+                                : "10-Min Video Audition"}
+                            </span>
+                          </>
                         ) : (
                           <>
                             <span className="rounded-full border border-highlight/45 bg-highlight/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-highlight">
@@ -277,6 +301,24 @@ export function HomeShowcase() {
                               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
                           </>
+                        ) : isMusicEventActive ? (
+                          <>
+                            <TransitionLink
+                              href={`/events/${activeEvent.slug}`}
+                              className="inline-flex items-center gap-1.5 rounded-full bg-highlight px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#07090f] shadow-[0_8px_24px_rgba(245,184,65,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fcf6ea]"
+                            >
+                              Register Now
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </TransitionLink>
+                            <a
+                              href={MUSIC_SHARED_LINKS.whatsappUrl}
+                              {...EXTERNAL_LINK_PROPS}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/30 bg-[#fcf6ea]/10 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] transition-all duration-200 hover:-translate-y-0.5 hover:border-highlight hover:bg-highlight hover:text-[#07090f]"
+                            >
+                              WhatsApp Group
+                              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
+                          </>
                         ) : (
                           <>
                             <TransitionLink
@@ -322,7 +364,7 @@ export function HomeShowcase() {
             <div className="mb-3.5 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#fcf6ea]/60">
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="h-3 w-3 text-highlight" aria-hidden="true" />
-                7 Competitions · Auto Spotlight Every 3s
+                {COMPETITIONS.length} Competitions · Auto Spotlight Every 3s
               </span>
               <span>On-Stage &amp; Off-Stage</span>
             </div>
