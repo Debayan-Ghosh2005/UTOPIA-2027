@@ -1,0 +1,61 @@
+.glass {
+  background-color: var(--festival-parchment);
+  background-image: var(--festival-parchment-grain);
+  color: var(--festival-cocoa);
+  border-bottom: 1px solid rgb(47 30 23 / .12);
+  box-shadow: 0 4px 18px rgb(47 30 23 / .08);
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+
+.glass[data-scrolled="true"] {
+  box-shadow: 0 6px 22px rgb(47 30 23 / .16);
+}
+
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+  .glass {
+    background-color: rgb(242 234 225 / .92);
+    -webkit-backdrop-filter: blur(12px) saturate(1.13);
+    backdrop-filter: blur(12px) saturate(1.13);
+  }
+  .glass[data-scrolled="true"] {
+    background-color: rgb(242 234 225 / .96);
+  }
+}
+
+.brand {
+  --color-text: var(--festival-cocoa);
+  --color-accent: var(--festival-ember-ink);
+}
+
+.navLink, .sound, .sponsor {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.navLink, .sound { color: var(--festival-cocoa); }
+.navLink:hover, .navLink[aria-current="page"], .sound:hover, .sound[aria-pressed="true"] {
+  color: var(--festival-ember-ink);
+  background-color: #f7ded3;
+}
+.navLink[aria-current="page"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--festival-ember-ink) 65%, #f7ded3);
+}
+
+.sound {
+  border-color: rgb(47 30 23 / .26);
+  background-color: rgb(255 249 241 / .6);
+}
+
+.sponsor {
+  color: #fff9f2;
+  background-color: var(--festival-ember-ink);
+}
+.sponsor:hover { background-color: var(--festival-cocoa); }
+
+.glass :where(a, button):focus-visible {
+  outline: 2px solid var(--festival-ember-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass, .navLink, .sound, .sponsor { transition: none; }
+}

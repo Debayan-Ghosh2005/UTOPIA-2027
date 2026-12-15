@@ -1,13 +1,14 @@
 import { ImageResponse } from "next/og";
+import { FESTIVAL_COLORS } from "@/data/brand";
 import { SPONSOR_STATS } from "@/data/sponsors";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function SponsorsOGImage() {
-  const bg = "#181917";
-  const ink = "#f5f2ea";
-  const accent = "#e9ca83";
+  const bg = FESTIVAL_COLORS.parchment;
+  const ink = FESTIVAL_COLORS.cocoa;
+  const accent = FESTIVAL_COLORS.emberInk;
 
   return new ImageResponse(
     (
@@ -21,7 +22,7 @@ export default function SponsorsOGImage() {
           padding: "64px",
           backgroundColor: bg,
           color: ink,
-          border: `8px solid ${accent}`,
+          border: `8px solid ${FESTIVAL_COLORS.ember}`,
           fontFamily: "serif",
         }}
       >

@@ -1,27 +1,37 @@
-const sharedBenefits = [
-  "Logo on stage backdrop, posters and banners",
-  "LED screen display",
-  "Complimentary stall",
-  "Anchor announcements",
-  "Seminar publicity",
-] as const;
-
 export const SPONSOR_TIERS = [
   {
     id: "platinum",
     name: "Platinum",
+    title: "Platinum Event Sponsor",
     price: "₹50,000–₹65,000",
-    benefits: ["Logo on the right T-shirt sleeve", ...sharedBenefits],
+    benefits: [
+      "Logo on the right sleeve of the festival T-shirt",
+      "Logo directly below Associate Title Sponsor logos on the stage backdrop, posters, and/or banners",
+      "Free stall at the event venue",
+      "Two anchor announcements during breaks in the sponsored event",
+      "Brand display on the on-stage LED backdrop four times during the sponsored event",
+      "Seminar publicity twice per day plus once per event, if required",
+      "Domain-specific students’ database, if required",
+    ],
   },
   {
     id: "gold",
     name: "Gold",
+    title: "Gold Event Sponsor",
     price: "₹35,000–₹45,000",
-    benefits: ["Logo on the left T-shirt sleeve", ...sharedBenefits],
+    benefits: [
+      "Logo below Platinum Event Sponsor logos on the stage backdrop, posters, and/or banners",
+      "Free stall at the event venue",
+      "Logo on the left sleeve of the festival T-shirt",
+      "Two anchor announcements during breaks in the sponsored event",
+      "Brand display on the on-stage LED backdrop twice during the sponsored event",
+      "Seminar publicity, if required",
+    ],
   },
   {
     id: "silver",
     name: "Silver",
+    title: "Silver Sponsor",
     price: "₹25,000–₹30,000",
     benefits: ["Logo displayed on electronic screens", "Anchor announcement"],
   },

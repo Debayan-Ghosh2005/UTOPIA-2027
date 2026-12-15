@@ -58,7 +58,7 @@ export function SponsorsExperience() {
               return (
                 <article key={tier.id} className={styles.tier} data-tier={tier.id}>
                   <div className={styles.tierIcon}><Icon aria-hidden="true" size={24} strokeWidth={1.5} /></div>
-                  <h3>{tier.name} Sponsor</h3>
+                  <h3>{tier.title}</h3>
                   <p className={styles.tierPrice}>{tier.price}</p>
                   <ul className={styles.benefits}>
                     {tier.benefits.map((benefit) => (

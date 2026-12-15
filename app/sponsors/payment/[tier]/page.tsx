@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { SponsorPackageArtwork } from "@/components/sections/SponsorPackageArtwork";
 import { SPONSOR_SUBMISSION_URL, SPONSOR_TIERS } from "@/data/sponsors";
 import styles from "@/components/sections/SponsorsExperience.module.css";
 
@@ -24,13 +25,16 @@ export default async function SponsorPackagePage({ params }: { params: Promise<{
   return (
     <div className={styles.page}>
       <header className={styles.paymentHero}>
-        <div className={styles.shell}>
-          <Link href="/sponsors#sponsor-tiers" className={styles.backLink}>
-            <ArrowLeft size={16} aria-hidden="true" /> Change sponsorship tier
-          </Link>
-          <p className={styles.eyebrow}><span /> UTOPIA 2027 · Sponsorship next steps</p>
-          <h1>{selection.name} Sponsor</h1>
-          <p className={styles.intro}>Package range: <strong>{selection.price}</strong></p>
+        <div className={`${styles.shell} ${styles.packageHeroLayout}`}>
+          <div>
+            <Link href="/sponsors#sponsor-tiers" className={styles.backLink}>
+              <ArrowLeft size={16} aria-hidden="true" /> Change sponsorship tier
+            </Link>
+            <p className={styles.eyebrow}><span /> UTOPIA 2027 · Sponsorship next steps</p>
+            <h1>{selection.title}</h1>
+            <p className={styles.intro}>Package range: <strong>{selection.price}</strong></p>
+          </div>
+          <SponsorPackageArtwork className={styles.packageArtwork} />
         </div>
       </header>
 

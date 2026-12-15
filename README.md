@@ -58,9 +58,9 @@ npm run dev
 
 ### 4. Local Dev Tools (Automatically Hidden in Production)
 - **Theme presets:** Choose one of the following values for the server build variable `THEME_PRESET` and rebuild. Visitors see the configured theme:
-  - `tradition-meets-tomorrow` *(Default — Heritage Modern + generative Tomorrow layer, `Fraunces` + `Figtree`)*
+  - `tradition-meets-tomorrow` *(Heritage Modern + generative Tomorrow layer, `Fraunces` + `Figtree`)*
   - `beyond-the-ordinary` *(`Syne` + `Plus Jakarta Sans`)*
-  - `echoes-of-euphoria` *(`Bricolage Grotesque` + `DM Sans`)*
+  - `echoes-of-euphoria` *(Default, `Bricolage Grotesque` + `DM Sans`)*
   - `retro-reimagined` *(`BioRhyme` + `Work Sans`)*
   - `a-symphony-of-dreams` *(`Cormorant Garamond` + `Plus Jakarta Sans`)*
 - **Motion Director HUD (`?motion=debug`):** Scrub timelines, adjust global speed (`0.1x–2.0x`), inspect live FPS & long tasks, monitor the 16-beat *Taal* `BeatClock`, toggle motion layers, and preview active skin Bezier curves.
@@ -106,7 +106,7 @@ npm run dev
 
 ## Changing Skins, Sponsor URL & Winning Logo
 
-- **Set the active theme:** Set `THEME_PRESET=<skin-id>` in `.env.local` or the Vercel build environment. The default is Tradition Meets Tomorrow. See [the theme briefs](docs/theme-briefs.md) and [launch checklist](docs/todo-when-theme-decided.md).
+- **Set the active theme:** Set `THEME_PRESET=<skin-id>` in `.env.local` or the Vercel build environment. The default is Echoes of Euphoria. See [the theme briefs](docs/theme-briefs.md) and [launch checklist](docs/todo-when-theme-decided.md).
 - **Swap in Winning Competition Logo (`< 30 min`):** Follow [docs/logo-integration.md](file:///c:/Users/nirno/Codes/utopia-2027/docs/logo-integration.md) — drop exported SVGs into `/public/brand/`, flip `isFinalLogo: true` in [data/brand.ts](file:///c:/Users/nirno/Codes/utopia-2027/data/brand.ts), and sync derived HSL tokens.
 - **Update sponsorship:** Edit tiers, event opportunities and the submission form link in [data/sponsors.ts](data/sponsors.ts). The tier pages direct sponsors to the team for confirmation and link to the submission form.
 
@@ -118,7 +118,7 @@ npm run dev
 2. **Environment Variables (Production & Preview):**
    - `NEXT_PUBLIC_SITE_URL` → `https://utopia-2027.vercel.app` (or custom domain)
    - `NEXT_PUBLIC_SPONSOR_FORM_URL` → live Google Form URL
-   - `THEME_PRESET` → `tradition-meets-tomorrow`
+   - `THEME_PRESET` → `echoes-of-euphoria`
    - `NEXT_PUBLIC_ENABLE_ANALYTICS` → `false` *(flip `true` after enabling `@vercel/analytics` & `@vercel/speed-insights`)*
 3. **Preview Deployments:** Every push to a feature branch / PR (such as `feat/phase-2-skin-motion`) generates an isolated Vercel Preview URL for QA before merging to `main`.
 4. **Rollback:** Under **Deployments**, click `...` on a healthy build and select **Instant Rollback**.

@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -10,6 +10,7 @@ import { Preloader } from "@/components/motion/Preloader";
 import { ThemeRuntime } from "@/components/motion/ThemeRuntime";
 import { SkinProvider } from "@/components/skins/SkinProvider";
 import { SITE_CONFIG } from "@/data/site";
+import { FESTIVAL_COLORS } from "@/data/brand";
 import { ENV } from "@/lib/env";
 import { activeSkin } from "@/lib/skins/config";
 import { SKIN_FONT_CLASSES } from "@/lib/skins/fonts";
@@ -76,6 +77,12 @@ export default function RootLayout({
       data-theme={activeSkin.id}
       data-skin={activeSkin.id}
       className={SKIN_FONT_CLASSES}
+      style={{
+        "--festival-cocoa": FESTIVAL_COLORS.cocoa,
+        "--festival-ember": FESTIVAL_COLORS.ember,
+        "--festival-parchment": FESTIVAL_COLORS.parchment,
+        "--festival-ember-ink": FESTIVAL_COLORS.emberInk,
+      } as CSSProperties}
     >
       <body className="relative min-h-screen bg-bg text-ink antialiased">
         <script

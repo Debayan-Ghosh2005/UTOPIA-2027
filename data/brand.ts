@@ -49,3 +49,11 @@ export const BRAND_ASSETS: BrandAssetsConfig = {
     monogram: 24,
   },
 };
+
+// Sampled from the approved UTOPIA 2K27 logo. Ember ink is a darker UI tint.
+export const FESTIVAL_COLORS = {
+  cocoa: "#2f1e17",
+  ember: "#ef4136",
+  parchment: "#f2eae1",
+  emberInk: "#9c3027",
+} as const;
