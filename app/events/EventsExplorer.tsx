@@ -46,14 +46,6 @@ const HONEYCOMB_TRACKS: Array<{
   },
 ];
 
-const TICKER_ITEMS = [
-  "ON-STAGE COMPETITIONS",
-  "LIVE PERFORMANCES",
-  "OFF-STAGE EVENTS",
-  "UTOPIA 2K27",
-  "29 – 30 JANUARY 2027",
-];
-
 export function EventsExplorer() {
   const [activeView, setActiveView] = useState<EventsViewMode>("choose");
   const [hoveredTrack, setHoveredTrack] = useState<string | null>(null);
@@ -194,7 +186,7 @@ export function EventsExplorer() {
 
       <section
         ref={stageRef}
-        className="relative flex min-h-[100dvh] flex-col justify-between overflow-x-clip pt-[5.25rem] sm:pt-24 lg:min-h-[100dvh] lg:pt-[calc(var(--nav-height)+0.75rem)]"
+        className="relative flex min-h-[100dvh] flex-col justify-center overflow-x-clip pb-8 pt-[5.25rem] sm:pt-24 lg:min-h-[100dvh] lg:py-[calc(var(--nav-height)+0.75rem)]"
       >
         {/* Warm Sunlit Stage Halos & Concentric Acoustic Rings */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -331,34 +323,6 @@ export function EventsExplorer() {
                   </button>
                 );
               })}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Kinetic Stage Marquee (Static Scrollable on Mobile) */}
-        <div className="no-scrollbar relative z-10 mt-1 overflow-x-auto border-t-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-2 text-[#fcf6ea] lg:overflow-hidden">
-          <div className="utopia-marquee-track-ltr flex items-center gap-6 whitespace-nowrap px-4 font-mono text-[10px] font-extrabold uppercase tracking-[0.2em] sm:text-[11px] lg:gap-8 lg:px-0 lg:tracking-[0.24em]">
-            <div className="flex items-center gap-6 lg:gap-8 lg:pr-8">
-              {TICKER_ITEMS.map((item, idx) => (
-                <span key={`ev-tk-m-${idx}`} className="inline-flex items-center gap-6 lg:hidden">
-                  <span>{item}</span>
-                  <span aria-hidden="true">✦</span>
-                </span>
-              ))}
-              {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
-                <span key={`ev-tk-a-${idx}`} className="hidden items-center gap-8 lg:inline-flex">
-                  <span>{item}</span>
-                  <span aria-hidden="true">✦</span>
-                </span>
-              ))}
-            </div>
-            <div aria-hidden="true" className="hidden items-center gap-8 pr-8 lg:flex">
-              {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
-                <span key={`ev-tk-b-${idx}`} className="inline-flex items-center gap-8">
-                  <span>{item}</span>
-                  <span>✦</span>
-                </span>
-              ))}
             </div>
           </div>
         </div>

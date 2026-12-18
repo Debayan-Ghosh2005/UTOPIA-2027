@@ -1,8 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowRight, ArrowUpRight, Calendar, MapPin } from "lucide-react";
 import { useMotionSystem, useSkin } from "@/components/MotionSystem";
@@ -16,30 +14,6 @@ const HEADLINE_NEWS = [
   "GUEST ARTIST ANNOUNCING SOON",
   "BAND & DJ ANNOUNCING SOON",
   "MCKV INSTITUTE OF ENGINEERING, LILUAH, HOWRAH",
-] as const;
-
-const HERO_REELS = [
-  {
-    id: "reel-courtyard",
-    code: "01",
-    tag: "Campus Courtyard",
-    title: "Echoes of Euphoria",
-    image: "/images/art/hero-courtyard.jpg",
-  },
-  {
-    id: "reel-stage",
-    code: "02",
-    tag: "Live Nights",
-    title: "Music · Dance · Fashion",
-    image: "/images/art/baithak-dusk.jpg",
-  },
-  {
-    id: "reel-crowd",
-    code: "03",
-    tag: "Two Days · Live",
-    title: "29 – 30 January 2027",
-    image: "/images/art/gallery-crowd.jpg",
-  },
 ] as const;
 
 interface TimeLeft {
@@ -215,23 +189,13 @@ function CountdownTimer({
 export function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleGroupRef = useRef<HTMLDivElement>(null);
-  const reelWrapRef = useRef<HTMLDivElement>(null);
-  const [activeReelIdx, setActiveReelIdx] = useState(0);
-  const [reelTilt, setReelTilt] = useState({ rx: 0, ry: 0 });
+  const timerWrapRef = useRef<HTMLDivElement>(null);
 
   const { preloaderDone, layers } = useMotionSystem();
   const { skin } = useSkin();
   const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
 
   const noMobileMotion = !isDesktopPointer || prefersReducedMotion;
-
-  useEffect(() => {
-    if (noMobileMotion) return;
-    const t = window.setInterval(() => {
-      setActiveReelIdx((prev) => (prev + 1) % HERO_REELS.length);
-    }, 3600);
-    return () => window.clearInterval(t);
-  }, [noMobileMotion]);
 
   useEffect(() => {
     if (!preloaderDone || noMobileMotion) return;
@@ -256,11 +220,11 @@ export function HomeHero() {
       const titleY = titleGroupRef.current
         ? gsap.quickTo(titleGroupRef.current, "y", { duration: 0.7, ease: "power3.out" })
         : null;
-      const reelX = reelWrapRef.current
-        ? gsap.quickTo(reelWrapRef.current, "x", { duration: 0.85, ease: "power3.out" })
+      const timerX = timerWrapRef.current
+        ? gsap.quickTo(timerWrapRef.current, "x", { duration: 0.85, ease: "power3.out" })
         : null;
-      const reelY = reelWrapRef.current
-        ? gsap.quickTo(reelWrapRef.current, "y", { duration: 0.85, ease: "power3.out" })
+      const timerY = timerWrapRef.current
+        ? gsap.quickTo(timerWrapRef.current, "y", { duration: 0.85, ease: "power3.out" })
         : null;
 
       const onMove = (e: PointerEvent) => {
@@ -269,8 +233,8 @@ export function HomeHero() {
         const ny = e.clientY / Math.max(window.innerHeight, 1) - 0.5;
         titleX?.(-nx * 10);
         titleY?.(-ny * 8);
-        reelX?.(nx * 14);
-        reelY?.(ny * 10);
+        timerX?.(nx * 12);
+        timerY?.(ny * 8);
       };
       window.addEventListener("pointermove", onMove, { passive: true });
       cleanups.push(() => window.removeEventListener("pointermove", onMove));
@@ -281,16 +245,6 @@ export function HomeHero() {
       cleanups.forEach((fn) => fn());
     };
   }, [preloaderDone, noMobileMotion, isDesktopPointer, layers.parallax, skin]);
-
-  const handleReelMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!isDesktopPointer || prefersReducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-    const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-    setReelTilt({ rx: -ny * 8, ry: nx * 10 });
-  };
-
-  const activeReel = HERO_REELS[activeReelIdx] ?? HERO_REELS[0];
 
   return (
     <section
@@ -336,9 +290,9 @@ export function HomeHero() {
         </div>
 
         {/* Center 12-Column Split */}
-        <div className="my-auto grid items-center gap-7 py-4 sm:py-6 lg:grid-cols-12 lg:gap-10 lg:py-8">
+        <div className="my-auto grid items-center gap-7 py-4 sm:py-6 lg:grid-cols-12 lg:items-end lg:gap-10 lg:py-8">
           {/* Left Typographic Hero */}
-          <div ref={titleGroupRef} className="space-y-6 text-center lg:col-span-6 lg:text-left">
+          <div ref={titleGroupRef} className="space-y-6 text-center lg:col-span-7 lg:text-left">
             <h1
               className="hero-stagger font-display font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-[#18110f]"
               style={{ fontSize: "clamp(3.15rem, 11vw, 9.2rem)" }}
@@ -376,90 +330,8 @@ export function HomeHero() {
             </div>
           </div>
 
-          {/* Right Rich Full-Color Stage Card + Espresso Gold Split-Flap Countdown */}
-          <div ref={reelWrapRef} className="hero-stagger flex flex-col items-center gap-4 lg:col-span-6 lg:items-end">
-            <div
-              onPointerMove={handleReelMove}
-              onPointerLeave={() => setReelTilt({ rx: 0, ry: 0 })}
-              className="group relative w-full max-w-[440px] cursor-pointer transition-transform duration-300 ease-out"
-              style={{
-                transform: `perspective(1000px) rotateX(${reelTilt.rx}deg) rotateY(${reelTilt.ry}deg)`,
-              }}
-              onClick={() => setActiveReelIdx((prev) => (prev + 1) % HERO_REELS.length)}
-            >
-              {/* Warm Crimson/Gold Halo Behind Hero Poster */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 -z-10 rounded-[2.25rem] opacity-75 blur-2xl"
-                style={{
-                  background:
-                    "radial-gradient(circle at 50% 45%, rgba(245,168,50,0.45), rgba(217,56,30,0.3) 60%, transparent 82%)",
-                }}
-              />
-
-              {/* Crisp Dark Espresso Card with Vivid Full-Brightness Artwork */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.85rem] border-2 border-[#f5b841]/60 bg-[#1b1514] shadow-[0_24px_58px_rgba(24,17,15,0.32)]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeReel.id}
-                    initial={prefersReducedMotion ? undefined : { opacity: 0.35, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0.35, scale: 0.98 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={activeReel.image}
-                      alt={activeReel.title}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 92vw, 440px"
-                      className="object-cover brightness-[1.03] saturate-[1.12]"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#130d0c]/92 via-[#130d0c]/18 to-transparent"
-                />
-
-                <div className="relative z-10 flex h-full flex-col justify-between p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-[#f5b841]/60 bg-[#1b1514]/85 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#f5b841] backdrop-blur-md">
-                      {activeReel.code} · {activeReel.tag}
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      {HERO_REELS.map((r, i) => (
-                        <button
-                          key={r.id}
-                          type="button"
-                          aria-label={`Show stage reel ${r.title}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveReelIdx(i);
-                          }}
-                          className={cn(
-                            "h-1.5 rounded-full transition-all duration-300",
-                            i === activeReelIdx ? "w-5 bg-[#f5b841]" : "w-1.5 bg-[#fcf6ea]/45 hover:bg-[#fcf6ea]"
-                          )}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-end justify-between gap-3">
-                    <p className="font-display text-2xl font-extrabold uppercase leading-none tracking-tight text-[#fcf6ea] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-                      {activeReel.title}
-                    </p>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#f5b841]">
-                      Tap / Hover
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+          {/* Right Countdown Timepiece */}
+          <div ref={timerWrapRef} className="hero-stagger flex flex-col items-center lg:col-span-5 lg:items-end">
             <div className="w-full max-w-[440px]">
               {SITE_CONFIG.tentativeDateISO ? (
                 <CountdownTimer targetISO={SITE_CONFIG.tentativeDateISO} noAnimation={noMobileMotion} />

@@ -12,6 +12,7 @@ import {
   ThemeRuntime,
 } from "@/components/MotionSystem";
 import { Preloader } from "@/components/Preloader";
+import { SoundController } from "@/components/SoundController";
 import { FESTIVAL_COLORS, SITE_CONFIG } from "@/data/site";
 import { ENV } from "@/lib/utils";
 import { SKIN_FONT_CLASSES } from "@/lib/fonts";
@@ -122,6 +123,7 @@ export default function RootLayout({
               <MotionDebugHUD />
             </Suspense>
             <Preloader />
+            <SoundController />
             <CustomCursor />
             <CanvasRuler />
             <a
