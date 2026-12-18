@@ -10,7 +10,7 @@ import {
   Phone,
   X,
 } from "lucide-react";
-import { FACULTY_COORDINATORS, PRODUCTION_QUOTATION } from "@/data/site";
+import { PRODUCTION_QUOTATION } from "@/data/site";
 import { EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 interface ProductionQuotationCardProps {
@@ -110,47 +110,49 @@ export function ProductionQuotationCard({
         </ul>
       </div>
 
-      {/* Faculty Coordinators */}
+      {/* Need Help? Contact Us */}
       <div className="mt-6 rounded-2xl border-2 border-[#18110f] bg-[#1b1514] p-5 text-[#fcf6ea]">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#f5b841]">
-          Call Faculty Coordinators
-        </p>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
-          {FACULTY_COORDINATORS.map((fc) => {
-            const telHref = `tel:${fc.phone.replace(/[^\d+]/g, "")}`;
-            const waHref = `https://wa.me/${fc.phone.replace(/\D/g, "")}`;
-            return (
-              <div
-                key={fc.id}
-                className="flex flex-col justify-between rounded-xl border border-[#fcf6ea]/15 bg-[#251b18] p-4"
-              >
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#f5b841]">
-                    {fc.role}
-                  </p>
-                  <p className="mt-1 font-display text-lg font-bold text-[#fcf6ea]">{fc.name}</p>
-                </div>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <a
-                    href={telHref}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d9381e] to-[#f5a832] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#fcf6ea] transition-transform hover:-translate-y-0.5"
-                  >
-                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                    {fc.phone}
-                  </a>
-                  <a
-                    href={waHref}
-                    {...EXTERNAL_LINK_PROPS}
-                    aria-label={`Chat with ${fc.name} on WhatsApp`}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#fcf6ea]/25 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fcf6ea]/85 transition-colors hover:border-[#f5b841] hover:text-[#f5b841]"
-                  >
-                    <MessageCircle className="h-3 w-3 text-[#f5b841]" aria-hidden="true" />
-                    WhatsApp
-                  </a>
-                </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#f5b841]">
+              Need Help?
+            </p>
+            <p className="mt-1 font-display text-lg font-bold text-[#fcf6ea]">
+              WhatsApp &amp; Call Support
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            { label: "Desk 1", phone: "+91 98747 34389", tel: "tel:+919874734389", wa: "https://wa.me/919874734389" },
+            { label: "Desk 2", phone: "+91 93314 84398", tel: "tel:+919331484398", wa: "https://wa.me/919331484398" },
+          ].map((desk) => (
+            <div
+              key={desk.label}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#fcf6ea]/15 bg-[#251b18] p-3.5"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={desk.tel}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d9381e] to-[#f5a832] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#fcf6ea] transition-transform hover:-translate-y-0.5"
+                >
+                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                  Call {desk.phone}
+                </a>
+                <a
+                  href={desk.wa}
+                  {...EXTERNAL_LINK_PROPS}
+                  aria-label={`WhatsApp ${desk.label}`}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#fcf6ea]/30 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#fcf6ea] transition-colors hover:border-[#f5b841] hover:text-[#f5b841]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#f5b841]" aria-hidden="true" />
+                  WhatsApp
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </div>

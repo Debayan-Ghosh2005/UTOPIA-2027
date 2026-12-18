@@ -866,7 +866,7 @@ export const PRODUCTION_QUOTATION = {
     "Open and review the official quotation Google Document carefully for complete production requirements and specifications.",
     "Prepare an itemized quotation covering stage, sound, lighting, power/setup, taxes, and on-site technical support.",
     "Submit your quotation before 11:59 PM on 20th December 2026, and email official correspondence or soft copies to utopia@mckvie.edu.in.",
-    "Reach out to the Faculty Coordinators below for any technical or site-visit queries.",
+    "For any technical or site-visit queries, please email utopia@mckvie.edu.in.",
   ],
 } as const;
 

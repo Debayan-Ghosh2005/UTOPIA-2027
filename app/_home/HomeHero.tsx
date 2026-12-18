@@ -11,7 +11,7 @@ import { PRODUCTION_QUOTATION, SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const QUOTATION_NOTICE_TEXT = "Interested in event production? Contact us.";
+const QUOTATION_NOTICE_TEXT = "Interested in event management and production? Contact us.";
 
 interface TimeLeft {
   days: number;
@@ -353,52 +353,41 @@ export function HomeHero() {
         </div>
       </div>
 
-      {/* Saturated Crimson-to-Marigold Ticker Strip (Static Scrollable on Mobile, Marquee on Desktop) */}
-      <div className="no-scrollbar relative z-10 mt-5 overflow-x-auto border-y-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-3.5 text-[#fffaf1] shadow-[0_12px_30px_rgba(217,56,30,0.34)] sm:py-4 lg:overflow-hidden">
-        <div className="utopia-marquee-track-ltr flex items-center gap-6 whitespace-nowrap px-4 font-mono text-xs font-extrabold uppercase tracking-[0.12em] hover:[animation-play-state:paused] sm:text-sm lg:gap-8 lg:px-0 lg:text-[15px] lg:tracking-[0.14em]">
-          <div className="flex items-center gap-6 lg:gap-8 lg:pr-8">
-            <button
-              type="button"
-              onClick={() => setShowQuotationModal(true)}
-              className="utopia-ticker-blink inline-flex cursor-pointer items-center gap-3 text-left text-[#fffaf1] no-underline drop-shadow-[0_1px_2px_rgba(24,17,15,0.35)] hover:no-underline lg:hidden"
-            >
-              <span className="rounded-full bg-[#18110f] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.18em] text-[#f5b841]">
-                Notice
-              </span>
-              <span>{QUOTATION_NOTICE_TEXT}</span>
-              <span aria-hidden="true">✦</span>
-            </button>
+      {/* Saturated Crimson-to-Marigold Ticker Strip (Animated Marquee on Mobile & Desktop) */}
+      <div className="relative z-10 mt-5 overflow-hidden border-y-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-3.5 text-[#fffaf1] shadow-[0_12px_30px_rgba(217,56,30,0.34)] sm:py-4">
+        <div className="utopia-marquee-track-ltr flex items-center gap-6 whitespace-nowrap font-mono text-xs font-extrabold uppercase tracking-[0.12em] hover:[animation-play-state:paused] sm:text-sm lg:gap-8 lg:text-[15px] lg:tracking-[0.14em]">
+          <div className="flex items-center gap-6 pr-6 lg:gap-8 lg:pr-8">
             {[0, 1].map((idx) => (
               <button
                 key={`quote-a-${idx}`}
                 type="button"
                 onClick={() => setShowQuotationModal(true)}
-                className="utopia-ticker-blink hidden cursor-pointer items-center gap-4 text-left text-[#fffaf1] no-underline drop-shadow-[0_1px_2px_rgba(24,17,15,0.35)] hover:no-underline lg:inline-flex"
+                className="utopia-ticker-blink inline-flex cursor-pointer items-center gap-3 text-left text-[#fffaf1] no-underline drop-shadow-[0_1px_2px_rgba(24,17,15,0.35)] hover:no-underline sm:gap-4"
               >
-                <span className="rounded-full bg-[#18110f] px-3 py-0.5 text-[10px] font-bold tracking-[0.18em] text-[#f5b841]">
+                <span className="rounded-full bg-[#18110f] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.18em] text-[#f5b841] sm:px-3">
                   Notice
                 </span>
                 <span>{QUOTATION_NOTICE_TEXT}</span>
-                <span aria-hidden="true" className="ml-2">
+                <span aria-hidden="true" className="ml-1 sm:ml-2">
                   ✦
                 </span>
               </button>
             ))}
           </div>
-          <div aria-hidden="true" className="hidden items-center gap-8 pr-8 lg:flex">
+          <div aria-hidden="true" className="flex items-center gap-6 pr-6 lg:gap-8 lg:pr-8">
             {[0, 1].map((idx) => (
               <button
                 key={`quote-b-${idx}`}
                 type="button"
                 onClick={() => setShowQuotationModal(true)}
                 tabIndex={-1}
-                className="utopia-ticker-blink inline-flex cursor-pointer items-center gap-4 text-left text-[#fffaf1] no-underline drop-shadow-[0_1px_2px_rgba(24,17,15,0.35)] hover:no-underline"
+                className="utopia-ticker-blink inline-flex cursor-pointer items-center gap-3 text-left text-[#fffaf1] no-underline drop-shadow-[0_1px_2px_rgba(24,17,15,0.35)] hover:no-underline sm:gap-4"
               >
-                <span className="rounded-full bg-[#18110f] px-3 py-0.5 text-[10px] font-bold tracking-[0.18em] text-[#f5b841]">
+                <span className="rounded-full bg-[#18110f] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.18em] text-[#f5b841] sm:px-3">
                   Notice
                 </span>
                 <span>{QUOTATION_NOTICE_TEXT}</span>
-                <span className="ml-2">✦</span>
+                <span className="ml-1 sm:ml-2">✦</span>
               </button>
             ))}
           </div>
