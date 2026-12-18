@@ -109,9 +109,9 @@ const SESSION_SOUND_KEY = "utopia27_audio_optin";
 
 export function PageTransitionStage({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { prefersReducedMotion } = useDeviceCapabilities();
+  const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
 
-  if (prefersReducedMotion) return <>{children}</>;
+  if (!isDesktopPointer || prefersReducedMotion) return <>{children}</>;
 
   return (
     <motion.div
@@ -129,7 +129,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { skin } = useSkin();
-  const { enableLenis, prefersReducedMotion, isLowEnd, hydrated } = useDeviceCapabilities();
+  const { enableLenis, isDesktopPointer, prefersReducedMotion, isLowEnd, hydrated } =
+    useDeviceCapabilities();
 
   const [preloaderDone, setPreloaderDoneState] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
@@ -155,7 +156,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       bpm: skin.motion.beatClock.bpm,
       beatsPerCycle: skin.motion.beatClock.beatsPerCycle,
       accentBeats: skin.motion.beatClock.accentBeats,
-      reducedMotion: prefersReducedMotion,
+      reducedMotion: prefersReducedMotion || !isDesktopPointer,
       lowEnd: isLowEnd,
     });
 
@@ -169,14 +170,16 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     });
 
     return () => unsub();
-  }, [skin, prefersReducedMotion, isLowEnd, soundEnabled]);
+  }, [skin, prefersReducedMotion, isDesktopPointer, isLowEnd, soundEnabled]);
 
   useEffect(() => {
     if (!hydrated) return;
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || !isDesktopPointer) {
       setPreloaderDoneState(true);
-      audioEngine.disable();
-      setSoundEnabled(false);
+      if (prefersReducedMotion) {
+        audioEngine.disable();
+        setSoundEnabled(false);
+      }
       return;
     }
     try {
@@ -186,7 +189,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore
     }
-  }, [hydrated, prefersReducedMotion]);
+  }, [hydrated, prefersReducedMotion, isDesktopPointer]);
 
   const enterWithSound = useCallback(async () => {
     if (!prefersReducedMotion) {
@@ -311,7 +314,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={prefersReducedMotion || !isDesktopPointer ? "always" : "user"}>
       <MotionContext.Provider value={contextValue}>{children}</MotionContext.Provider>
     </MotionConfig>
   );
@@ -620,11 +623,11 @@ export function CanvasRuler() {
 
 export function ScrollReveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { prefersReducedMotion } = useDeviceTier();
+  const { isDesktopPointer, prefersReducedMotion } = useDeviceTier();
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion) return;
+    if (!el || !isDesktopPointer || prefersReducedMotion) return;
 
     const mm = gsap.matchMedia();
 
@@ -641,21 +644,8 @@ export function ScrollReveal({ children, delay = 0, className }: { children: Rea
       return () => tween.kill();
     });
 
-    mm.add(MOTION_TOKENS.breakpoints.mobileQuery, () => {
-      const tween = gsap.from(el, {
-        y: MOTION_TOKENS.distances.revealMobileY,
-        opacity: 0,
-        duration: 0.32,
-        delay: Math.min(delay, 0.12),
-        ease: MOTION_TOKENS.easings.gsapEnter,
-        clearProps: "transform,opacity",
-        scrollTrigger: { trigger: el, start: "top 90%", once: true },
-      });
-      return () => tween.kill();
-    });
-
     return () => mm.revert();
-  }, [delay, prefersReducedMotion]);
+  }, [delay, isDesktopPointer, prefersReducedMotion]);
 
   return (
     <div ref={ref} className={cn(className)}>

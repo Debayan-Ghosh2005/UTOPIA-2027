@@ -129,8 +129,8 @@ export function ContactExperience() {
         label="Dispatch Desk"
       />
 
-      <section className="relative z-10 mx-auto max-w-[1360px] px-4 pb-24 pt-28 sm:px-6 sm:pt-36 lg:px-10">
-        <div className="border-b border-[#18110f]/15 pb-8">
+      <section className="relative z-10 mx-auto max-w-[1360px] px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-10">
+        <div className="flex flex-col items-center border-b border-[#18110f]/15 pb-8 text-center lg:items-start lg:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-4 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#fcf6ea] shadow-[3px_3px_0_#18110f]">
             {CONTACT_META.responseTime}
           </span>
@@ -148,7 +148,7 @@ export function ContactExperience() {
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
           {/* Correspondence Form & Campus Beacon */}
           <div className="flex flex-col gap-6 lg:col-span-7">
-            <div className="rounded-[2rem] border-2 border-[#18110f] bg-surface p-6 shadow-[6px_6px_0_#18110f] sm:p-10">
+            <div className="rounded-3xl border-2 border-[#18110f] bg-surface p-6 shadow-[6px_6px_0_#18110f] sm:p-10">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.96 }}
@@ -269,7 +269,7 @@ export function ContactExperience() {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <div className="flex flex-wrap items-center justify-center gap-4 pt-2 sm:justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
                       <Clock className="h-3.5 w-3.5 text-[#d9381e]" aria-hidden="true" />
                       {CONTACT_META.officeHours}

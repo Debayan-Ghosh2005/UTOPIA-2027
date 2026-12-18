@@ -78,7 +78,7 @@ export function EventsExplorer() {
   );
 
   useEffect(() => {
-    if (activeView !== "choose" || prefersReducedMotion || !stageRef.current) return;
+    if (activeView !== "choose" || !isDesktopPointer || prefersReducedMotion || !stageRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.from(".events-pillar", {
@@ -158,7 +158,7 @@ export function EventsExplorer() {
 
   if (activeView === "day-1") {
     return (
-      <div className="bg-[#121316]">
+      <div className="bg-bg text-ink">
         <RouteIntro variant="deck-fan" chapterCode="03" label="On-Stage Events" />
         <DayOneStage events={day1Events} onSwitchView={switchView} />
       </div>
@@ -194,7 +194,7 @@ export function EventsExplorer() {
 
       <section
         ref={stageRef}
-        className="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden pt-[5rem] lg:h-[100dvh] lg:pt-[calc(var(--nav-height)+0.25rem)]"
+        className="relative flex min-h-[100dvh] flex-col justify-between overflow-x-clip pt-[5.25rem] sm:pt-24 lg:min-h-[100dvh] lg:pt-[calc(var(--nav-height)+0.75rem)]"
       >
         {/* Warm Sunlit Stage Halos & Concentric Acoustic Rings */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -235,7 +235,7 @@ export function EventsExplorer() {
               />
               <div
                 onPointerMove={handlePillarLight}
-                className={`${styles.pillarCard} flex h-[clamp(26rem,72dvh,640px)] w-[clamp(7.25rem,13.5vw,12.5rem)] flex-col items-center justify-between rounded-2xl border-2 border-[#18110f] bg-gradient-to-b from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-6 font-display text-[clamp(4.6rem,7.2dvh,5.2rem)] font-extrabold uppercase leading-none text-[#fcf6ea]`}
+                className={`${styles.pillarCard} flex h-[clamp(22rem,66dvh,610px)] w-[clamp(6.75rem,12vw,12rem)] flex-col items-center justify-between rounded-2xl border-2 border-[#18110f] bg-gradient-to-b from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-5 font-display text-[clamp(3.6rem,6.4dvh,5rem)] font-extrabold uppercase leading-none text-[#fcf6ea]`}
               >
                 <div className={styles.pillarSpot} />
                 <div className={styles.pillarSheen} />
@@ -268,7 +268,7 @@ export function EventsExplorer() {
               />
               <div
                 onPointerMove={handlePillarLight}
-                className={`${styles.pillarCard} flex h-[clamp(26rem,72dvh,640px)] w-[clamp(7.25rem,13.5vw,12.5rem)] flex-col items-center justify-between rounded-2xl border-2 border-[#18110f] bg-gradient-to-b from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-6 font-display text-[clamp(4.6rem,7.2dvh,5.2rem)] font-extrabold uppercase leading-none text-[#fcf6ea]`}
+                className={`${styles.pillarCard} flex h-[clamp(22rem,66dvh,610px)] w-[clamp(6.75rem,12vw,12rem)] flex-col items-center justify-between rounded-2xl border-2 border-[#18110f] bg-gradient-to-b from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-5 font-display text-[clamp(3.6rem,6.4dvh,5rem)] font-extrabold uppercase leading-none text-[#fcf6ea]`}
               >
                 <div className={styles.pillarSpot} />
                 <div className={styles.pillarSheen} />
@@ -335,18 +335,24 @@ export function EventsExplorer() {
           </div>
         </div>
 
-        {/* Bottom Kinetic Stage Marquee */}
-        <div className="relative z-10 mt-1 overflow-hidden border-t-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-2 text-[#fcf6ea]">
-          <div className="utopia-marquee-track-ltr flex items-center gap-8 whitespace-nowrap font-mono text-[10px] font-extrabold uppercase tracking-[0.24em] sm:text-[11px]">
-            <div className="flex items-center gap-8 pr-8">
+        {/* Bottom Kinetic Stage Marquee (Static Scrollable on Mobile) */}
+        <div className="no-scrollbar relative z-10 mt-1 overflow-x-auto border-t-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-2 text-[#fcf6ea] lg:overflow-hidden">
+          <div className="utopia-marquee-track-ltr flex items-center gap-6 whitespace-nowrap px-4 font-mono text-[10px] font-extrabold uppercase tracking-[0.2em] sm:text-[11px] lg:gap-8 lg:px-0 lg:tracking-[0.24em]">
+            <div className="flex items-center gap-6 lg:gap-8 lg:pr-8">
+              {TICKER_ITEMS.map((item, idx) => (
+                <span key={`ev-tk-m-${idx}`} className="inline-flex items-center gap-6 lg:hidden">
+                  <span>{item}</span>
+                  <span aria-hidden="true">✦</span>
+                </span>
+              ))}
               {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
-                <span key={`ev-tk-a-${idx}`} className="inline-flex items-center gap-8">
+                <span key={`ev-tk-a-${idx}`} className="hidden items-center gap-8 lg:inline-flex">
                   <span>{item}</span>
                   <span aria-hidden="true">✦</span>
                 </span>
               ))}
             </div>
-            <div aria-hidden="true" className="flex items-center gap-8 pr-8">
+            <div aria-hidden="true" className="hidden items-center gap-8 pr-8 lg:flex">
               {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
                 <span key={`ev-tk-b-${idx}`} className="inline-flex items-center gap-8">
                   <span>{item}</span>

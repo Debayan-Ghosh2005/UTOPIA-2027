@@ -32,7 +32,7 @@ export function Footer() {
   return (
     <footer
       className={cn(
-        "relative z-10 overflow-hidden border-t border-[#F5F4F0]/15 pb-24 pt-14 text-[#F5F4F0] lg:pb-12 lg:pt-16",
+        "relative z-10 overflow-hidden border-t border-[#F5F4F0]/15 pb-10 pt-12 text-[#F5F4F0] sm:pt-14 lg:pb-12 lg:pt-16",
         isSponsors ? "bg-[var(--festival-cocoa)]" : "bg-[#0B0B0C]"
       )}
     >
@@ -48,9 +48,9 @@ export function Footer() {
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
         {/* 4-Column Layout: Brand & Info | Explore | Discover | Connect */}
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div className="grid gap-10 text-center lg:grid-cols-12 lg:text-left">
           {/* Column 1: Brand Title, About Copy & Campus Info */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="flex flex-col items-center space-y-4 lg:col-span-4 lg:items-start">
             <TransitionLink
               href="/"
               className="inline-block font-display text-3xl font-extrabold tracking-tight text-highlight transition-opacity hover:opacity-90 sm:text-4xl"
@@ -62,12 +62,12 @@ export function Footer() {
               {SITE_CONFIG.footerDescription}
             </p>
 
-            <div className="space-y-1.5 border-t border-[#F5F4F0]/12 pt-3 text-xs text-[#F5F4F0]/75">
+            <div className="w-full space-y-1.5 border-t border-[#F5F4F0]/12 pt-3 text-xs text-[#F5F4F0]/75">
               <p className="font-semibold text-[#F5F4F0]">
                 {SITE_CONFIG.dateLabel} · {SITE_CONFIG.hostInstitute}
               </p>
               <p>{SITE_CONFIG.venueAddress}</p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-1 lg:justify-start">
                 <a
                   href={SITE_CONFIG.mapsUrl}
                   {...EXTERNAL_LINK_PROPS}
@@ -130,7 +130,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: CONNECT */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="flex flex-col items-center space-y-4 lg:col-span-4 lg:items-start">
             <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-highlight">
               CONNECT
             </h2>
@@ -154,7 +154,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Centered Copyright Strip */}
-        <div className="mt-12 border-t border-[#F5F4F0]/15 pt-7 text-center">
+        <div className="mt-10 border-t border-[#F5F4F0]/15 pt-6 text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#F5F4F0]/60">
             © 2027 {SITE_CONFIG.name} · {SITE_CONFIG.hostInstitute}. ALL RIGHTS RESERVED.
           </p>

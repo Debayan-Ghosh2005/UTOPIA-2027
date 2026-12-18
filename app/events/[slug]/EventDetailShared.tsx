@@ -90,7 +90,7 @@ export function EventCoordinatorsPanel({
       aria-labelledby={headingId}
       className="mt-14 rounded-3xl border border-ink/15 bg-[#070910] p-6 text-[#fcf6ea] shadow-elev-3 sm:p-10"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#fcf6ea]/15 pb-6">
+      <div className="flex flex-col items-center justify-between gap-4 border-b border-[#fcf6ea]/15 pb-6 text-center sm:flex-row sm:items-end sm:text-left">
         <div>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-highlight">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -122,16 +122,16 @@ export function EventCoordinatorsPanel({
       <div
         className={
           coordinators.length === 2
-            ? "mt-8 grid gap-5 sm:grid-cols-2"
+            ? "mt-8 grid auto-rows-fr gap-5 sm:grid-cols-2"
             : coordinators.length >= 4
-              ? "mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
-              : "mt-8 grid gap-5 sm:grid-cols-3"
+              ? "mt-8 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-4"
+              : "mt-8 grid auto-rows-fr gap-5 sm:grid-cols-3"
         }
       >
         {coordinators.map((coordinator) => (
           <div
             key={coordinator.phone}
-            className="rounded-2xl border border-[#fcf6ea]/15 bg-[#0d111d]/85 p-5"
+            className="flex h-full flex-col justify-between rounded-2xl border border-[#fcf6ea]/15 bg-[#0d111d]/85 p-5"
           >
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-highlight">
               {coordinator.yearDepartment}

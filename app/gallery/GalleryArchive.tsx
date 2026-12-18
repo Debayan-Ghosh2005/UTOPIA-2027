@@ -289,20 +289,20 @@ export function GalleryArchive() {
         /* ================================================================= */
         /* MOBILE / REDUCED-MOTION TOUCH CLUSTER GALLERY                     */
         /* ================================================================= */
-        <section className="mx-auto max-w-[1360px] px-4 pb-16 pt-32 sm:px-6">
-          <div className="border-b border-[#fcf6ea]/15 pb-6">
+        <section className="mx-auto max-w-[1360px] px-4 pb-14 pt-24 sm:px-6 sm:pt-28">
+          <div className="border-b border-[#fcf6ea]/15 pb-6 text-center sm:text-left">
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight">
               Spatial Archive · {clusters.length} Clusters
             </span>
             <h1 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-[-0.04em]">
               Past Editions Grid.
             </h1>
-            <p className="mt-2 text-sm text-[#fcf6ea]/75">
+            <p className="mx-auto mt-2 max-w-xl text-sm text-[#fcf6ea]/75 sm:mx-0">
               Tap any multi-frame grid to open smoothly into the infinite showcase.
             </p>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="mt-8 grid auto-rows-fr gap-6 sm:grid-cols-2">
             {clusters.map((cluster) => (
               <button
                 key={cluster.id}
@@ -312,7 +312,7 @@ export function GalleryArchive() {
                   setActiveModalCluster(cluster);
                   setSingleFrame(null);
                 }}
-                className="group overflow-hidden rounded-3xl border border-[#fcf6ea]/15 bg-[#0c0f18] p-3 text-left transition-transform active:scale-[0.99]"
+                className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#fcf6ea]/15 bg-[#0c0f18] p-3.5 text-left transition-transform active:scale-[0.99]"
               >
                 <div className="grid grid-cols-3 gap-1.5 overflow-hidden rounded-2xl">
                   {cluster.frames.map((frame, i) => (
@@ -366,7 +366,7 @@ export function GalleryArchive() {
                 ? { delay: 0.16, duration: 0.36, ease: [0.16, 1, 0.3, 1] }
                 : { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
             }
-            className="fixed inset-0 z-[58] overflow-y-auto bg-[#07080d] pt-[6.75rem] text-[#fcf6ea] lg:pt-[var(--nav-height)]"
+            className="fixed inset-0 z-[58] overflow-y-auto bg-[#07080d] pt-16 text-[#fcf6ea] lg:pt-[var(--nav-height)]"
           >
             {/* Minimal Sticky Controls Below Always-Visible Navbar */}
             <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-[#fcf6ea]/10 bg-[#07080d]/90 px-4 py-3 backdrop-blur-xl sm:px-8">

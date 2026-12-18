@@ -38,9 +38,9 @@ function PartCard({ part }: { part: FlightOfFeetPart }) {
   const isCompetitive = part.categoryType === "Competitive";
 
   return (
-    <article
+        <article
       id={part.id}
-      className="flex flex-col justify-between rounded-3xl border border-ink/15 bg-surface-elevated p-6 shadow-elev-2 sm:p-8 lg:p-10"
+      className="flex h-full flex-col justify-between rounded-3xl border border-ink/15 bg-surface-elevated p-6 shadow-elev-2 sm:p-8 lg:p-10"
     >
       <div className="space-y-8">
         {/* Part Header */}
@@ -95,7 +95,7 @@ function PartCard({ part }: { part: FlightOfFeetPart }) {
         <div className="space-y-4">
           <h3 className="font-display text-xl font-bold text-ink">Audition Schedule</h3>
 
-          <div className="overflow-hidden rounded-2xl border border-ink/15 bg-bg">
+          <div className="overflow-x-auto rounded-2xl border border-ink/15 bg-bg">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-ink/15 bg-surface text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -240,7 +240,7 @@ export function FlightOfFeetDetail({ event }: { event: EventItem }) {
     <div className="bg-bg text-ink">
       <RouteIntro variant="diagonal-slash" chapterCode="03b" label="Flight of Feet" />
 
-      <section className="mx-auto max-w-[1360px] px-4 pb-20 pt-28 sm:px-6 sm:pt-36 lg:px-10">
+      <section className="mx-auto max-w-[1360px] px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-10">
         {/* Top Breadcrumb Bar */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4">
           <Button href="/events" variant="ghost" size="sm">
@@ -256,8 +256,8 @@ export function FlightOfFeetDetail({ event }: { event: EventItem }) {
         {/* Hero Section with Both Official Posters Side by Side */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
           <div className="flex flex-col justify-between gap-6 rounded-3xl border border-ink/15 bg-[#070910] p-6 text-[#fcf6ea] shadow-elev-3 sm:p-8 lg:col-span-7">
-            <div>
-              <div className="flex flex-wrap gap-2">
+            <div className="text-center sm:text-left">
+              <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
                 <Badge variant="highlight">UTOPIA 2K27 · Dance Event</Badge>
                 <Badge
                   variant="accent"
@@ -425,7 +425,7 @@ export function FlightOfFeetDetail({ event }: { event: EventItem }) {
         {/* Distinct Category Cards */}
         <div
           className={cn(
-            "mt-10 grid gap-8",
+            "mt-10 grid auto-rows-fr gap-8",
             visibleParts.length === 2 ? "lg:grid-cols-2" : "mx-auto max-w-4xl grid-cols-1"
           )}
         >

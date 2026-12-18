@@ -71,11 +71,11 @@ export function Logo({
       return (
         <span
           title={BRAND_ASSETS.placeholderAriaLabel}
-          className={cn("inline-flex items-center gap-2.5 select-none sm:gap-3", className)}
+          className={cn("inline-flex items-center gap-2 select-none min-[380px]:gap-2.5 sm:gap-3", className)}
         >
           <span
             className={cn(
-              "relative inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-[#2E2320] p-[2px] shadow-sm sm:h-10 sm:w-10 lg:h-11 lg:w-11",
+              "relative inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-[#2E2320] p-[2px] shadow-sm min-[380px]:h-9 min-[380px]:w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11",
               isInkSurface ? "border-[#FAF1E8]/20" : "border-[#2E2320]/25"
             )}
           >
@@ -88,7 +88,7 @@ export function Logo({
               priority
             />
           </span>
-          <span className="inline-flex items-baseline gap-1.5 font-display text-lg font-extrabold leading-none tracking-[-0.03em] sm:text-xl lg:text-2xl">
+          <span className="inline-flex items-baseline gap-1 whitespace-nowrap font-display text-base font-extrabold leading-none tracking-[-0.03em] min-[380px]:gap-1.5 min-[380px]:text-lg sm:text-xl lg:text-2xl">
             <span className={primaryTextColor}>{BRAND_ASSETS.wordmarkPrimary}</span>
             <span className={isAccentSurface ? "text-accent-ink" : "text-accent"}>
               {BRAND_ASSETS.wordmarkYear}

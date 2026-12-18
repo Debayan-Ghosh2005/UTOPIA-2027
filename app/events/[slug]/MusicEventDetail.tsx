@@ -60,7 +60,7 @@ export function MusicEventDetail({
         label={details.subtitle}
       />
 
-      <section className="mx-auto max-w-[1360px] px-4 pb-20 pt-28 sm:px-6 sm:pt-36 lg:px-10">
+      <section className="mx-auto max-w-[1360px] px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-10">
         {/* Top Breadcrumb Bar */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4">
           <Button href="/events" variant="ghost" size="sm">
@@ -97,8 +97,8 @@ export function MusicEventDetail({
               </div>
             </div>
 
-            <div className="relative z-10">
-              <div className="flex flex-wrap gap-2">
+            <div className="relative z-10 text-center sm:text-left">
+              <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
                 <Badge variant="highlight">UTOPIA 2K27 · {details.subtitle}</Badge>
                 <Badge
                   variant="accent"

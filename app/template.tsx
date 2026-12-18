@@ -8,16 +8,16 @@ import { useDeviceTier } from "@/lib/motion";
 export default function Template({ children }: { children: ReactNode }) {
   const { tier, prefersReducedMotion } = useDeviceTier();
 
-  if (prefersReducedMotion || tier === "reduced") {
+  if (prefersReducedMotion || tier !== "desktop") {
     return <>{children}</>;
   }
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: tier === "desktop" ? 12 : 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1 }}
       transition={{
-        duration: tier === "desktop" ? 0.4 : 0.22,
+        duration: 0.4,
         ease: MOTION_TOKENS.easings.enter,
       }}
     >

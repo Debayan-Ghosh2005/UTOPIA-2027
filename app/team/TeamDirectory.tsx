@@ -110,7 +110,7 @@ export function TeamDirectory() {
   const useDesktopSpiral = isDesktopPointer && enableWebGL && !prefersReducedMotion;
 
   return (
-    <div className="overflow-x-clip bg-[#09080A] text-[#FAF1E8]">
+    <div className="overflow-x-clip bg-bg text-ink">
       <RouteIntro variant="press-stamp" chapterCode="06" label="Our Team" />
 
       {/* ================================================================= */}
@@ -122,7 +122,21 @@ export function TeamDirectory() {
           aria-label="Interactive 60-Card 3D Team Spiral Showcase"
           className="relative hidden h-[860vh] lg:block"
         >
-          <div className="sticky top-0 h-screen w-full overflow-hidden">
+          <div className="sticky top-0 h-screen w-full overflow-hidden bg-bg">
+            {/* Warm Crimson / Marigold Ambient Halos & Concentric Rings */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div
+                className="absolute -left-24 top-1/4 h-[440px] w-[440px] rounded-full opacity-75 blur-[120px]"
+                style={{ background: "radial-gradient(circle, rgba(230,59,34,0.22), transparent 72%)" }}
+              />
+              <div
+                className="absolute -right-24 bottom-1/4 h-[440px] w-[440px] rounded-full opacity-80 blur-[120px]"
+                style={{ background: "radial-gradient(circle, rgba(245,184,65,0.28), transparent 72%)" }}
+              />
+              <div className="absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/[0.08] lg:h-[780px] lg:w-[780px]" />
+              <div className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent/[0.15] lg:h-[560px] lg:w-[560px]" />
+            </div>
+
             <TeamSpiralCanvas
               members={spiralMembers}
               progressRef={progressRef}
@@ -132,28 +146,28 @@ export function TeamDirectory() {
             {/* Stage 1 Hero Lockup */}
             <div
               className={cn(
-                "pointer-events-none absolute inset-0 z-10 mx-auto flex max-w-[1360px] flex-col justify-between px-10 pb-12 pt-28 transition-opacity duration-500",
+                "pointer-events-none absolute inset-0 z-10 mx-auto flex max-w-[1360px] flex-col justify-between px-10 pb-10 pt-24 transition-opacity duration-500",
                 phase === "scatter" ? "opacity-100" : "opacity-0"
               )}
             >
               <div className="flex items-start justify-between gap-8">
                 <h1
-                  className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#FAF1E8]"
+                  className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#18110f]"
                   style={{ fontSize: "clamp(3rem, 6.2vw, 5.6rem)" }}
                 >
                   Sixty Minds.
-                  <span className="block text-accent">One Program.</span>
+                  <span className="block text-[#d9381e]">One Program.</span>
                 </h1>
                 <p
-                  className="text-right font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#FAF1E8]"
+                  className="text-right font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#18110f]"
                   style={{ fontSize: "clamp(2.4rem, 4.8vw, 4.4rem)" }}
                 >
                   Scroll Slow
-                  <span className="block italic text-highlight">To Unwrap</span>
+                  <span className="block italic text-[#d9381e]">To Unwrap</span>
                 </p>
               </div>
 
-              <p className="max-w-sm text-sm leading-relaxed text-[#FAF1E8]/75">
+              <p className="max-w-sm text-sm leading-relaxed text-[#18110f]/75">
                 Verified program &amp; event coordinators alongside 60 organizing committee passes. Scroll gently to spiral, straighten, enlarge, and inspect any card fullscreen.
               </p>
             </div>
@@ -165,16 +179,16 @@ export function TeamDirectory() {
                 phase === "angled" ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
               )}
             >
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-highlight">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#d9381e]">
                 Organizing Coalition · {spiralMembers.length} Passes
               </span>
               <h2
-                className="mt-3 font-display font-extrabold leading-[0.9] tracking-[-0.04em] text-[#FAF1E8]"
+                className="mt-3 font-display font-extrabold leading-[0.9] tracking-[-0.04em] text-[#18110f]"
                 style={{ fontSize: "clamp(3rem, 5.5vw, 5rem)" }}
               >
                 Our Team
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#FAF1E8]/75">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#18110f]/75">
                 The minds and coordinators behind UTOPIA 2K27 at MCKV Institute of Engineering. Click any pass directly.
               </p>
             </div>
@@ -182,7 +196,7 @@ export function TeamDirectory() {
             {/* Stage 5 Hint Pill while panning enlarged 60 cards */}
             <div
               className={cn(
-                "pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full border border-[#FAF1E8]/20 bg-[#141010]/90 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FAF1E8] shadow-md backdrop-blur-md transition-opacity duration-300",
+                "pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full border-2 border-[#18110f] bg-[#1b1514] px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#fcf6ea] shadow-[3px_3px_0_#d9381e] transition-opacity duration-300",
                 phase === "straight" ? "opacity-100" : "opacity-0"
               )}
             >
@@ -206,20 +220,20 @@ export function TeamDirectory() {
       {/* MOBILE / REDUCED-MOTION CLEAN COORDINATOR GRID                    */}
       {/* ================================================================= */}
       {!useDesktopSpiral && (
-        <section className="mx-auto max-w-[1360px] px-4 pb-20 pt-32 sm:px-6">
-          <div className="border-b border-[#FAF1E8]/15 pb-6">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-highlight">
+        <section className="mx-auto max-w-[1360px] px-4 pb-14 pt-24 sm:px-6 sm:pt-28">
+          <div className="border-b border-[#18110f]/15 pb-6 text-center sm:text-left">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#d9381e]">
               UTOPIA 2K27 · Verified Coordinators ({TEAM_DATA.length})
             </span>
-            <h1 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-[-0.04em] text-[#FAF1E8] sm:text-5xl">
+            <h1 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-[-0.04em] text-[#18110f] sm:text-5xl">
               Our Team
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-[#FAF1E8]/75">
+            <p className="mx-auto mt-2 max-w-2xl text-sm text-[#18110f]/75 sm:mx-0">
               Verified program and event coordinators for UTOPIA 2K27 at MCKV Institute of Engineering.
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {TEAM_DATA.map((member, idx) => (
               <article
                 key={member.id}
@@ -233,7 +247,7 @@ export function TeamDirectory() {
                 tabIndex={0}
                 role="button"
                 aria-label={`Open ${member.name} card fullscreen`}
-                className="flex cursor-pointer flex-col justify-between overflow-hidden rounded-[1.5rem] border border-[#FAF1E8]/15 bg-[#151110] p-4 shadow-sm transition-colors hover:border-highlight/50"
+                className="flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border-2 border-[#18110f] bg-[#1b1514] p-4 text-[#fcf6ea] shadow-[6px_6px_0_#d9381e] transition-transform hover:-translate-y-0.5"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#221a18]">
                   {member.image ? (
@@ -246,37 +260,37 @@ export function TeamDirectory() {
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-[#FAF1E8]/25 bg-[#09080A]/60">
-                        <Camera className="h-5 w-5 text-highlight/80" aria-hidden="true" />
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-[#fcf6ea]/25 bg-[#120e0d]/70">
+                        <Camera className="h-5 w-5 text-[#f5b841]" aria-hidden="true" />
                       </div>
-                      <span className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#FAF1E8]/55">
+                      <span className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#fcf6ea]/65">
                         Pass #{String(idx + 1).padStart(2, "0")} · Ready
                       </span>
                     </div>
                   )}
-                  <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#09080A]/80 text-[#FAF1E8]">
+                  <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#18110f]/85 text-[#fcf6ea]">
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
 
                 <div className="mt-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#f5b841]">
                     {member.department ?? member.group}
                   </span>
-                  <h2 className="mt-0.5 font-display text-xl font-bold text-[#FAF1E8]">
+                  <h2 className="mt-0.5 font-display text-xl font-bold text-[#fcf6ea]">
                     {member.name}
                   </h2>
-                  <p className="mt-0.5 text-xs font-medium text-[#FAF1E8]/70">{member.role}</p>
+                  <p className="mt-0.5 text-xs font-medium text-[#fcf6ea]/75">{member.role}</p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#FAF1E8]/15 pt-3">
+                <div className="mt-4 flex items-center justify-between border-t border-[#fcf6ea]/15 pt-3">
                   <div className="flex flex-wrap items-center gap-2">
                     {member.phone && (
                       <a
                         href={`tel:${member.phone.replace(/\s+/g, "")}`}
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`Call ${member.name}`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#FAF1E8]/20 bg-[#09080A] text-[#FAF1E8] hover:border-highlight hover:text-highlight"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]"
                       >
                         <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
@@ -286,7 +300,7 @@ export function TeamDirectory() {
                         href={`mailto:${member.email}`}
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`Email ${member.name}`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#FAF1E8]/20 bg-[#09080A] text-[#FAF1E8] hover:border-highlight hover:text-highlight"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]"
                       >
                         <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
@@ -297,7 +311,7 @@ export function TeamDirectory() {
                         {...EXTERNAL_LINK_PROPS}
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`${member.name} LinkedIn`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#FAF1E8]/20 bg-[#09080A] text-[#FAF1E8] hover:border-highlight hover:text-highlight"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]"
                       >
                         <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
@@ -308,13 +322,13 @@ export function TeamDirectory() {
                         {...EXTERNAL_LINK_PROPS}
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`${member.name} GitHub`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#FAF1E8]/20 bg-[#09080A] text-[#FAF1E8] hover:border-highlight hover:text-highlight"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]"
                       >
                         <Github className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}
                   </div>
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-highlight">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#f5b841]">
                     Fullscreen ↗
                   </span>
                 </div>
@@ -337,7 +351,7 @@ export function TeamDirectory() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24 }}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#09080A]/90 p-4 backdrop-blur-xl sm:p-8"
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#18110f]/75 p-4 backdrop-blur-xl sm:p-8"
             onClick={() => setFullscreenMember(null)}
           >
             <motion.div
@@ -346,7 +360,7 @@ export function TeamDirectory() {
               exit={{ scale: 0.94, y: 12, opacity: 0 }}
               transition={{ duration: 0.34, ease: MOTION_TOKENS.easings.enter }}
               onClick={(e) => e.stopPropagation()}
-              className="relative grid w-full max-w-4xl overflow-hidden rounded-[2rem] border border-[#FAF1E8]/20 bg-[#161211] text-[#FAF1E8] shadow-2xl md:grid-cols-12"
+              className="relative grid w-full max-w-4xl overflow-hidden rounded-[2rem] border-2 border-[#18110f] bg-[#1b1514] text-[#fcf6ea] shadow-[10px_10px_0_#d9381e] md:grid-cols-12"
             >
               <button
                 type="button"

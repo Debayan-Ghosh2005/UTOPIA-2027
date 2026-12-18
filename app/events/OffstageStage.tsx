@@ -90,7 +90,7 @@ export function OffstageStage({
   const activeEvent = arenas[activeIdx] ?? arenas[0];
 
   useEffect(() => {
-    if (prefersReducedMotion || !rootRef.current) return;
+    if (!isDesktopPointer || prefersReducedMotion || !rootRef.current) return;
     const ctx = gsap.context(() => {
       gsap.from(".offstage-stagger", {
         y: 28,
@@ -102,7 +102,7 @@ export function OffstageStage({
       });
     }, rootRef);
     return () => ctx.revert();
-  }, [prefersReducedMotion]);
+  }, [isDesktopPointer, prefersReducedMotion]);
 
   if (!activeEvent) return null;
 
@@ -164,7 +164,7 @@ export function OffstageStage({
       </div>
 
       {/* Top Category Navigation Bar */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-24 sm:px-8 sm:pt-28">
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-20 sm:px-8 sm:pt-24">
         <button
           type="button"
           onClick={() => onSwitchView("choose")}
@@ -198,11 +198,11 @@ export function OffstageStage({
       {/* INTERACTIVE 3D FANNED PLAYCARD STAGE + EDITORIAL SPLIT CONSOLE */}
       <section
         aria-label="Off-Stage Creative Exhibition Deck"
-        className="relative z-10 mx-auto max-w-[1440px] px-4 pb-16 pt-10 sm:px-8 sm:pt-12"
+        className="relative z-10 mx-auto max-w-[1440px] px-4 pb-14 pt-8 sm:px-8 sm:pb-16 sm:pt-10"
       >
         {/* Top Page Title & Arena Selector Strip */}
-        <div className="offstage-stagger mb-10 flex flex-col justify-between gap-6 border-b border-ink/15 pb-8 lg:flex-row lg:items-end">
-          <div className="space-y-3">
+        <div className="offstage-stagger mb-10 flex flex-col items-center justify-between gap-6 border-b border-ink/15 pb-8 text-center lg:flex-row lg:items-end lg:text-left">
+          <div className="flex flex-col items-center space-y-3 lg:items-start">
             <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-4 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#fcf6ea] shadow-[3px_3px_0_#18110f]">
               <span
                 aria-hidden="true"
@@ -218,12 +218,12 @@ export function OffstageStage({
             </h1>
           </div>
 
-          <div className="flex flex-col items-start gap-3 lg:items-end">
-            <p className="max-w-md text-sm font-medium leading-relaxed text-ink/75 lg:text-right">
+          <div className="flex flex-col items-center gap-3 lg:items-end">
+            <p className="max-w-md text-center text-sm font-medium leading-relaxed text-ink/75 lg:text-right">
               Hands-on arenas celebrating fireless culinary inventiveness, character cosplay,
               and upcycled structural art.
             </p>
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] lg:justify-end">
               {arenas.map((ev, idx) => {
                 const meta = getMeta(ev, idx);
                 const isCurrent = idx === activeIdx;
@@ -250,36 +250,37 @@ export function OffstageStage({
         {/* Main 12-Col Spatial Split: Left = 3D Interactive Fanned Stack | Right = Kinetic Details */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* LEFT: 3D FANNED EXHIBITION BINDER */}
-          <div className="offstage-stagger relative flex h-[430px] items-center justify-center sm:h-[510px] lg:col-span-6">
+          <div className="offstage-stagger relative flex h-[400px] items-center justify-center sm:h-[510px] lg:col-span-6">
             {/* Rotating Calibrated Concentric Stamp Ring */}
             <div
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute h-[340px] w-[340px] rounded-full border border-dashed border-[#18110f]/20 sm:h-[440px] sm:w-[440px]",
-                !prefersReducedMotion && "animate-[spin_36s_linear_infinite]"
+                "pointer-events-none absolute h-[300px] w-[300px] rounded-full border border-dashed border-[#18110f]/20 sm:h-[440px] sm:w-[440px]",
+                isDesktopPointer && !prefersReducedMotion && "animate-[spin_36s_linear_infinite]"
               )}
             />
 
-            <div className="relative flex h-[380px] w-full max-w-[330px] items-center justify-center sm:h-[450px] sm:max-w-[380px]">
+            <div className="relative flex h-[340px] w-[min(74vw,310px)] items-center justify-center sm:h-[450px] sm:w-full sm:max-w-[380px]">
               {arenas.map((ev, idx) => {
                 const n = arenas.length;
                 // Cyclic offset in {-1, 0, +1} for 3 items
                 const rel = ((idx - activeIdx + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
                 const isFront = rel === 0;
                 const meta = getMeta(ev, idx);
+                const noMobileMotion = !isDesktopPointer || prefersReducedMotion;
 
-                const targetX = rel * (isDesktopPointer ? 78 : 34);
-                const targetY = Math.abs(rel) * 18;
-                const targetRotate = rel * 9;
-                const targetScale = isFront ? 1 : 0.87;
+                const targetX = rel * (isDesktopPointer ? 78 : 24);
+                const targetY = Math.abs(rel) * 16;
+                const targetRotate = rel * (isDesktopPointer ? 9 : 6);
+                const targetScale = isFront ? 1 : 0.88;
 
                 return (
                   <motion.div
                     key={ev.id}
-                    drag={isFront && !prefersReducedMotion ? "x" : false}
+                    drag={isFront && !noMobileMotion ? "x" : false}
                     dragConstraints={{ left: 0, right: 0 }}
                     dragElastic={0.28}
-                    onDragEnd={isFront ? handleDragEnd : undefined}
+                    onDragEnd={isFront && !noMobileMotion ? handleDragEnd : undefined}
                     onClick={() => {
                       if (!isFront) setActiveIdx(idx);
                     }}
@@ -294,11 +295,11 @@ export function OffstageStage({
                       opacity: isFront ? 1 : 0.78,
                     }}
                     transition={
-                      prefersReducedMotion
-                        ? { duration: 0.1 }
+                      noMobileMotion
+                        ? { duration: 0 }
                         : { type: "spring", stiffness: 230, damping: 24, mass: 0.9 }
                     }
-                    whileHover={!isFront && !prefersReducedMotion ? { y: targetY - 10, opacity: 0.96 } : undefined}
+                    whileHover={!isFront && !noMobileMotion ? { y: targetY - 10, opacity: 0.96 } : undefined}
                     data-cursor={isFront ? "drag" : "view"}
                     className={cn(
                       "group absolute inset-0 select-none",
@@ -413,8 +414,8 @@ export function OffstageStage({
                   </p>
 
                   {/* Medium & Focus Strip */}
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-[#fcf6ea]/12 bg-[#fcf6ea]/[0.04] p-4">
+                  <div className="grid auto-rows-fr gap-3 sm:grid-cols-2">
+                    <div className="h-full rounded-2xl border border-[#fcf6ea]/12 bg-[#fcf6ea]/[0.04] p-4">
                       <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#f5b841]">
                         Craft Focus
                       </p>
@@ -422,7 +423,7 @@ export function OffstageStage({
                         {activeMeta.medium}
                       </p>
                     </div>
-                    <div className="rounded-2xl border border-[#fcf6ea]/12 bg-[#fcf6ea]/[0.04] p-4">
+                    <div className="h-full rounded-2xl border border-[#fcf6ea]/12 bg-[#fcf6ea]/[0.04] p-4">
                       <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#f5b841]">
                         On The Floor
                       </p>
@@ -501,18 +502,24 @@ export function OffstageStage({
         </div>
       </section>
 
-      {/* BOTTOM KINETIC OFF-STAGE RIBBON */}
-      <div className="relative z-10 overflow-hidden border-y-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-2.5 text-[#fcf6ea]">
-        <div className="utopia-marquee-track-ltr flex items-center gap-8 whitespace-nowrap font-mono text-[10px] font-extrabold uppercase tracking-[0.24em] sm:text-[11px]">
-          <div className="flex items-center gap-8 pr-8">
+      {/* BOTTOM KINETIC OFF-STAGE RIBBON (Static Scrollable on Mobile) */}
+      <div className="no-scrollbar relative z-10 overflow-x-auto border-y-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-2.5 text-[#fcf6ea] lg:overflow-hidden">
+        <div className="utopia-marquee-track-ltr flex items-center gap-6 whitespace-nowrap px-4 font-mono text-[10px] font-extrabold uppercase tracking-[0.2em] sm:text-[11px] lg:gap-8 lg:px-0 lg:tracking-[0.24em]">
+          <div className="flex items-center gap-6 lg:gap-8 lg:pr-8">
+            {MARQUEE_STRIP.map((item, idx) => (
+              <span key={`off-tk-m-${idx}`} className="inline-flex items-center gap-6 lg:hidden">
+                <span>{item}</span>
+                <span aria-hidden="true">✦</span>
+              </span>
+            ))}
             {[...MARQUEE_STRIP, ...MARQUEE_STRIP].map((item, idx) => (
-              <span key={`off-tk-a-${idx}`} className="inline-flex items-center gap-8">
+              <span key={`off-tk-a-${idx}`} className="hidden items-center gap-8 lg:inline-flex">
                 <span>{item}</span>
                 <span aria-hidden="true">✦</span>
               </span>
             ))}
           </div>
-          <div aria-hidden="true" className="flex items-center gap-8 pr-8">
+          <div aria-hidden="true" className="hidden items-center gap-8 pr-8 lg:flex">
             {[...MARQUEE_STRIP, ...MARQUEE_STRIP].map((item, idx) => (
               <span key={`off-tk-b-${idx}`} className="inline-flex items-center gap-8">
                 <span>{item}</span>

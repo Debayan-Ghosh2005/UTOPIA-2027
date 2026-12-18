@@ -161,7 +161,7 @@ export function RevealingSoonView() {
     <section
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#050507] px-4 pb-16 pt-28 text-[#fcf6ea] sm:px-8"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-bg px-4 pb-14 pt-24 text-ink sm:px-8 sm:pt-28"
     >
       <RouteIntro variant="prism-glitch" chapterCode="U'27" label="Revealing Soon" />
 
@@ -175,13 +175,15 @@ export function RevealingSoonView() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(62% 56% at 50% 52%, rgba(200, 75, 38, 0.24) 0%, rgba(16, 12, 18, 0.72) 55%, rgba(5, 5, 7, 0.98) 100%)",
+              "radial-gradient(62% 56% at 50% 52%, rgba(230, 59, 34, 0.22) 0%, rgba(245, 184, 65, 0.20) 48%, rgba(246, 239, 226, 0.96) 100%)",
           }}
         />
+        <div className="absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/[0.08] lg:h-[780px] lg:w-[780px]" />
+        <div className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent/[0.15] lg:h-[560px] lg:w-[560px]" />
       </div>
 
       {/* Framed Architectural Canvas Box */}
-      <div className="relative flex w-full max-w-[1160px] flex-col items-center justify-between rounded-2xl border border-[#fcf6ea]/10 bg-[#07070b]/60 px-4 py-10 shadow-[0_30px_100px_rgba(0,0,0,0.8)] backdrop-blur-sm sm:px-10 sm:py-12">
+      <div className="relative flex w-full max-w-[1160px] flex-col items-center justify-between rounded-2xl border-2 border-[#18110f] bg-[#1b1514] px-4 py-10 text-[#fcf6ea] shadow-[8px_8px_0_#d9381e] sm:px-10 sm:py-12">
         <div className="pointer-events-none absolute left-4 top-4 sm:left-6 sm:top-6">
           <SparkleCross angle={cornerAngle} />
         </div>
@@ -218,10 +220,11 @@ export function RevealingSoonView() {
             aria-label="Interactive Revealing Soon mosaic grid"
             className="flex flex-wrap items-center justify-center gap-3 transition-transform duration-150 ease-out sm:gap-6 md:gap-8"
             style={{
-              transformStyle: "preserve-3d",
-              transform: prefersReducedMotion
-                ? "none"
-                : "perspective(1150px) rotateX(0deg) rotateY(-6deg)",
+              transformStyle: isDesktopPointer && !prefersReducedMotion ? "preserve-3d" : "flat",
+              transform:
+                !isDesktopPointer || prefersReducedMotion
+                  ? "none"
+                  : "perspective(1150px) rotateX(0deg) rotateY(-6deg)",
             }}
           >
             {LETTER_CONFIGS.map((letter, lIdx) => {
@@ -259,7 +262,7 @@ export function RevealingSoonView() {
                           <button
                             key={cellKey}
                             type="button"
-                            onPointerEnter={() => !prefersReducedMotion && toggleCellFlip(cellKey)}
+                            onPointerEnter={() => isDesktopPointer && !prefersReducedMotion && toggleCellFlip(cellKey)}
                             onClick={() => toggleCellFlip(cellKey)}
                             aria-label={`Reveal tile in letter ${letter.label}`}
                             className="group relative h-5 w-5 overflow-hidden rounded-[3px] border border-[#fcf6ea]/[0.05] bg-[#040406]/95 transition-opacity duration-300 hover:border-[#fcf6ea]/25 sm:h-10 sm:w-10 md:h-11 md:w-11 lg:h-12 lg:w-12"
@@ -283,7 +286,7 @@ export function RevealingSoonView() {
                         <button
                           key={cellKey}
                           type="button"
-                          onPointerEnter={() => !prefersReducedMotion && toggleCellFlip(cellKey)}
+                          onPointerEnter={() => isDesktopPointer && !prefersReducedMotion && toggleCellFlip(cellKey)}
                           onClick={() => toggleCellFlip(cellKey)}
                           data-cursor="view"
                           aria-label={`Flip festival tile ${rIdx + 1}-${cIdx + 1} of letter ${letter.label}`}
@@ -335,20 +338,20 @@ export function RevealingSoonView() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <TransitionLink
               href="/"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#fcf6ea] shadow-[0_10px_28px_rgba(200,75,38,0.35)] transition-transform hover:-translate-y-0.5 hover:bg-highlight hover:text-[#07090f]"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-7 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#fcf6ea] shadow-[3px_3px_0_#18110f] transition-transform hover:-translate-y-0.5"
             >
               Back to Home
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </TransitionLink>
             <TransitionLink
               href="/events"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/5 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#fcf6ea]/90 transition-colors hover:border-highlight hover:text-highlight"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#fcf6ea] transition-colors hover:border-[#f5b841] hover:text-[#f5b841]"
             >
               Explore Events
             </TransitionLink>
             <TransitionLink
               href="/contact"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/5 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#fcf6ea]/90 transition-colors hover:border-highlight hover:text-highlight"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#fcf6ea] transition-colors hover:border-[#f5b841] hover:text-[#f5b841]"
             >
               Contact Desk
             </TransitionLink>

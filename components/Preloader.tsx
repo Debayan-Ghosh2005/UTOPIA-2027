@@ -15,7 +15,7 @@ export function Preloader() {
     enterWithoutSound,
   } = useMotionSystem();
   const { skin } = useSkin();
-  const { tier, prefersReducedMotion, hydrated } = useDeviceCapabilities();
+  const { tier, isDesktopPointer, prefersReducedMotion, hydrated } = useDeviceCapabilities();
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -84,7 +84,7 @@ export function Preloader() {
 
   useEffect(() => {
     if (!hydrated) return;
-    if (preloaderDone || prefersReducedMotion) {
+    if (preloaderDone || !isDesktopPointer || prefersReducedMotion) {
       setMountedOverlay(false);
       return;
     }
@@ -155,7 +155,7 @@ export function Preloader() {
       drawTween.kill();
       document.documentElement.style.overflow = prevOverflow;
     };
-  }, [hydrated, preloaderDone, prefersReducedMotion, skin, tier]);
+  }, [hydrated, preloaderDone, isDesktopPointer, prefersReducedMotion, skin, tier]);
 
   useEffect(() => {
     if (!assetsReady || gateInteracted || hasExitedRef.current) return;
@@ -180,7 +180,7 @@ export function Preloader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [exitWithMatchCut, mountedOverlay, preloaderDone]);
 
-  if (!mountedOverlay || preloaderDone) return null;
+  if (!mountedOverlay || preloaderDone || !isDesktopPointer || prefersReducedMotion) return null;
 
   const InteractiveRing = skin.motifs.InteractiveRing;
 

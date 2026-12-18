@@ -67,7 +67,7 @@ function LineupReveal() {
   const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
 
   useEffect(() => {
-    if (prefersReducedMotion || !sectionRef.current) return;
+    if (!isDesktopPointer || prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.from(".attraction-card", {
@@ -82,7 +82,7 @@ function LineupReveal() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [prefersReducedMotion]);
+  }, [isDesktopPointer, prefersReducedMotion]);
 
   const handleSpotlightMove = (e: ReactPointerEvent<HTMLElement>) => {
     if (!isDesktopPointer) return;
@@ -98,29 +98,41 @@ function LineupReveal() {
       id="ch-03"
       ref={sectionRef}
       aria-label="Major live attractions announcing soon"
-      className="relative overflow-x-clip border-t border-[#fcf6ea]/15 bg-[#070910]/68 py-20 text-[#fcf6ea] sm:py-28"
+      className="relative overflow-x-clip bg-bg py-14 text-[#18110f] sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#fcf6ea]/15 pb-6">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute -left-24 top-1/4 h-[440px] w-[440px] rounded-full opacity-80 blur-[110px]"
+          style={{ background: "radial-gradient(circle, rgba(230,59,34,0.22), transparent 72%)" }}
+        />
+        <div
+          className="absolute -right-24 bottom-1/4 h-[440px] w-[440px] rounded-full opacity-85 blur-[110px]"
+          style={{ background: "radial-gradient(circle, rgba(245,184,65,0.28), transparent 72%)" }}
+        />
+        <div className="absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#18110f]/[0.07] lg:h-[760px] lg:w-[760px]" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+        <div className="mb-8 flex flex-col items-center justify-between gap-4 border-b border-[#18110f]/15 pb-5 text-center sm:mb-10 sm:flex-row sm:items-end sm:text-left">
           <h2
-            className="font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#fcf6ea]"
+            className="font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#18110f]"
             style={{ fontSize: "clamp(2.2rem, 5vw, 4.4rem)" }}
           >
             Major Live Attractions
           </h2>
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-highlight/50 bg-highlight/15 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-highlight">
+          <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#fcf6ea] shadow-[0_8px_22px_rgba(217,56,30,0.28)]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Announcing Soon
           </span>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid auto-rows-fr gap-7 md:grid-cols-2">
           {MYSTERY_ATTRACTIONS.map((item) => (
             <div
               key={item.id}
               onPointerMove={handleSpotlightMove}
-              className="attraction-card group relative flex aspect-[3/4] max-h-[560px] w-full flex-col justify-between overflow-hidden rounded-[2rem] border border-[#fcf6ea]/15 bg-[#070910] p-6 sm:p-8"
+              className="attraction-card group relative flex aspect-[4/5] h-full w-full flex-col justify-between overflow-hidden rounded-[2rem] border-2 border-[#f5b841]/45 bg-[#1b1514] p-6 shadow-[0_24px_60px_rgba(24,17,15,0.26)] transition-all duration-500 hover:border-[#f5b841] hover:shadow-[0_28px_65px_rgba(217,56,30,0.34)] sm:aspect-[3/4] sm:max-h-[560px] sm:p-8"
             >
               <Image
                 src={item.image}
@@ -131,30 +143,30 @@ function LineupReveal() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-hover:opacity-90"
+                className="pointer-events-none absolute inset-0 opacity-65 transition-opacity duration-500 group-hover:opacity-95"
                 style={{
-                  backgroundImage: `radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 35%), ${item.accentHex}38 0%, transparent 55%)`,
+                  backgroundImage: `radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 35%), ${item.accentHex}45 0%, transparent 55%)`,
                 }}
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070910] via-[#070910]/20 to-[#070910]/40"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#130d0c] via-[#130d0c]/20 to-[#130d0c]/45"
               />
 
               <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="rounded-full border border-[#fcf6ea]/25 bg-[#07090f]/80 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-highlight backdrop-blur-md">
+                <span className="rounded-full border border-[#f5b841]/55 bg-[#1b1514]/85 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#f5b841] backdrop-blur-md">
                   {item.dayLabel}
                 </span>
-                <span className="rounded-full border border-highlight/40 bg-highlight/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea] backdrop-blur-md">
+                <span className="rounded-full bg-gradient-to-r from-[#d9381e] to-[#f5a832] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea]">
                   {item.categoryLabel}
                 </span>
               </div>
 
-              <div className="relative z-10 border-t border-[#fcf6ea]/15 pt-4">
+              <div className="relative z-10 border-t border-[#fcf6ea]/18 pt-4">
                 <p className="font-display text-2xl font-bold tracking-tight text-[#fcf6ea] sm:text-3xl">
                   {item.title}
                 </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#fcf6ea]/70">
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#fcf6ea]/80">
                   {item.subtitle}
                 </p>
               </div>
@@ -168,7 +180,7 @@ function LineupReveal() {
 
 function SponsorLogoTile({ sponsor }: { sponsor: HomeSponsorLogo }) {
   const cardBody = (
-    <div className="group flex h-32 w-64 shrink-0 flex-col items-center justify-center rounded-2xl border border-[#fcf6ea]/25 bg-white px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight sm:h-40 sm:w-80">
+    <div className="group flex h-36 w-64 shrink-0 flex-col items-center justify-between rounded-2xl border border-[#f5b841]/30 bg-white px-4 py-3.5 shadow-[0_12px_30px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#f5b841] sm:h-40 sm:w-80">
       {sponsor.logo ? (
         <>
           <div className="relative h-24 w-full sm:h-28">
@@ -180,12 +192,12 @@ function SponsorLogoTile({ sponsor }: { sponsor: HomeSponsorLogo }) {
               className="object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </div>
-          <span className="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#141414]">
+          <span className="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#18110f]">
             {sponsor.name}
           </span>
         </>
       ) : (
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#141414]">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#18110f]">
           {sponsor.name}
         </span>
       )}
@@ -208,38 +220,38 @@ function HomeSponsorMarquee() {
   const repeatedSponsors = [...HOME_SPONSORS, ...HOME_SPONSORS];
 
   return (
-    <div className="mt-10 rounded-3xl border border-highlight/30 bg-[#0a0e1a]/85 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-md sm:py-9">
+    <div className="mt-10 rounded-[2rem] border-2 border-[#f5b841]/35 bg-[#1b1514] py-7 shadow-[0_26px_65px_rgba(24,17,15,0.28)] sm:py-9">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/45 bg-highlight/15 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-highlight">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f5b841]/45 bg-[#f5b841]/15 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#f5b841]">
           <Sparkles className="h-3 w-3" aria-hidden="true" />
           Previous Year Sponsors · Open For 2K27 Partnerships
         </span>
         <TransitionLink
           href={SPONSORS_PATH}
-          className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#fcf6ea]/85 transition-colors hover:text-highlight"
+          className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea] transition-colors hover:text-[#f5b841]"
         >
           Partner With UTOPIA 2K27
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowUpRight className="h-3.5 w-3.5 text-[#f5b841]" aria-hidden="true" />
         </TransitionLink>
       </div>
 
       <div className="relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#0a0e1a] to-transparent sm:w-20"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#1b1514] to-transparent sm:w-20"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#0a0e1a] to-transparent sm:w-20"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#1b1514] to-transparent sm:w-20"
         />
 
-        <div className="utopia-marquee-track-ltr flex items-center gap-5 px-2.5">
-          <div className="flex items-center gap-5">
+        <div className="sponsor-marquee-auto flex items-center gap-4 px-2 lg:gap-5 lg:px-2.5">
+          <div className="flex items-center gap-4 lg:gap-5">
             {repeatedSponsors.map((sponsor, idx) => (
               <SponsorLogoTile key={`${sponsor.id}-${idx}`} sponsor={sponsor} />
             ))}
           </div>
-          <div aria-hidden="true" className="flex items-center gap-5">
+          <div aria-hidden="true" className="flex items-center gap-4 lg:gap-5">
             {repeatedSponsors.map((sponsor, idx) => (
               <SponsorLogoTile key={`dup-${sponsor.id}-${idx}`} sponsor={sponsor} />
             ))}
@@ -255,13 +267,15 @@ export function HomeShowcase() {
   const [activeIdx, setActiveIdx] = useState(INITIAL_SPOTLIGHT_INDEX);
   const [isPaused, setIsPaused] = useState(false);
 
+  const noMobileMotion = !isDesktopPointer || prefersReducedMotion;
+
   useEffect(() => {
-    if (isPaused || prefersReducedMotion || COMPETITIONS.length <= 1) return;
+    if (isPaused || noMobileMotion || COMPETITIONS.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % COMPETITIONS.length);
     }, CYCLE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [isPaused, prefersReducedMotion]);
+  }, [isPaused, noMobileMotion]);
 
   const activeEvent = COMPETITIONS[activeIdx] ?? COMPETITIONS[0];
   const isFlightActive = activeEvent?.slug === "flight-of-feet";
@@ -289,32 +303,37 @@ export function HomeShowcase() {
 
       <section
         id="ch-04"
-        className="relative overflow-hidden border-t border-[#fcf6ea]/15 bg-[#090c14]/78 py-16 text-[#fcf6ea] sm:py-24"
+        className="relative overflow-hidden border-t border-[#18110f]/15 bg-bg py-14 text-[#18110f] sm:py-20"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[-8%] top-[-20%] h-80 w-80 rounded-full opacity-25 blur-[110px]"
-          style={{ background: "radial-gradient(circle, rgba(245,184,65,0.65), transparent 70%)" }}
+          className="pointer-events-none absolute -left-24 top-1/4 h-[400px] w-[400px] rounded-full opacity-75 blur-[110px]"
+          style={{ background: "radial-gradient(circle, rgba(230,59,34,0.2), transparent 72%)" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 bottom-1/4 h-[420px] w-[420px] rounded-full opacity-80 blur-[110px]"
+          style={{ background: "radial-gradient(circle, rgba(245,184,65,0.28), transparent 72%)" }}
         />
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={noMobileMotion ? undefined : { opacity: 0, y: 18 }}
+              whileInView={noMobileMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-5 lg:col-span-5"
+              transition={noMobileMotion ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center space-y-5 text-center lg:col-span-5 lg:items-start lg:text-left"
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-highlight/45 bg-highlight/15 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-highlight">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#1b1514] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#f5b841] shadow-[0_8px_22px_rgba(24,17,15,0.18)]">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-highlight opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-highlight" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d9381e] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#d9381e]" />
                 </span>
                 Competitions &amp; Live Registrations
               </span>
 
-              <h2 className="font-display text-3xl font-extrabold uppercase leading-[0.92] tracking-[-0.03em] text-[#fcf6ea] sm:text-5xl">
+              <h2 className="font-display text-3xl font-extrabold uppercase leading-[0.9] tracking-[-0.03em] text-[#18110f] sm:text-5xl">
                 Visit Our Events
               </h2>
 
@@ -325,7 +344,7 @@ export function HomeShowcase() {
                   size="lg"
                   magnetic
                   cursorMode="view"
-                  className="!rounded-full !border-0 !bg-highlight !px-8 !py-4 !text-sm !font-extrabold !text-[#07090f] shadow-[0_14px_34px_rgba(245,184,65,0.28)] hover:!bg-[#fcf6ea]"
+                  className="!rounded-full !border-0 !bg-gradient-to-r !from-[#d9381e] !via-[#eb5e28] !to-[#f5a832] !px-8 !py-4 !text-sm !font-extrabold !text-[#fcf6ea] shadow-[0_14px_34px_rgba(217,56,30,0.34)] transition-transform duration-300 hover:-translate-y-0.5 hover:scale-[1.02]"
                 >
                   Go To Events Page
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -335,29 +354,29 @@ export function HomeShowcase() {
 
             {activeEvent && (
               <motion.div
-                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={noMobileMotion ? undefined : { opacity: 0, y: 20 }}
+                whileInView={noMobileMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                transition={noMobileMotion ? { duration: 0 } : { duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 onPointerMove={handleCardSpotlight}
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
                 onFocusCapture={() => setIsPaused(true)}
                 onBlurCapture={() => setIsPaused(false)}
-                className="group relative overflow-hidden rounded-3xl border border-highlight/45 bg-[#0c111e]/92 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.65)] transition-colors duration-300 hover:border-highlight sm:p-6 lg:col-span-7"
+                className="group relative overflow-hidden rounded-[2rem] border-2 border-[#f5b841]/45 bg-[#1b1514] p-5 text-[#fcf6ea] shadow-[0_26px_65px_rgba(24,17,15,0.28)] transition-colors duration-300 sm:p-7 lg:col-span-7"
               >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   style={{
                     backgroundImage:
-                      "radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(245,184,65,0.16), transparent 72%)",
+                      "radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(245,184,65,0.2), transparent 72%)",
                   }}
                 />
 
-                <div className="relative z-10 mb-4 flex items-center justify-between gap-2 border-b border-[#fcf6ea]/10 pb-3 font-mono text-[10px] uppercase tracking-[0.18em]">
-                  <span className="inline-flex items-center gap-1.5 text-highlight">
-                    <span className="h-1.5 w-1.5 rounded-full bg-highlight" aria-hidden="true" />
+                <div className="relative z-10 mb-5 flex items-center justify-between gap-2 border-b border-[#fcf6ea]/14 pb-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-[#f5b841]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#f5b841]" aria-hidden="true" />
                     0{activeIdx + 1} / 0{COMPETITIONS.length} ·{" "}
                     {activeEvent.dayTrack === "offstage" ? "Off-Stage" : "On-Stage"}
                   </span>
@@ -367,7 +386,7 @@ export function HomeShowcase() {
                       type="button"
                       onClick={() => stepSpotlight(-1)}
                       aria-label="Previous featured competition"
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#fcf6ea]/20 bg-[#fcf6ea]/5 text-[#fcf6ea] transition-colors hover:border-highlight hover:text-highlight"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 text-[#fcf6ea] transition-colors hover:border-[#f5b841] hover:text-[#f5b841]"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -375,7 +394,7 @@ export function HomeShowcase() {
                       type="button"
                       onClick={() => stepSpotlight(1)}
                       aria-label="Next featured competition"
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#fcf6ea]/20 bg-[#fcf6ea]/5 text-[#fcf6ea] transition-colors hover:border-highlight hover:text-highlight"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 text-[#fcf6ea] transition-colors hover:border-[#f5b841] hover:text-[#f5b841]"
                     >
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -385,16 +404,16 @@ export function HomeShowcase() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeEvent.id}
-                    initial={prefersReducedMotion ? undefined : { opacity: 0, x: 18 }}
+                    initial={noMobileMotion ? undefined : { opacity: 0, x: 18 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, x: -18 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative z-10 flex min-h-[142px] flex-col gap-5 sm:flex-row sm:items-center"
+                    exit={noMobileMotion ? undefined : { opacity: 0, x: -18 }}
+                    transition={noMobileMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative z-10 flex min-h-[142px] flex-col items-center gap-5 text-center sm:flex-row sm:items-center sm:text-left"
                   >
                     <TransitionLink
                       href={`/events/${activeEvent.slug}`}
                       aria-label={`Open ${activeEvent.title} event page`}
-                      className="relative h-28 w-28 shrink-0 -rotate-2 overflow-hidden rounded-2xl border border-[#fcf6ea]/25 bg-[#070910] shadow-elev-3 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-[1.03] sm:h-32 sm:w-32"
+                      className="relative h-28 w-28 shrink-0 -rotate-2 overflow-hidden rounded-2xl border-2 border-[#f5b841]/45 bg-[#120d0c] shadow-[0_14px_32px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:rotate-0 group-hover:scale-[1.03] sm:h-32 sm:w-32"
                     >
                       <Image
                         src={activeEvent.image}
@@ -406,34 +425,34 @@ export function HomeShowcase() {
                     </TransitionLink>
 
                     <div className="min-w-0 flex-1 space-y-3">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                         {isFlightActive ? (
                           <>
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea]">
-                              <Flame className="h-3 w-3 text-highlight" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d9381e] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea]">
+                              <Flame className="h-3 w-3 text-[#f5b841]" aria-hidden="true" />
                               Auditions Open
                             </span>
-                            <span className="rounded-full border border-[#fcf6ea]/20 bg-[#fcf6ea]/5 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-highlight">
+                            <span className="rounded-full border border-[#f5b841]/35 bg-[#f5b841]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f5b841]">
                               18 &amp; 21 Dec · C-401
                             </span>
                           </>
                         ) : isLAllureActive ? (
                           <>
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea]">
-                              <Flame className="h-3 w-3 text-highlight" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d9381e] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea]">
+                              <Flame className="h-3 w-3 text-[#f5b841]" aria-hidden="true" />
                               Auditions Open
                             </span>
-                            <span className="rounded-full border border-[#fcf6ea]/20 bg-[#fcf6ea]/5 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-highlight">
+                            <span className="rounded-full border border-[#f5b841]/35 bg-[#f5b841]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f5b841]">
                               Competitive · MCKVIE
                             </span>
                           </>
                         ) : isMusicEventActive ? (
                           <>
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea]">
-                              <Flame className="h-3 w-3 text-highlight" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d9381e] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea]">
+                              <Flame className="h-3 w-3 text-[#f5b841]" aria-hidden="true" />
                               Auditions Open
                             </span>
-                            <span className="rounded-full border border-[#fcf6ea]/20 bg-[#fcf6ea]/5 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-highlight">
+                            <span className="rounded-full border border-[#f5b841]/35 bg-[#f5b841]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f5b841]">
                               {activeEvent.slug === "octet"
                                 ? "18 & 21 Dec · B-406 / B-412"
                                 : "10-Min Video Audition"}
@@ -441,10 +460,10 @@ export function HomeShowcase() {
                           </>
                         ) : (
                           <>
-                            <span className="rounded-full border border-highlight/45 bg-highlight/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-highlight">
+                            <span className="rounded-full border border-[#f5b841]/45 bg-[#f5b841]/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#f5b841]">
                               {activeEvent.category}
                             </span>
-                            <span className="rounded-full border border-[#fcf6ea]/20 bg-[#fcf6ea]/5 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#fcf6ea]/80">
+                            <span className="rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#fcf6ea]/85">
                               {activeEvent.dateLabel}
                             </span>
                           </>
@@ -455,12 +474,12 @@ export function HomeShowcase() {
                         <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#fcf6ea] sm:text-3xl">
                           {activeEvent.title}
                         </h3>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#fcf6ea]/70">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#fcf6ea]/75">
                           {activeEvent.subtitle}
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                      <div className="flex flex-wrap items-center justify-center gap-2.5 pt-0.5 sm:justify-start">
                         {isFlightActive ? (
                           <>
                             {FLIGHT_OF_FEET_PARTS.map((part, idx) =>
@@ -472,8 +491,8 @@ export function HomeShowcase() {
                                   className={cn(
                                     "inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-200 hover:-translate-y-0.5",
                                     idx === 0
-                                      ? "bg-highlight text-[#07090f] shadow-[0_8px_24px_rgba(245,184,65,0.28)] hover:bg-[#fcf6ea]"
-                                      : "border border-[#fcf6ea]/30 bg-[#fcf6ea]/10 text-[#fcf6ea] hover:border-highlight hover:bg-highlight hover:text-[#07090f]"
+                                      ? "bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] text-[#fcf6ea] shadow-[0_8px_22px_rgba(217,56,30,0.34)]"
+                                      : "border border-[#fcf6ea]/30 bg-[#fcf6ea]/10 text-[#fcf6ea] hover:border-[#f5b841] hover:bg-[#f5b841] hover:text-[#18110f]"
                                   )}
                                 >
                                   {part.id === "solo-duo" ? "Solo & Duo Reg" : "Group Dance Reg"}
@@ -484,7 +503,7 @@ export function HomeShowcase() {
 
                             <TransitionLink
                               href="/events/flight-of-feet"
-                              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#fcf6ea]/75 transition-colors hover:text-highlight"
+                              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#fcf6ea]/85 transition-colors hover:text-[#f5b841]"
                             >
                               Rules &amp; Details
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -494,7 +513,7 @@ export function HomeShowcase() {
                           <>
                             <TransitionLink
                               href="/events/l-allure"
-                              className="inline-flex items-center gap-1.5 rounded-full bg-highlight px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#07090f] shadow-[0_8px_24px_rgba(245,184,65,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fcf6ea]"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] shadow-[0_8px_22px_rgba(217,56,30,0.34)] transition-all duration-200 hover:-translate-y-0.5"
                             >
                               Register Now
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -502,7 +521,7 @@ export function HomeShowcase() {
                             <a
                               href={L_ALLURE_DETAILS.rulesUrl}
                               {...EXTERNAL_LINK_PROPS}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/30 bg-[#fcf6ea]/10 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] transition-all duration-200 hover:-translate-y-0.5 hover:border-highlight hover:bg-highlight hover:text-[#07090f]"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/30 bg-[#fcf6ea]/10 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f5b841] hover:bg-[#f5b841] hover:text-[#18110f]"
                             >
                               Rules PDF
                               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -512,7 +531,7 @@ export function HomeShowcase() {
                           <>
                             <TransitionLink
                               href={`/events/${activeEvent.slug}`}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-highlight px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#07090f] shadow-[0_8px_24px_rgba(245,184,65,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fcf6ea]"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] shadow-[0_8px_22px_rgba(217,56,30,0.34)] transition-all duration-200 hover:-translate-y-0.5"
                             >
                               Register Now
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -520,7 +539,7 @@ export function HomeShowcase() {
                             <a
                               href={MUSIC_SHARED_LINKS.whatsappUrl}
                               {...EXTERNAL_LINK_PROPS}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/30 bg-[#fcf6ea]/10 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] transition-all duration-200 hover:-translate-y-0.5 hover:border-highlight hover:bg-highlight hover:text-[#07090f]"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/30 bg-[#fcf6ea]/10 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f5b841] hover:bg-[#f5b841] hover:text-[#18110f]"
                             >
                               WhatsApp Group
                               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -530,12 +549,12 @@ export function HomeShowcase() {
                           <>
                             <TransitionLink
                               href={`/events/${activeEvent.slug}`}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-highlight px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#07090f] shadow-[0_8px_24px_rgba(245,184,65,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fcf6ea]"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] shadow-[0_8px_22px_rgba(217,56,30,0.3)] transition-all duration-200 hover:-translate-y-0.5"
                             >
                               View Event
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </TransitionLink>
-                            <span className="rounded-full border border-[#fcf6ea]/20 bg-[#fcf6ea]/5 px-3.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#fcf6ea]/70">
+                            <span className="rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 px-3.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#fcf6ea]/80">
                               Reg Announcing Soon
                             </span>
                           </>
@@ -547,49 +566,54 @@ export function HomeShowcase() {
 
                 <div
                   aria-hidden="true"
-                  className="relative z-10 mt-5 h-[3px] w-full overflow-hidden rounded-full bg-[#fcf6ea]/10"
+                  className="relative z-10 mt-5 h-[3px] w-full overflow-hidden rounded-full bg-[#fcf6ea]/12"
                 >
-                  {!prefersReducedMotion && !isPaused ? (
+                  {!noMobileMotion && !isPaused ? (
                     <motion.div
                       key={activeEvent.id}
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: CYCLE_INTERVAL_MS / 1000, ease: "linear" }}
-                      className="h-full w-full origin-left rounded-full bg-highlight"
+                      className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#d9381e] to-[#f5b841]"
                     />
                   ) : (
-                    <div className="h-full w-full origin-left scale-x-100 rounded-full bg-highlight/60" />
+                    <div className="h-full w-full origin-left scale-x-100 rounded-full bg-[#f5b841]/70" />
                   )}
                 </div>
               </motion.div>
             )}
           </div>
 
-          <div className="mt-8 border-t border-[#fcf6ea]/12 pt-6">
-            <div className="mb-3.5 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#fcf6ea]/60">
+          <div className="mt-8 border-t border-[#18110f]/15 pt-6">
+            <div className="mb-3.5 flex items-center justify-between gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#18110f]/75">
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-3 w-3 text-highlight" aria-hidden="true" />
+                <Sparkles className="h-3 w-3 text-[#d9381e]" aria-hidden="true" />
                 {COMPETITIONS.length} Competitions · Auto Spotlight Every 3s
               </span>
               <span>On-Stage &amp; Off-Stage</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-7">
+            <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
               {COMPETITIONS.map((event, idx) => {
                 const isLive = LIVE_AUDITION_SLUGS.has(event.slug);
                 const isSelected = idx === activeIdx;
                 return (
                   <motion.div
                     key={event.id}
-                    initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    className="h-full"
+                    initial={noMobileMotion ? undefined : { opacity: 0, y: 12 }}
+                    whileInView={noMobileMotion ? undefined : { opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
-                    transition={{
-                      duration: 0.32,
-                      delay: idx * 0.04,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                    transition={
+                      noMobileMotion
+                        ? { duration: 0 }
+                        : {
+                            duration: 0.32,
+                            delay: idx * 0.04,
+                            ease: [0.22, 1, 0.36, 1],
+                          }
+                    }
+                    whileHover={noMobileMotion ? undefined : { y: -3 }}
                     onMouseEnter={() => {
                       setActiveIdx(idx);
                       setIsPaused(true);
@@ -600,27 +624,35 @@ export function HomeShowcase() {
                       href={`/events/${event.slug}`}
                       data-cursor="view"
                       className={cn(
-                        "group flex h-full flex-col justify-between rounded-2xl border p-3.5 transition-all duration-200",
+                        "group flex h-full min-h-[112px] flex-col justify-between rounded-2xl border p-3.5 transition-all duration-200",
                         isSelected
-                          ? "border-highlight bg-highlight/15 shadow-[0_0_24px_rgba(245,184,65,0.2)]"
+                          ? "border-[#f5b841] bg-[#1b1514] shadow-[0_16px_34px_rgba(217,56,30,0.28)]"
                           : isLive
-                            ? "border-highlight/45 bg-highlight/8 hover:border-highlight hover:bg-highlight/15"
-                            : "border-[#fcf6ea]/15 bg-[#fcf6ea]/[0.04] hover:border-highlight/55 hover:bg-[#fcf6ea]/[0.09]"
+                            ? "border-[#d9381e]/40 bg-[#fffaf1] shadow-[0_8px_20px_rgba(24,17,15,0.06)] hover:border-[#d9381e]"
+                            : "border-[#18110f]/18 bg-[#fffaf1] hover:border-[#18110f]"
                       )}
                     >
                       <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em]">
-                        <span className={isSelected || isLive ? "font-bold text-highlight" : "text-[#fcf6ea]/50"}>
+                        <span
+                          className={
+                            isSelected
+                              ? "font-bold text-[#f5b841]"
+                              : isLive
+                                ? "font-bold text-[#d9381e]"
+                                : "font-semibold text-[#18110f]/60"
+                          }
+                        >
                           0{idx + 1}
                         </span>
                         {isLive ? (
-                          <span className="rounded-full bg-highlight px-2 py-0.5 text-[9px] font-bold text-[#07090f]">
+                          <span className="rounded-full bg-[#d9381e] px-2 py-0.5 text-[9px] font-bold text-[#fcf6ea]">
                             Live
                           </span>
                         ) : (
                           <ArrowUpRight
                             className={cn(
-                              "h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-highlight",
-                              isSelected ? "text-highlight" : "text-[#fcf6ea]/45"
+                              "h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+                              isSelected ? "text-[#f5b841]" : "text-[#18110f]/60 group-hover:text-[#d9381e]"
                             )}
                             aria-hidden="true"
                           />
@@ -630,13 +662,20 @@ export function HomeShowcase() {
                       <div className="mt-3">
                         <p
                           className={cn(
-                            "font-display text-sm font-bold uppercase leading-tight tracking-tight group-hover:text-highlight",
-                            isSelected ? "text-highlight" : "text-[#fcf6ea]"
+                            "font-display text-sm font-bold uppercase leading-tight tracking-tight",
+                            isSelected
+                              ? "text-[#fcf6ea]"
+                              : "text-[#18110f] group-hover:text-[#d9381e]"
                           )}
                         >
                           {event.title}
                         </p>
-                        <p className="mt-0.5 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-[#fcf6ea]/60">
+                        <p
+                          className={cn(
+                            "mt-0.5 truncate font-mono text-[9px] uppercase tracking-[0.14em]",
+                            isSelected ? "text-[#fcf6ea]/70" : "text-[#18110f]/65"
+                          )}
+                        >
                           {event.category}
                         </p>
                       </div>
@@ -651,20 +690,27 @@ export function HomeShowcase() {
 
       <section
         id="ch-06"
-        className="relative overflow-hidden border-t border-[#fcf6ea]/15 bg-[#070910]/68 py-24 text-[#fcf6ea] sm:py-32"
+        className="relative overflow-hidden border-t border-[#18110f]/15 bg-bg py-16 text-[#18110f] sm:py-24 lg:py-28"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <Image src="/gallery/4.svg" alt="" fill sizes="100vw" className="object-cover opacity-35" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070910]/80 via-[#070910]/35 to-[#070910]/85" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div
+            className="absolute -left-24 top-1/3 h-[440px] w-[440px] rounded-full opacity-75 blur-[110px]"
+            style={{ background: "radial-gradient(circle, rgba(230,59,34,0.2), transparent 72%)" }}
+          />
+          <div
+            className="absolute -right-24 bottom-1/4 h-[440px] w-[440px] rounded-full opacity-80 blur-[110px]"
+            style={{ background: "radial-gradient(circle, rgba(245,184,65,0.28), transparent 72%)" }}
+          />
+          <div className="absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#18110f]/[0.07] lg:h-[760px] lg:w-[760px]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
           <div className="text-center">
             <h2
-              className="font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#fcf6ea] md:whitespace-nowrap"
-              style={{ fontSize: "clamp(2.1rem, 5.1vw, 4.8rem)" }}
+              className="font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#18110f] lg:whitespace-nowrap"
+              style={{ fontSize: "clamp(2rem, 5.1vw, 4.8rem)" }}
             >
-              YOUR BRAND, CENTER STAGE.
+              YOUR BRAND, <span className="text-[#d9381e]">CENTER STAGE.</span>
             </h2>
           </div>
 
@@ -677,7 +723,7 @@ export function HomeShowcase() {
               size="lg"
               magnetic
               cursorMode="magnetic"
-              className="!min-h-[64px] !rounded-full !border-2 !border-[#fcf6ea]/45 !bg-gradient-to-r !from-accent !via-[#e04822] !to-highlight !px-11 !py-4 !text-base !font-extrabold !tracking-wide !text-[#07090f] shadow-[0_0_54px_rgba(245,184,65,0.52)] transition-transform duration-300 hover:scale-[1.04] sm:!px-14 sm:!text-lg"
+              className="!min-h-[60px] !rounded-full !border-0 !bg-gradient-to-r !from-[#d9381e] !via-[#eb5e28] !to-[#f5a832] !px-11 !py-4 !text-base !font-extrabold !tracking-wide !text-[#fcf6ea] shadow-[0_16px_38px_rgba(217,56,30,0.34)] transition-transform duration-300 hover:-translate-y-0.5 hover:scale-[1.03] sm:!px-14 sm:!text-lg"
             >
               Become a Sponsor
               <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
@@ -687,10 +733,10 @@ export function HomeShowcase() {
               href="/sponsors#event-sponsorship"
               variant="outline"
               size="lg"
-              className="!rounded-full !border-[#fcf6ea]/25 !bg-[#090c14]/75 !px-7 !py-4 !text-[#fcf6ea] backdrop-blur-md hover:!border-highlight hover:!text-highlight"
+              className="!rounded-full !border !border-[#18110f] !bg-[#1b1514] !px-7 !py-4 !font-bold !text-[#fcf6ea] shadow-[0_14px_30px_rgba(24,17,15,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:!border-[#d9381e] hover:!bg-[#d9381e]"
             >
               Explore Event Sponsorship
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-[#f5b841]" aria-hidden="true" />
             </Button>
           </div>
         </div>

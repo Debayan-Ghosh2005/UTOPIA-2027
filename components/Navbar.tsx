@@ -1,58 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { useMotionSystem } from "@/components/MotionSystem";
 import { TransitionLink } from "@/components/ui";
 import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
-import { useBeatClock } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import styles from "./Navbar.module.css";
 
-function EqualizerIndicator({ enabled, isSam }: { enabled: boolean; isSam: boolean }) {
-  return (
-    <span aria-hidden="true" className="inline-flex h-4 items-end gap-[3px]">
-      {[0.45, 0.9, 0.6, 0.8].map((h, i) => (
-        <span
-          key={i}
-          className={cn(
-            "w-[2.5px] rounded-full transition-all duration-300",
-            enabled ? cn("eq-bar bg-current", isSam && "opacity-70") : "h-[4px] bg-current"
-          )}
-          style={
-            enabled
-              ? {
-                  height: `${Math.round(h * 14)}px`,
-                  animationDelay: `${i * 0.14}s`,
-                }
-              : undefined
-          }
-        />
-      ))}
-    </span>
-  );
-}
-
 export function Navbar() {
   const pathname = usePathname();
-  const { soundEnabled, toggleSound } = useMotionSystem();
-  const beatSnapshot = useBeatClock("accent");
   const [scrolled, setScrolled] = useState(false);
-  const mobileNavRef = useRef<HTMLElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const isCurrent = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   useEffect(() => {
-    const navEl = mobileNavRef.current;
-    if (!navEl) return;
-    const active = navEl.querySelector<HTMLElement>('[data-active="true"]');
-    if (active) {
-      active.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
-    }
+    setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -68,7 +44,7 @@ export function Navbar() {
       className={cn("fixed inset-x-0 top-0 z-[90]", styles.glass)}
       data-scrolled={scrolled}
     >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[var(--nav-height)] lg:gap-4 lg:px-8 xl:px-10">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6 lg:h-[var(--nav-height)] lg:gap-4 lg:px-8 xl:px-10">
         {/* Official Approved UTOPIA 2K27 Emblem & Wordmark */}
         <TransitionLink
           href="/"
@@ -81,7 +57,7 @@ export function Navbar() {
           />
         </TransitionLink>
 
-        {/* Desktop Inline Navigation — scaled to fill center bar span */}
+        {/* Desktop Inline Navigation */}
         <nav
           aria-label="Primary Navigation"
           className="hidden flex-1 items-center justify-center gap-1 lg:flex xl:gap-2"
@@ -103,34 +79,13 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Action Cluster (Sound + Persistent Sponsor CTA, ZERO hamburger button) */}
+        {/* Right Action Cluster: Sponsor CTA + Mobile Hamburger */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => void toggleSound()}
-            aria-pressed={soundEnabled}
-            aria-label={
-              soundEnabled ? "Sound On, click to mute audio" : "Sound Off, click to enable audio"
-            }
-            className={cn(
-              "inline-flex h-9 items-center gap-2 rounded-full border px-3 text-xs font-semibold sm:h-10 sm:px-4",
-              styles.sound
-            )}
-          >
-            <EqualizerIndicator
-              enabled={soundEnabled}
-              isSam={beatSnapshot.isSam}
-            />
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] sm:inline">
-              {soundEnabled ? "On" : "Sound"}
-            </span>
-          </button>
-
           <TransitionLink
             href={SPONSORS_PATH}
             data-cursor="magnetic"
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-bold shadow-sm max-[359px]:px-3 sm:h-11 sm:px-6 sm:text-sm",
+              "inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-bold shadow-sm sm:h-11 sm:px-6 sm:text-sm",
               styles.sponsor
             )}
           >
@@ -138,34 +93,73 @@ export function Navbar() {
             <span className="sm:hidden">Sponsor</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </TransitionLink>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className={cn(
+              "inline-flex h-9 w-9 items-center justify-center rounded-full border lg:hidden",
+              styles.menuBtn
+            )}
+          >
+            {mobileOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
 
-      {/* Mobile & Tablet Direct Link Strip — always visible with zero hamburger menu */}
-      <nav
-        ref={mobileNavRef}
-        aria-label="Mobile Navigation"
-        className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 pb-2.5 pt-0.5 lg:hidden"
-      >
-        {SITE_CONFIG.navItems.map((item) => {
-          const isActive = isCurrent(item.href);
+      {/* Snappy Static Mobile / Tablet Hamburger Drawer */}
+      {mobileOpen && (
+        <div
+          id="mobile-nav-drawer"
+          className={cn(
+            "border-t px-4 pb-5 pt-3 lg:hidden",
+            styles.mobileDrawer
+          )}
+        >
+          <nav aria-label="Mobile Navigation" className="grid gap-1.5 sm:grid-cols-2">
+            {SITE_CONFIG.navItems.map((item) => {
+              const isActive = isCurrent(item.href);
 
-          return (
+              return (
+                <TransitionLink
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold",
+                    styles.navLink
+                  )}
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="h-4 w-4 opacity-60" aria-hidden="true" />
+                </TransitionLink>
+              );
+            })}
+          </nav>
+
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[rgb(47_30_23/0.12)] pt-3">
             <TransitionLink
-              key={item.href}
-              href={item.href}
-              data-active={isActive ? "true" : undefined}
-              aria-current={isActive ? "page" : undefined}
+              href={SPONSORS_PATH}
+              onClick={() => setMobileOpen(false)}
               className={cn(
-                "shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-semibold sm:text-sm",
-                styles.navLink
+                "inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em]",
+                styles.sponsor
               )}
             >
-              {item.label}
+              Become a Sponsor
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </TransitionLink>
-          );
-        })}
-      </nav>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

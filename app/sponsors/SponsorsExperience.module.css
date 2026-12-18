@@ -66,7 +66,7 @@
 }
 
 .heroCopy {
-  padding-block: clamp(9rem, 14vw, 12rem) clamp(3.5rem, 7vw, 6.5rem);
+  padding-block: clamp(6.25rem, 10vw, 8.75rem) clamp(2.75rem, 6vw, 5.25rem);
 }
 
 .eyebrow {
@@ -166,18 +166,19 @@
 .reach dt { color: rgba(252, 246, 234, 0.75); font-size: clamp(.73rem, 1.6vw, .95rem); }
 .reach dd { font-size: clamp(1.45rem, 4vw, 2.8rem); color: var(--sp-gold); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
-.section { padding-block: clamp(3rem, 7vw, 6.2rem); scroll-margin-top: 6.75rem; }
+.section { padding-block: clamp(2.75rem, 6vw, 5rem); scroll-margin-top: 6.75rem; }
 .packageSection { padding-bottom: clamp(2.25rem, 5vw, 5rem); }
 .sectionHeading { display: grid; gap: .85rem 2rem; align-items: end; margin-bottom: clamp(1.45rem, 3vw, 2.5rem); }
 .sectionHeading h2, .paymentHero h1 { margin-top: .55rem; font-size: clamp(2.1rem, 5vw, 4.4rem); }
 .sectionHeading > p:not(.eyebrow) { max-width: 28rem; font-size: .98rem; }
 .tierHeading { display: block; }
 .tierHeading h2 { text-wrap: wrap; }
-.tiers { display: grid; gap: 1.1rem; }
+.tiers { display: grid; grid-auto-rows: 1fr; gap: 1.1rem; }
 .tier {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  height: 100%;
   background: var(--sp-panel);
   border: 2px solid #18110f;
   border-radius: 1rem;
@@ -289,8 +290,7 @@
   display: grid;
   flex: 0 0 100%;
   min-width: 0;
-  align-items: start;
-  align-content: start;
+  align-items: stretch;
   scroll-snap-align: start;
 }
 .featureArt {
@@ -364,10 +364,11 @@
 }
 .carouselArrows button:hover { border-color: var(--sp-gold); }
 .sideEvents { margin-top: clamp(1.15rem, 3vw, 2.1rem); padding-top: 1.25rem; border-top: 1px solid var(--sp-line); }
-.eventList { display: grid; gap: .65rem; margin-top: .75rem; }
+.eventList { display: grid; grid-auto-rows: 1fr; gap: .65rem; margin-top: .75rem; }
 .eventList li {
   display: flex;
   align-items: center;
+  height: 100%;
   gap: .8rem;
   padding: .85rem 1rem;
   border: 2px solid #18110f;
@@ -379,7 +380,7 @@
 .eventList h4 { font-size: .95rem; font-weight: 700; }
 .eventList p { font-size: .85rem; color: var(--sp-muted); margin-top: .15rem; }
 
-.paymentHero { padding-block: clamp(7rem, 12vw, 9rem) clamp(1.75rem, 5vw, 3.2rem); }
+.paymentHero { padding-block: clamp(6rem, 10vw, 8rem) clamp(1.75rem, 4.5vw, 3rem); }
 .packageHeroLayout { display: grid; align-items: center; }
 .packageArtwork { display: none; color: var(--sp-accent-ink); }
 .paymentHero .eyebrow { margin-top: .8rem; }
@@ -404,11 +405,12 @@
 }
 .stepLink svg { margin-left: auto; color: var(--sp-accent-ink); }
 .stepLink:hover { background: var(--sp-peach); color: var(--sp-accent-ink); }
-.paymentGrid { display: grid; gap: 1rem; }
+.paymentGrid { display: grid; grid-auto-rows: 1fr; gap: 1rem; }
 .formPanel {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  height: 100%;
   border: 2px solid #18110f;
   border-radius: 1rem;
   background: var(--sp-panel);
@@ -456,34 +458,20 @@
     background: linear-gradient(0deg, var(--sp-paper), color-mix(in srgb, var(--sp-paper) 88%, transparent) 48%, color-mix(in srgb, var(--sp-paper) 85%, transparent) 100%);
   }
 }
+@media (max-width: 47.99rem) {
+  .heroCopy, .sectionHeading, .paymentHero .shell { text-align: center; }
+  .hero h1 { margin-inline: auto; }
+  .sectionHeading > p:not(.eyebrow), .paymentHero .intro { margin-inline: auto; }
+  .eyebrow { justify-content: center; }
+  .actions { justify-content: center; }
+  .reach dl > div:first-child { padding-left: clamp(.48rem, 3.2vw, 2.6rem); }
+  .reach dl > div { align-items: center; text-align: center; }
+}
 @media (max-width: 27rem) {
   .heroBreak { display: none; }
-  .actions { align-items: flex-start; flex-direction: column; gap: .15rem; }
+  .actions { align-items: center; flex-direction: column; gap: .5rem; }
 }
-@media (max-width: 43.99rem) and (min-height: 51rem) and (prefers-reduced-motion: no-preference),
-  (min-width: 23rem) and (max-width: 43.99rem) and (min-height: 49rem) and (prefers-reduced-motion: no-preference) {
-  .tiers { display: flex; flex-direction: column; }
-  .tier {
-    position: sticky;
-    top: calc(var(--nav-height, 4.5rem) + 3rem + var(--sp-stack-offset, 0rem));
-  }
-  .tier:nth-child(2) { --sp-stack-offset: .75rem; }
-  .tier:nth-child(3) { --sp-stack-offset: 1.5rem; }
-  .tier:focus-within { z-index: 1; }
-
-  @supports (animation-timeline: view()) {
-    .tier {
-      animation: tier-stack-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-    @keyframes tier-stack-in {
-      from { transform: translateY(.65rem) scale(.98); }
-      to { transform: none; }
-    }
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 64rem) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .heroCopy, .paymentHero .shell { animation: sponsor-enter .5s ease-out both; }
   .carouselTrack { scroll-behavior: smooth; }
   @keyframes sponsor-enter {
@@ -491,6 +479,7 @@
     to { opacity: 1; transform: translateY(0); }
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 63.99rem), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .page :where(a, button, article) { transition: none; }
+  .goldButton:hover, .tier:hover { transform: none; }
 }

@@ -1,13 +1,13 @@
 .honeycombStage {
-  --hex-w: min(54vw, 198px);
+  --hex-w: min(58vw, 210px);
   --hex-h: calc(var(--hex-w) * 0.55);
   --hex-gap: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: 0;
-  padding-bottom: calc(var(--hex-h) * 0.12);
+  padding-top: calc(var(--hex-h) * 0.14);
+  padding-bottom: calc(var(--hex-h) * 0.44);
 }
 
 .honeycomb {
@@ -208,8 +208,8 @@
 
 @media (min-width: 1024px) {
   .honeycombStage {
-    --hex-w: clamp(230px, min(26.5vw, calc((100dvh - var(--nav-height) - 5.25rem) * 0.51)), 415px);
-    --hex-gap: 26px;
+    --hex-w: clamp(190px, min(25vw, calc((100dvh - var(--nav-height) - 6.5rem) * 0.48)), 400px);
+    --hex-gap: 24px;
     padding-top: calc(var(--hex-h) * 0.08);
     padding-bottom: calc(var(--hex-h) * 0.36);
   }
@@ -280,7 +280,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 1023px), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .pillarSheen,
   .cellFloat {
     animation: none;

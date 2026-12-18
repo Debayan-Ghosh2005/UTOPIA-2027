@@ -35,7 +35,7 @@ export function LAllureDetail({ event }: { event: EventItem }) {
     <div className="bg-bg text-ink">
       <RouteIntro variant="diagonal-slash" chapterCode="03b" label="L'Allure" />
 
-      <section className="mx-auto max-w-[1360px] px-4 pb-20 pt-28 sm:px-6 sm:pt-36 lg:px-10">
+      <section className="mx-auto max-w-[1360px] px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-10">
         {/* Top Breadcrumb Bar */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4">
           <Button href="/events" variant="ghost" size="sm">
@@ -51,8 +51,8 @@ export function LAllureDetail({ event }: { event: EventItem }) {
         {/* Hero Section: Showcase + Official Audition Overview */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
           <div className="flex flex-col justify-between gap-6 rounded-3xl border border-ink/15 bg-[#070910] p-6 text-[#fcf6ea] shadow-elev-3 sm:p-8 lg:col-span-7">
-            <div>
-              <div className="flex flex-wrap gap-2">
+            <div className="text-center sm:text-left">
+              <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
                 <Badge variant="highlight">UTOPIA 2K27 · Fashion Show</Badge>
                 <Badge
                   variant="accent"

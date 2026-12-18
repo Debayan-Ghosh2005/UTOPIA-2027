@@ -25,11 +25,11 @@ function FloatingDayHeader({
   onSwitchView: (mode: EventsViewMode) => void;
 }) {
   return (
-    <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-28 sm:px-8 sm:pt-32 lg:pt-28">
+    <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-center gap-3 px-4 pt-20 sm:justify-between sm:px-8 sm:pt-24 lg:pt-24">
       <button
         type="button"
         onClick={() => onSwitchView("choose")}
-        className="inline-flex items-center gap-2 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#fcf6ea]/85 transition-colors hover:bg-[#fcf6ea] hover:text-[#07090f]"
+        className="inline-flex items-center gap-2 rounded-full border-2 border-[#18110f] bg-surface px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#18110f] shadow-[3px_3px_0_#18110f] transition-colors hover:bg-[#18110f] hover:text-[#fcf6ea]"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         All Categories
@@ -50,8 +50,8 @@ function FloatingDayHeader({
             className={cn(
               "rounded-full px-3.5 py-1 transition-colors",
               activeView === tab.id
-                ? "bg-[#fcf6ea] font-bold text-[#07090f]"
-                : "border border-[#fcf6ea]/20 text-[#fcf6ea]/70 hover:border-[#fcf6ea] hover:text-[#fcf6ea]"
+                ? "border-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] font-bold text-[#fcf6ea] shadow-[2px_2px_0_#18110f]"
+                : "border border-[#18110f]/25 bg-surface font-medium text-[#18110f] hover:border-[#18110f] hover:bg-[#18110f] hover:text-[#fcf6ea]"
             )}
           >
             {tab.label}
@@ -330,50 +330,54 @@ export function DayOneStage({
   if (!activeEvent) return null;
 
   return (
-    <div className="bg-[#121316] text-[#fcf6ea]">
+    <div className="overflow-x-clip bg-bg text-ink">
       {/* ACT 1: Sticky 360vh Open Orbital Dial Canvas (Video 1: 00:01–00:07) */}
       <div
         ref={trackRef}
         className={cn(
-          "relative w-full bg-[#121316]",
+          "relative w-full bg-bg",
           isDesktopPointer && !prefersReducedMotion ? "h-[360vh]" : "min-h-screen"
         )}
       >
         <section
           aria-label="Day 1 Interactive Orbital Events Stage"
           className={cn(
-            "sticky top-0 flex w-full flex-col justify-between overflow-hidden bg-[#121316]",
-            isDesktopPointer && !prefersReducedMotion ? "h-screen" : "min-h-screen"
+            "flex w-full flex-col justify-between bg-bg text-ink",
+            isDesktopPointer && !prefersReducedMotion
+              ? "sticky top-0 min-h-screen overflow-y-auto overflow-x-clip lg:overflow-hidden [@media(max-height:760px)]:overflow-y-auto"
+              : "relative min-h-screen overflow-x-clip"
           )}
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             <div
-              className="absolute left-[18%] top-[18%] h-[420px] w-[420px] rounded-full opacity-20 blur-[120px]"
-              style={{ background: "radial-gradient(circle, rgba(255,255,255,0.45), transparent 70%)" }}
+              className="absolute -left-24 top-[14%] h-[460px] w-[460px] rounded-full opacity-75 blur-[120px]"
+              style={{ background: "radial-gradient(circle, rgba(230,59,34,0.22), transparent 72%)" }}
             />
             <div
-              className="absolute right-[10%] top-[28%] h-[460px] w-[460px] rounded-full opacity-20 blur-[130px]"
-              style={{ background: "radial-gradient(circle, rgba(215,195,175,0.35), transparent 72%)" }}
+              className="absolute -right-20 top-[24%] h-[480px] w-[480px] rounded-full opacity-80 blur-[130px]"
+              style={{ background: "radial-gradient(circle, rgba(245,184,65,0.28), transparent 72%)" }}
             />
             <div
-              className="absolute bottom-[-8%] left-[42%] h-[360px] w-[520px] rounded-full opacity-20 blur-[120px]"
-              style={{ background: "radial-gradient(circle, rgba(200,75,38,0.22), transparent 70%)" }}
+              className="absolute bottom-[-10%] left-[38%] h-[380px] w-[520px] rounded-full opacity-65 blur-[120px]"
+              style={{ background: "radial-gradient(circle, rgba(217,56,30,0.16), transparent 70%)" }}
             />
+            <div className="absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/[0.08] lg:h-[780px] lg:w-[780px]" />
+            <div className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent/[0.15] lg:h-[560px] lg:w-[560px]" />
           </div>
 
           <FloatingDayHeader activeView="day-1" onSwitchView={onSwitchView} />
 
-          <div className="relative z-10 mx-auto my-auto grid w-full max-w-[1440px] items-center gap-8 px-4 py-6 sm:px-8 lg:grid-cols-[310px_auto_1fr] lg:gap-8 lg:py-4 xl:grid-cols-[340px_auto_1fr] xl:gap-10">
+          <div className="relative z-10 mx-auto my-auto grid w-full max-w-[1440px] items-center gap-6 px-4 py-4 sm:px-8 lg:grid-cols-[270px_auto_1fr] lg:gap-7 lg:py-3 xl:grid-cols-[340px_auto_1fr] xl:gap-10">
             {/* Left Orbital Wheel */}
             {isDesktopPointer && !prefersReducedMotion ? (
-              <div className="relative hidden h-[580px] items-center justify-center lg:flex">
+              <div className="relative hidden h-[480px] items-center justify-center lg:flex xl:h-[580px]">
                 <svg
-                  width="16"
-                  height="16"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-highlight drop-shadow-[0_0_10px_rgba(245,184,65,0.75)]"
+                  className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[#d9381e] drop-shadow-[0_0_10px_rgba(217,56,30,0.45)]"
                 >
                   <path
                     d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"
@@ -397,10 +401,10 @@ export function DayOneStage({
                         onClick={() => jumpToSlot(i, node.eventIdx)}
                         aria-label={`Select Day 1 event ${node.event.title}`}
                         className={cn(
-                          "absolute h-[94px] w-[94px] overflow-hidden rounded-xl border-2 bg-[#191b22] shadow-[0_18px_36px_rgba(0,0,0,0.68)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight xl:h-[104px] xl:w-[104px]",
+                          "absolute h-[94px] w-[94px] overflow-hidden rounded-xl border-2 bg-[#1b1514] shadow-[0_14px_28px_rgba(24,17,15,0.22)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9381e] xl:h-[104px] xl:w-[104px]",
                           isSelected
-                            ? "border-highlight ring-2 ring-highlight/45"
-                            : "border-[#fcf6ea]/25 hover:border-[#fcf6ea]/80"
+                            ? "border-[#d9381e] ring-2 ring-[#f5b841]/70"
+                            : "border-[#18110f]/35 hover:border-[#d9381e]"
                         )}
                       >
                         <Image
@@ -416,7 +420,7 @@ export function DayOneStage({
                 </div>
               </div>
             ) : (
-              <div className="flex gap-3 overflow-x-auto pb-2 lg:hidden">
+              <div className="flex justify-center gap-3 overflow-x-auto pb-2 sm:justify-start lg:hidden">
                 {events.map((ev, idx) => (
                   <button
                     key={ev.id}
@@ -426,10 +430,10 @@ export function DayOneStage({
                       setActiveSlot(idx);
                     }}
                     className={cn(
-                      "relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-transform active:scale-95",
+                      "relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 bg-[#1b1514] transition-transform active:scale-95",
                       idx === activeIdx
-                        ? "border-highlight ring-2 ring-highlight/45"
-                        : "border-[#fcf6ea]/25 opacity-65"
+                        ? "border-[#d9381e] ring-2 ring-[#f5b841]/70"
+                        : "border-[#18110f]/30 opacity-75"
                     )}
                   >
                     <Image src={ev.image} alt={ev.title} fill sizes="80px" className="object-cover" />
@@ -443,7 +447,7 @@ export function DayOneStage({
               <div className="relative flex items-center justify-center">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-8 -right-6 hidden aspect-square w-72 overflow-hidden rounded-2xl border border-[#fcf6ea]/18 bg-[#1b1c22] opacity-75 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:block sm:w-80 lg:w-[340px] xl:w-[370px]"
+                  className="pointer-events-none absolute -bottom-8 -right-6 hidden aspect-square w-64 overflow-hidden rounded-2xl border-2 border-[#18110f]/75 bg-[#1b1514] opacity-85 shadow-[0_20px_50px_rgba(24,17,15,0.22)] sm:block sm:w-72 lg:w-[290px] xl:w-[370px]"
                 >
                   <Image
                     src={backingEvent.image}
@@ -457,11 +461,15 @@ export function DayOneStage({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeEvent.id}
-                    initial={{ opacity: 0, scale: 0.97, y: 6 }}
+                    initial={!isDesktopPointer || prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97, y: 6 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.97, y: -6 }}
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative z-10 aspect-square w-[min(86vw,340px)] overflow-hidden rounded-2xl border-2 border-[#fcf6ea]/30 bg-[#16171d] shadow-[0_32px_90px_rgba(0,0,0,0.82)] sm:w-[380px] lg:w-[390px] xl:w-[440px]"
+                    exit={!isDesktopPointer || prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97, y: -6 }}
+                    transition={
+                      !isDesktopPointer || prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+                    }
+                    className="relative z-10 aspect-square w-[min(80vw,310px)] overflow-hidden rounded-2xl border-2 border-[#18110f] bg-[#1b1514] shadow-[8px_8px_0_#d9381e] sm:w-[360px] lg:w-[330px] xl:w-[440px]"
                   >
                     <Image
                       src={activeEvent.image}
@@ -481,17 +489,21 @@ export function DayOneStage({
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeEvent.id}
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={!isDesktopPointer || prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-5 rounded-3xl border border-[#fcf6ea]/15 bg-[#0b0c12]/80 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-7"
+                  exit={!isDesktopPointer || prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={
+                    !isDesktopPointer || prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
+                  }
+                  className="space-y-4 rounded-3xl border-2 border-[#18110f] bg-[#1b1514] p-5 text-[#fcf6ea] shadow-[8px_8px_0_#d9381e] sm:p-6 xl:space-y-5 xl:p-7"
                 >
                   <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-highlight">
                     {activeEvent.subtitle} · {activeEvent.dateLabel}
                   </div>
 
-                  <h1 className="font-display text-3xl font-extrabold uppercase leading-[0.94] tracking-[-0.025em] text-[#fcf6ea] sm:text-5xl xl:text-[3.35rem]">
+                  <h1 className="font-display text-3xl font-extrabold uppercase leading-[0.94] tracking-[-0.025em] text-[#fcf6ea] sm:text-4xl xl:text-[3.35rem]">
                     {activeEvent.title}
                   </h1>
 
@@ -577,16 +589,16 @@ export function DayOneStage({
             </div>
           </div>
 
-          <div className="relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pb-6 font-mono text-xs uppercase tracking-[0.2em] text-[#fcf6ea] sm:px-8">
+          <div className="relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pb-6 font-mono text-xs uppercase tracking-[0.2em] text-ink sm:px-8">
             <span>
-              <span className="font-bold text-highlight">0{activeIdx + 1}</span> / 0{events.length} · Scroll Wheel To Rotate Orbit
+              <span className="font-bold text-[#d9381e]">0{activeIdx + 1}</span> / 0{events.length} · Scroll Wheel To Rotate Orbit
             </span>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => stepSlot(-1)}
                 aria-label="Previous Day 1 event on orbital wheel"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 text-[#fcf6ea] hover:bg-[#fcf6ea] hover:text-[#07090f]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#18110f] bg-surface text-[#18110f] shadow-[2px_2px_0_#18110f] transition-colors hover:bg-[#18110f] hover:text-[#fcf6ea]"
               >
                 <ChevronUp className="h-4 w-4" />
               </button>
@@ -594,7 +606,7 @@ export function DayOneStage({
                 type="button"
                 onClick={() => stepSlot(1)}
                 aria-label="Next Day 1 event on orbital wheel"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 text-[#fcf6ea] hover:bg-[#fcf6ea] hover:text-[#07090f]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#18110f] bg-surface text-[#18110f] shadow-[2px_2px_0_#18110f] transition-colors hover:bg-[#18110f] hover:text-[#fcf6ea]"
               >
                 <ChevronDown className="h-4 w-4" />
               </button>

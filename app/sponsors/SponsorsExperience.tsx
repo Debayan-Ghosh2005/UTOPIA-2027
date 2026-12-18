@@ -47,14 +47,15 @@ function SponsorReach() {
   useEffect(() => {
     const stats = statsRef.current;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!stats || motion.matches || !("IntersectionObserver" in window)) return;
+    const desktop = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
+    if (!stats || motion.matches || !desktop.matches || !("IntersectionObserver" in window)) return;
 
     let frame = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.intersectionRatio < 0.35) return;
         observer.disconnect();
-        if (motion.matches) return;
+        if (motion.matches || !desktop.matches) return;
 
         const start = performance.now();
         setProgress(0);
@@ -117,12 +118,14 @@ function SponsorEventCarousel() {
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => setMotionAllowed(!media.matches);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
+    const syncMotion = () => setMotionAllowed(!motion.matches && desktop.matches);
     const syncVisibility = () => setPageVisible(!document.hidden);
     syncMotion();
     syncVisibility();
-    media.addEventListener("change", syncMotion);
+    motion.addEventListener("change", syncMotion);
+    desktop.addEventListener("change", syncMotion);
     document.addEventListener("visibilitychange", syncVisibility);
 
     const viewport = track.current;
@@ -138,7 +141,8 @@ function SponsorEventCarousel() {
 
     return () => {
       observer?.disconnect();
-      media.removeEventListener("change", syncMotion);
+      motion.removeEventListener("change", syncMotion);
+      desktop.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", syncVisibility);
     };
   }, []);

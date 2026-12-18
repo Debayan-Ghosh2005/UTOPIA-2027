@@ -90,17 +90,17 @@ export function ScheduleTimeline() {
         label="Solar Astrolabe"
       />
 
-      <section className="relative z-10 mx-auto max-w-[1360px] px-4 pb-20 pt-28 sm:px-6 sm:pt-36 lg:px-10">
+      <section className="relative z-10 mx-auto max-w-[1360px] px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-10">
         {/* Top Horizon Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[#18110f]/15 pb-8 lg:flex-row lg:items-end">
-          <div className="space-y-3">
+        <div className="flex flex-col items-center justify-between gap-6 border-b border-[#18110f]/15 pb-8 text-center lg:flex-row lg:items-end lg:text-left">
+          <div className="flex flex-col items-center space-y-3 lg:items-start">
             <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-4 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#fcf6ea] shadow-[3px_3px_0_#18110f]">
               {isEvening ? <Moon className="h-3 w-3" /> : <Sun className="h-3 w-3" />}
               Program Timeline · {dayMeta.dateLabel}
             </span>
             <h1
               className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-ink"
-              style={{ fontSize: "clamp(2.8rem, 6.2vw, 5.4rem)" }}
+              style={{ fontSize: "clamp(2.6rem, 6.2vw, 5.4rem)" }}
             >
               Schedule Announcing Soon.
             </h1>
@@ -113,7 +113,7 @@ export function ScheduleTimeline() {
           <div
             role="tablist"
             aria-label="Program days"
-            className="flex gap-2 rounded-full border-2 border-[#18110f] bg-surface p-1.5 shadow-[4px_4px_0_#18110f]"
+            className="flex flex-wrap justify-center gap-2 self-center rounded-full border-2 border-[#18110f] bg-surface p-1.5 shadow-[4px_4px_0_#18110f] lg:self-auto"
           >
             {SCHEDULE_DAYS.map((day) => {
               const active = day.id === activeDay;

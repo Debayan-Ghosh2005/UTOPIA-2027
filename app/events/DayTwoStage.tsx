@@ -57,7 +57,7 @@ export function DayTwoStage({
   const safeEvents = useMemo(() => events.slice(0, 3), [events]);
 
   useEffect(() => {
-    if (prefersReducedMotion || !rootRef.current) return;
+    if (!isDesktopPointer || prefersReducedMotion || !rootRef.current) return;
     const ctx = gsap.context(() => {
       gsap.from(".live-hero-reveal", {
         y: 28,
@@ -77,7 +77,7 @@ export function DayTwoStage({
       });
     }, rootRef);
     return () => ctx.revert();
-  }, [prefersReducedMotion]);
+  }, [isDesktopPointer, prefersReducedMotion]);
 
   if (safeEvents.length === 0) return null;
 
@@ -126,7 +126,7 @@ export function DayTwoStage({
       </div>
 
       {/* Top Category Navigation Bar */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-24 sm:px-8 sm:pt-28">
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-20 sm:px-8 sm:pt-24">
         <button
           type="button"
           onClick={() => onSwitchView("choose")}
@@ -160,10 +160,10 @@ export function DayTwoStage({
       {/* EXPANDING STAGE CURTAIN TRIPTYCH */}
       <section
         aria-label="Three Major Live Performances Stage Triptych"
-        className="relative z-10 mx-auto max-w-[1440px] px-4 pb-20 pt-10 sm:px-8 sm:pb-24 sm:pt-12"
+        className="relative z-10 mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-10"
       >
-        <div className="mb-8 flex flex-col justify-between gap-6 border-b border-ink/15 pb-8 lg:flex-row lg:items-end">
-          <div className="space-y-3">
+        <div className="mb-8 flex flex-col items-center justify-between gap-6 border-b border-ink/15 pb-8 text-center lg:flex-row lg:items-end lg:text-left">
+          <div className="flex flex-col items-center space-y-3 lg:items-start">
             <div className="live-hero-reveal inline-flex items-center gap-2.5 rounded-full border-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#fcf6ea] shadow-[3px_3px_0_#18110f]">
               <span
                 aria-hidden="true"
@@ -179,8 +179,8 @@ export function DayTwoStage({
             </h1>
           </div>
 
-          <div className="live-hero-reveal flex flex-col items-start gap-3 lg:items-end">
-            <p className="max-w-md text-sm font-medium leading-relaxed text-ink/75 lg:text-right">
+          <div className="live-hero-reveal flex flex-col items-center gap-3 text-center lg:items-end lg:text-right">
+            <p className="max-w-md text-sm font-medium leading-relaxed text-ink/75">
               Three flagship nocturnal sets transforming the MCKVIE courtyard—headliner
               identities stay under wraps until the official curtain lift.
             </p>
@@ -223,8 +223,8 @@ export function DayTwoStage({
                 className={cn(
                   "live-pillar-card group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   isActive
-                    ? "min-h-[420px] border-2 border-[#f5b841] bg-[#1b1514] shadow-[0_28px_55px_rgba(217,56,30,0.34)] lg:min-h-0 lg:flex-[2.25]"
-                    : "min-h-[145px] border-2 border-[#4a231c] bg-[#1b1514] shadow-[0_16px_28px_rgba(24,17,15,0.22)] hover:-translate-y-0.5 hover:border-[#d9381e] lg:min-h-0 lg:flex-[0.95]"
+                    ? "min-h-[340px] border-2 border-[#f5b841] bg-[#1b1514] shadow-[0_28px_55px_rgba(217,56,30,0.34)] lg:min-h-0 lg:flex-[2.25]"
+                    : "min-h-[160px] border-2 border-[#4a231c] bg-[#1b1514] shadow-[0_16px_28px_rgba(24,17,15,0.22)] hover:-translate-y-0.5 hover:border-[#d9381e] lg:min-h-0 lg:flex-[0.95]"
                 )}
               >
                 {/* Background Artwork with Honeycomb Dark Scrim */}
@@ -269,7 +269,7 @@ export function DayTwoStage({
                 </div>
 
                 {/* Subtle Spinning Acoustic Ring Behind Active Header */}
-                {isActive && (
+                  {isActive && (
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border border-[#f5b841]/30 opacity-55"
@@ -277,7 +277,7 @@ export function DayTwoStage({
                     <div
                       className={cn(
                         "flex h-full w-full items-center justify-center rounded-full border border-dashed border-[#fcf6ea]/25",
-                        !prefersReducedMotion && "animate-[spin_18s_linear_infinite]"
+                        isDesktopPointer && !prefersReducedMotion && "animate-[spin_18s_linear_infinite]"
                       )}
                     >
                       <div className="h-24 w-24 rounded-full border border-[#d9381e]/55" />
@@ -320,9 +320,13 @@ export function DayTwoStage({
 
                   {isActive ? (
                     <motion.div
-                      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                      initial={!isDesktopPointer || prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      transition={
+                        !isDesktopPointer || prefersReducedMotion
+                          ? { duration: 0 }
+                          : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+                      }
                       className="mt-4"
                     >
                       <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#fcf6ea]/90">

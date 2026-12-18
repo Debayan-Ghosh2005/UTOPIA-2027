@@ -53,10 +53,10 @@ const WATER_FRAGMENT = /* glsl */ `
     float sheen = smoothstep(0.35, 0.95, (ripple1 + ripple2) * 0.5 + 0.4);
     float horizonGlow = exp(-dist * 3.1);
 
-    vec3 baseCol = vec3(0.025, 0.032, 0.06);
-    vec3 reflectCol = mix(uAccent, uHighlight, sheen) * horizonGlow * 0.42;
+    vec3 baseCol = vec3(0.95, 0.89, 0.80);
+    vec3 reflectCol = mix(uAccent, uHighlight, sheen) * horizonGlow * 0.48;
     vec3 col = baseCol + reflectCol * (0.35 + 0.65 * sheen);
-    float alpha = smoothstep(0.62, 0.08, dist) * 0.72;
+    float alpha = smoothstep(0.62, 0.08, dist) * 0.28;
     gl_FragColor = vec4(col, alpha);
   }
 `;
@@ -86,7 +86,7 @@ export function UniverseScene() {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x070910, 0.055);
+    scene.fog = new THREE.FogExp2(0xf6efe2, 0.045);
 
     const initialWidth = Math.max(container.clientWidth, 1);
     const camera = new THREE.PerspectiveCamera(

@@ -81,8 +81,8 @@ function AboutActs() {
   const mountRef = useRef<HTMLDivElement>(null);
   const [act, setAct] = useState(0);
   const [failed, setFailed] = useState(false);
-  const { prefersReducedMotion } = useDeviceCapabilities();
-  const flat = prefersReducedMotion || failed;
+  const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
+  const flat = !isDesktopPointer || prefersReducedMotion || failed;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -304,7 +304,8 @@ export function AboutExperience() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const heroWrapperRef = useRef<HTMLDivElement>(null);
   const introVideoRef = useRef<HTMLDivElement>(null);
-  const { prefersReducedMotion } = useDeviceCapabilities();
+  const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
+  const noMotion = !isDesktopPointer || prefersReducedMotion;
 
   const { scrollYProgress: heroScrollProgress } = useScroll({
     target: heroWrapperRef,
@@ -346,20 +347,20 @@ export function AboutExperience() {
 
   // Auto-advance hero slideshow like pda.archi
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (noMotion) return;
     const timer = window.setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5200);
     return () => window.clearInterval(timer);
-  }, [prefersReducedMotion]);
+  }, [noMotion]);
 
   useEffect(() => {
-    if (prefersReducedMotion || !headlineRef.current) return;
+    if (noMotion || !headlineRef.current) return;
     const split = splitReveal(headlineRef.current, { duration: 0.85, stagger: 0.045 });
     return () => {
       split?.revert();
     };
-  }, [prefersReducedMotion]);
+  }, [noMotion]);
 
   const currentSlide = HERO_SLIDES[slideIdx];
 
@@ -374,18 +375,18 @@ export function AboutExperience() {
         ref={introVideoRef}
         className={cn(
           "relative bg-[#0B0B0C]",
-          prefersReducedMotion ? "h-auto" : "h-[155svh]"
+          noMotion ? "h-auto" : "h-[155svh]"
         )}
       >
         <section
           className={cn(
-            "h-[100svh] w-full overflow-hidden bg-[#0B0B0C]",
-            prefersReducedMotion ? "relative" : "sticky top-0"
+            "w-full overflow-hidden bg-[#0B0B0C]",
+            noMotion ? "relative min-h-[58svh]" : "sticky top-0 h-[100svh]"
           )}
         >
           <motion.div
-            style={prefersReducedMotion ? undefined : { clipPath: introClipPath }}
-            className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#0B0B0C] will-change-[clip-path]"
+            style={noMotion ? undefined : { clipPath: introClipPath }}
+            className="relative flex h-full min-h-[58svh] w-full flex-col justify-between overflow-hidden bg-[#0B0B0C] will-change-[clip-path]"
           >
             <video
               src="/videos/intro.mp4"
@@ -412,18 +413,18 @@ export function AboutExperience() {
       {/* ================================================================= */}
       {/* 2. WARM STONE EDITORIAL INTRO ("Re-Architecture" 3-col layout)    */}
       {/* ================================================================= */}
-      <section id="chronicle" className="relative z-10 bg-bg py-[7.5rem] text-[#141414] sm:py-[10.5rem]">
+      <section id="chronicle" className="relative z-10 bg-bg py-16 text-[#141414] sm:py-24 lg:py-28">
         <ScrollReveal className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
           <h1
             ref={headlineRef}
-            className="max-w-6xl font-display font-bold leading-[0.98] tracking-[-0.04em] text-[#141414]"
-            style={{ fontSize: "clamp(2.25rem, 5.1vw, 4.75rem)" }}
+            className="max-w-6xl text-center font-display font-bold leading-[0.98] tracking-[-0.04em] text-[#141414] md:text-left"
+            style={{ fontSize: "clamp(2.1rem, 5.1vw, 4.75rem)" }}
           >
             {SITE_CONFIG.name}, the annual cultural program of MCKV Institute of Engineering uniting campuses across two electric winter days.
           </h1>
 
-          <div className="mt-20 border-t border-[#141414]/15 pt-12" id="institutional-logos">
-            <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <div className="mt-14 border-t border-[#141414]/15 pt-10" id="institutional-logos">
+            <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
                   Presented by MCKV Institute of Engineering
@@ -466,7 +467,7 @@ export function AboutExperience() {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-10 border-t border-[#141414]/15 pt-10 md:grid-cols-12">
+          <div className="mt-16 grid gap-10 border-t border-[#141414]/15 pt-10 text-center md:grid-cols-12 md:text-left">
             <div className="md:col-span-3">
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#141414]/70">
                 {SITE_CONFIG.about.eyebrow}
@@ -520,17 +521,17 @@ export function AboutExperience() {
         ref={heroWrapperRef}
         className={cn(
           "relative bg-bg",
-          prefersReducedMotion ? "h-auto" : "h-[155svh]"
+          noMotion ? "h-auto" : "h-[155svh]"
         )}
       >
         <section
           className={cn(
-            "flex h-[100svh] w-full flex-col justify-between overflow-hidden bg-bg text-[#F5F4F0] [@media(min-height:640px)]:min-h-[640px]",
-            prefersReducedMotion ? "relative" : "sticky top-0"
+            "flex w-full flex-col justify-between overflow-hidden bg-bg text-[#F5F4F0]",
+            noMotion ? "relative h-auto" : "sticky top-0 h-[100svh] [@media(min-height:640px)]:min-h-[640px]"
           )}
         >
           <motion.div
-            style={prefersReducedMotion ? undefined : { clipPath: heroClipPath }}
+            style={noMotion ? undefined : { clipPath: heroClipPath }}
             className="relative flex h-full w-full flex-col overflow-hidden bg-[#0B0B0C] will-change-[clip-path]"
           >
             {/* Top spacer for floating transparent navbar */}
@@ -539,7 +540,7 @@ export function AboutExperience() {
             {/* Heading band: UTOPIA · 2027 · Culture & Sound */}
             <motion.div
               style={
-                prefersReducedMotion
+                noMotion
                   ? undefined
                   : { opacity: heroContentOpacity, scale: heroContentScale }
               }
@@ -556,26 +557,26 @@ export function AboutExperience() {
             {/* Split lockup: media left, copy right */}
             <motion.div
               style={
-                prefersReducedMotion
+                noMotion
                   ? undefined
                   : { opacity: heroContentOpacity, scale: heroContentScale }
               }
-              className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 items-center px-4 py-4 sm:px-8 sm:py-8 lg:px-12"
+              className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 items-center px-4 py-6 sm:px-8 sm:py-8 lg:px-12"
             >
-              <div className="grid w-full grid-cols-1 items-center gap-4 sm:gap-8 lg:grid-cols-12 lg:gap-14">
+              <div className="grid w-full grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-14">
                 {/* Left media */}
                 <div className="lg:col-span-6">
                   <motion.div
-                    style={prefersReducedMotion ? undefined : { scale: heroMediaScale }}
-                    className="relative aspect-[16/10] max-h-[24svh] w-full overflow-hidden rounded-sm bg-[#161618] will-change-transform sm:max-h-none lg:aspect-[4/3] lg:max-h-[56svh]"
+                    style={noMotion ? undefined : { scale: heroMediaScale }}
+                    className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#161618] will-change-transform lg:aspect-[4/3] lg:max-h-[56svh]"
                   >
                     <AnimatePresence mode="sync">
                       <motion.div
                         key={currentSlide.id}
-                        initial={{ opacity: 0, scale: 1.04 }}
+                        initial={noMotion ? false : { opacity: 0, scale: 1.04 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                        exit={noMotion ? undefined : { opacity: 0 }}
+                        transition={noMotion ? { duration: 0 } : { duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
                         className="absolute inset-0"
                       >
                         <Image
@@ -599,14 +600,14 @@ export function AboutExperience() {
                 </div>
 
                 {/* Right copy */}
-                <div className="lg:col-span-6">
+                <div className="text-center lg:col-span-6 lg:text-left">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentSlide.id}
-                      initial={{ opacity: 0, y: 16 }}
+                      initial={noMotion ? false : { opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.45, ease: MOTION_TOKENS.easings.enter }}
+                      exit={noMotion ? undefined : { opacity: 0, y: -10 }}
+                      transition={noMotion ? { duration: 0 } : { duration: 0.45, ease: MOTION_TOKENS.easings.enter }}
                     >
                       <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight sm:text-[11px]">
                         {currentSlide.eyebrow}
@@ -628,7 +629,7 @@ export function AboutExperience() {
             {/* Bottom Bar: slide selectors + location */}
             <motion.div
               style={
-                prefersReducedMotion
+                noMotion
                   ? undefined
                   : { opacity: heroContentOpacity, scale: heroContentScale }
               }
@@ -665,9 +666,9 @@ export function AboutExperience() {
       {/* ================================================================= */}
       {/* 5. COMPACT FAQ SECTION AT END OF ABOUT PAGE                       */}
       {/* ================================================================= */}
-      <section aria-label="Frequently Asked Questions" className="border-t border-[#141414]/15 bg-bg py-16 text-[#141414] sm:py-24">
+      <section aria-label="Frequently Asked Questions" className="border-t border-[#141414]/15 bg-bg py-14 text-[#141414] sm:py-20">
         <div className="mx-auto grid max-w-[1400px] gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:px-12">
-          <div className="lg:col-span-4">
+          <div className="text-center lg:col-span-4 lg:text-left">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
               Quick Answers
             </p>
