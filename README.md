@@ -2,7 +2,7 @@
 
 Official website for **UTOPIA 2K27**, the annual cultural program of **MCKV Institute of Engineering, Liluah, Howrah, West Bengal** (scheduled for **29–30 January 2027**). Built with Next.js App Router, Tailwind CSS, GSAP, Framer Motion, Three.js (with non-WebGL fallbacks), and Nodemailer SMTP contact handling.
 
-- **Live URL:** [https://utopia-2027.vercel.app](https://utopia-2027.vercel.app)
+- **Live URL:** [https://www.utopiamckvie.site](https://www.utopiamckvie.site)
 - **Repository:** [Nirnoy12/UTOPIA-2027](https://github.com/Nirnoy12/UTOPIA-2027)
 - **Maintainer / GitHub:** [@Nirnoy12](https://github.com/Nirnoy12)
 
@@ -119,7 +119,7 @@ npm run dev
 
 1. **Import Repository:** Open [Vercel](https://vercel.com/new), import `Nirnoy12/UTOPIA-2027` with default **Next.js** settings (no `vercel.json` needed).
 2. **Environment Variables (Production & Preview):**
-   - `NEXT_PUBLIC_SITE_URL` → `https://utopia-2027.vercel.app` (or custom domain)
+   - `NEXT_PUBLIC_SITE_URL` → `https://www.utopiamckvie.site` (or custom domain)
    - `NEXT_PUBLIC_SPONSOR_FORM_URL` → live Google Form URL
    - `THEME_PRESET` → `echoes-of-euphoria`
    - `NEXT_PUBLIC_ENABLE_ANALYTICS` → `false` *(flip `true` after enabling `@vercel/analytics` & `@vercel/speed-insights`)*

@@ -40,6 +40,14 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  keywords: [
+    "UTOPIA 2K27",
+    "UTOPIA MCKVIE",
+    "utopiamckvie",
+    "MCKV Institute of Engineering",
+    "MCKVIE annual cultural program",
+    "Liluah Howrah college fest",
+  ],
   alternates: {
     canonical: "/",
   },
