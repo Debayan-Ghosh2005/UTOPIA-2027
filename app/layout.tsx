@@ -28,8 +28,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(ENV.siteUrl),
   icons: {
-    icon: [{ url: "/brand/utopia.svg", type: "image/svg+xml" }],
-    shortcut: "/brand/utopia.svg",
+    icon: [
+      { url: "/brand/utopia.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/favicon.ico",
     apple: "/brand/utopia.svg",
   },
   title: {

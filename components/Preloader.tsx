@@ -227,7 +227,7 @@ export function Preloader() {
               alt=""
               fill
               unoptimized
-              priority
+              loading="eager"
               sizes="360px"
               className="object-cover grayscale contrast-125 brightness-95"
             />
@@ -244,7 +244,7 @@ export function Preloader() {
               alt={SITE_CONFIG.name}
               fill
               unoptimized
-              priority
+              loading="eager"
               sizes="360px"
               className="object-cover"
             />

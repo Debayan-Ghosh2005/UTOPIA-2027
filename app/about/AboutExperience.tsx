@@ -6,7 +6,13 @@ import { AnimatePresence, motion, useMotionValue, useScroll, useTransform } from
 import { Plus } from "lucide-react";
 import { RouteIntro, ScrollReveal } from "@/components/MotionSystem";
 import { SITE_CONFIG } from "@/data/site";
-import { MOTION_TOKENS, splitReveal, useDeviceCapabilities } from "@/lib/motion";
+import {
+  canCreateWebGLContext,
+  markWebGLUnavailable,
+  MOTION_TOKENS,
+  splitReveal,
+  useDeviceCapabilities,
+} from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const HERO_SLIDES = [
@@ -94,13 +100,24 @@ function AboutActs() {
     const section = sectionRef.current;
     const mount = mountRef.current;
     if (flat || !section || !mount) return;
+    if (!canCreateWebGLContext()) {
+      setFailed(true);
+      return;
+    }
     let disposed = false;
     let cleanup = () => {};
 
     import("three")
       .then((THREE) => {
         if (disposed) return;
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        } catch {
+          markWebGLUnavailable();
+          setFailed(true);
+          return;
+        }
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.domElement.style.width = "100%";
         renderer.domElement.style.height = "100%";
@@ -428,19 +445,13 @@ export function AboutExperience() {
     return () => window.clearInterval(timer);
   }, [noMotion]);
 
-  // Preload only the upcoming slide at low priority so the crossfade never
-  // lands on an empty frame, while keeping the first slide as the sole
-  // high-priority (LCP) image.
+  // Warm the upcoming slide image without emitting unused <link rel="preload"> warnings.
   useEffect(() => {
     const next = HERO_SLIDES[(slideIdx + 1) % HERO_SLIDES.length];
-    const link = document.createElement("link");
-    link.rel = "preload";
-    link.as = "image";
-    link.href = next.image;
-    link.setAttribute("fetchpriority", "low");
-    document.head.appendChild(link);
+    const img = new window.Image();
+    img.src = next.image;
     return () => {
-      link.remove();
+      img.src = "";
     };
   }, [slideIdx]);
 
