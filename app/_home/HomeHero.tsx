@@ -9,12 +9,10 @@ import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const HEADLINE_NEWS = [
-  "UTOPIA 2K27 · 29 – 30 JANUARY 2027",
-  "GUEST ARTIST ANNOUNCING SOON",
-  "BAND & DJ ANNOUNCING SOON",
-  "MCKV INSTITUTE OF ENGINEERING, LILUAH, HOWRAH",
-] as const;
+const QUOTATION_NOTICE_URL =
+  "https://docs.google.com/document/d/1Oj5Bgsb1A9VRbUX5nRAWj6G8Gmdeo-Nn/edit?usp=sharing&ouid=114571292133829455519&rtpof=true&sd=true";
+const QUOTATION_NOTICE_TEXT =
+  "Interested in production? Contact us. The last date to submit the quotation is 11.59 PM on 20th December 2026. The quotation will be opened on 30th March 2026.";
 
 interface TimeLeft {
   days: number;
@@ -343,27 +341,43 @@ export function HomeHero() {
 
       {/* Saturated Crimson-to-Marigold Ticker Strip (Static Scrollable on Mobile, Marquee on Desktop) */}
       <div className="no-scrollbar relative z-10 mt-5 overflow-x-auto border-y border-[#18110f]/25 bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-2.5 text-[#fcf6ea] shadow-[0_8px_24px_rgba(217,56,30,0.25)] lg:overflow-hidden">
-        <div className="utopia-marquee-track-ltr flex items-center gap-6 whitespace-nowrap px-4 font-mono text-[10px] font-extrabold uppercase tracking-[0.2em] sm:text-[11px] lg:gap-8 lg:px-0 lg:tracking-[0.22em]">
+        <div className="utopia-marquee-track-ltr flex items-center gap-6 whitespace-nowrap px-4 font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] hover:[animation-play-state:paused] sm:text-[11px] lg:gap-8 lg:px-0 lg:tracking-[0.18em]">
           <div className="flex items-center gap-6 lg:gap-8 lg:pr-8">
-            {HEADLINE_NEWS.map((item, idx) => (
-              <span key={`news-m-${idx}`} className="inline-flex items-center gap-6 lg:hidden">
-                <span>{item}</span>
+            <a
+              href={QUOTATION_NOTICE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-6 text-[#fcf6ea] no-underline hover:no-underline lg:hidden"
+            >
+              <span>{QUOTATION_NOTICE_TEXT}</span>
+              <span aria-hidden="true">✦</span>
+            </a>
+            {[0, 1].map((idx) => (
+              <a
+                key={`quote-a-${idx}`}
+                href={QUOTATION_NOTICE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden items-center gap-8 text-[#fcf6ea] no-underline hover:no-underline lg:inline-flex"
+              >
+                <span>{QUOTATION_NOTICE_TEXT}</span>
                 <span aria-hidden="true">✦</span>
-              </span>
-            ))}
-            {[...HEADLINE_NEWS, ...HEADLINE_NEWS].map((item, idx) => (
-              <span key={`news-a-${idx}`} className="hidden items-center gap-8 lg:inline-flex">
-                <span>{item}</span>
-                <span aria-hidden="true">✦</span>
-              </span>
+              </a>
             ))}
           </div>
           <div aria-hidden="true" className="hidden items-center gap-8 pr-8 lg:flex">
-            {[...HEADLINE_NEWS, ...HEADLINE_NEWS].map((item, idx) => (
-              <span key={`news-b-${idx}`} className="inline-flex items-center gap-8">
-                <span>{item}</span>
+            {[0, 1].map((idx) => (
+              <a
+                key={`quote-b-${idx}`}
+                href={QUOTATION_NOTICE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={-1}
+                className="inline-flex items-center gap-8 text-[#fcf6ea] no-underline hover:no-underline"
+              >
+                <span>{QUOTATION_NOTICE_TEXT}</span>
                 <span>✦</span>
-              </span>
+              </a>
             ))}
           </div>
         </div>
