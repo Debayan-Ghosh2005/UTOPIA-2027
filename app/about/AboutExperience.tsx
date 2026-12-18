@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { type TouchEvent, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 import { Plus } from "lucide-react";
 import { RouteIntro, ScrollReveal } from "@/components/MotionSystem";
 import { SITE_CONFIG } from "@/data/site";
@@ -36,14 +36,20 @@ const HERO_SLIDES = [
   },
 ] as const;
 
+// Hero scroll choreography: the first 60% of the pinned range browses the
+// three slides (scroll position selects the slide); the final 40% collapses
+// the panel into the FAQ. Kept at module scope so effects can reference it
+// without churning dependency arrays.
+const HERO_SLIDE_SPAN = 0.6;
+
 const ABOUT_FAQS = [
   {
     q: "When and where is UTOPIA 2K27 hosted?",
-    a: "Tentatively scheduled for 29–30 January 2027 at the MCKV Institute of Engineering campus in Liluah, Howrah, West Bengal.",
+    a: "Scheduled for 29–30 January 2027 at the MCKV Institute of Engineering campus in Liluah, Howrah, West Bengal.",
   },
   {
     q: "How do students register for competitions?",
-    a: "Visit the Events page to check audition schedules, eligibility, and official registration links. Dance (Flight of Feet & Group Dance) and Fashion Show (L'Allure) registration forms are currently active.",
+    a: "Visit the Events page to check audition schedules, eligibility, and official registration links. Octet (singing), Flight of Feet (solo, duo and group dance), L'Allure (fashion show) and Band Performance registration details are currently live on the Events page.",
   },
   {
     q: "How can brands partner or sponsor UTOPIA 2K27?",
@@ -303,28 +309,96 @@ function AboutActs() {
 export function AboutExperience() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const heroWrapperRef = useRef<HTMLDivElement>(null);
+  const heroStickyRef = useRef<HTMLElement>(null);
   const introVideoRef = useRef<HTMLDivElement>(null);
   const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
   const noMotion = !isDesktopPointer || prefersReducedMotion;
 
-  const { scrollYProgress: heroScrollProgress } = useScroll({
-    target: heroWrapperRef,
-    offset: ["start start", "end start"],
-  });
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+
+  // Hero exit progress: 0 while the hero is pinned, 1 exactly when the sticky
+  // section releases. Measured from layout rects on scroll/resize rather than
+  // useScroll(), because Framer Motion's native ViewTimeline acceleration
+  // mis-mapped this tall target and delayed the clip-path collapse until after
+  // the section had already started scrolling away.
+  const heroProgress = useMotionValue(0);
+  const heroSlideZoneRef = useRef(0);
+  const heroInViewRef = useRef(false);
+  const heroInTransitionRef = useRef(false);
+  const heroLastScrollAtRef = useRef(0);
+  const heroTouchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (noMotion) return;
+    const wrapper = heroWrapperRef.current;
+    const sticky = heroStickyRef.current;
+    if (!wrapper || !sticky) return;
+
+    const update = () => {
+      const rect = wrapper.getBoundingClientRect();
+      const pinDistance = rect.height - sticky.offsetHeight;
+      const progress = pinDistance > 0 ? -rect.top / pinDistance : 0;
+      const clamped = Math.min(1, Math.max(0, progress));
+      heroProgress.set(clamped);
+      heroLastScrollAtRef.current = performance.now();
+      heroInTransitionRef.current = clamped >= HERO_SLIDE_SPAN;
+
+      // While pinned, scroll position selects a slide so the panel sits and
+      // steps 1 → 2 → 3 instead of collapsing the moment it arrives.
+      if (clamped < HERO_SLIDE_SPAN) {
+        const zone = Math.min(
+          HERO_SLIDES.length - 1,
+          Math.floor((clamped / HERO_SLIDE_SPAN) * HERO_SLIDES.length)
+        );
+        if (zone !== heroSlideZoneRef.current) {
+          heroSlideZoneRef.current = zone;
+          setSlideIdx(zone);
+        }
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [heroProgress, noMotion]);
+
+  // Only auto-advance while the pinned hero is actually on screen.
+  useEffect(() => {
+    const sticky = heroStickyRef.current;
+    if (!sticky) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        heroInViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(sticky);
+    return () => observer.disconnect();
+  }, []);
 
   const heroClipPath = useTransform(
-    heroScrollProgress,
-    [0, 0.16, 0.34, 0.48],
+    heroProgress,
+    [0, HERO_SLIDE_SPAN, 0.76, 0.9, 1],
     [
+      "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
       "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
       "polygon(12% 0%, 88% 0%, 50% 92%, 50% 92%)",
       "polygon(34% 18%, 66% 18%, 50% 68%, 50% 68%)",
       "polygon(50% 44%, 50% 44%, 50% 44%, 50% 44%)",
     ]
   );
-  const heroMediaScale = useTransform(heroScrollProgress, [0, 0.48], [1, 1.24]);
-  const heroContentOpacity = useTransform(heroScrollProgress, [0, 0.24], [1, 0]);
-  const heroContentScale = useTransform(heroScrollProgress, [0, 0.28], [1, 0.92]);
+  const heroMediaScale = useTransform(heroProgress, [0, HERO_SLIDE_SPAN, 1], [1, 1, 1.18]);
+  const heroContentOpacity = useTransform(
+    heroProgress,
+    [0, HERO_SLIDE_SPAN, 0.82],
+    [1, 1, 0]
+  );
+  const heroContentScale = useTransform(heroProgress, [0, HERO_SLIDE_SPAN, 1], [1, 1, 0.94]);
 
   const { scrollYProgress: introVideoScrollProgress } = useScroll({
     target: introVideoRef,
@@ -342,17 +416,33 @@ export function AboutExperience() {
     ]
   );
 
-  const [slideIdx, setSlideIdx] = useState(0);
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-
-  // Auto-advance hero slideshow like pda.archi
+  // Auto-advance the slideshow only while the pinned hero is visible, the
+  // user has stopped scrolling, and the triangle collapse has not started.
   useEffect(() => {
     if (noMotion) return;
     const timer = window.setInterval(() => {
+      if (!heroInViewRef.current || heroInTransitionRef.current) return;
+      if (performance.now() - heroLastScrollAtRef.current < 1400) return;
       setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5200);
     return () => window.clearInterval(timer);
   }, [noMotion]);
+
+  // Preload only the upcoming slide at low priority so the crossfade never
+  // lands on an empty frame, while keeping the first slide as the sole
+  // high-priority (LCP) image.
+  useEffect(() => {
+    const next = HERO_SLIDES[(slideIdx + 1) % HERO_SLIDES.length];
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.href = next.image;
+    link.setAttribute("fetchpriority", "low");
+    document.head.appendChild(link);
+    return () => {
+      link.remove();
+    };
+  }, [slideIdx]);
 
   useEffect(() => {
     if (noMotion || !headlineRef.current) return;
@@ -363,6 +453,43 @@ export function AboutExperience() {
   }, [noMotion]);
 
   const currentSlide = HERO_SLIDES[slideIdx];
+
+  // Selector buttons scroll to that slide's slot in the pinned range so the
+  // scroll-driven state and the displayed slide stay in sync. Under reduced
+  // motion the section is not pinned, so just switch the slide directly.
+  const jumpToHeroSlide = (index: number) => {
+    const wrapper = heroWrapperRef.current;
+    const sticky = heroStickyRef.current;
+    const pinDistance =
+      wrapper && sticky ? wrapper.offsetHeight - sticky.offsetHeight : 0;
+    if (noMotion || !wrapper || !sticky || pinDistance <= 0) {
+      setSlideIdx(index);
+      return;
+    }
+    const top = wrapper.getBoundingClientRect().top + window.scrollY;
+    const target =
+      top + ((index + 0.5) / HERO_SLIDES.length) * HERO_SLIDE_SPAN * pinDistance;
+    window.scrollTo({ top: target, behavior: "smooth" });
+  };
+
+  const onHeroTouchStart = (event: TouchEvent<HTMLElement>) => {
+    const touch = event.touches[0];
+    heroTouchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onHeroTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    const start = heroTouchStartRef.current;
+    heroTouchStartRef.current = null;
+    if (!start) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    // Ignore vertical scrolls and taps; only act on a deliberate swipe.
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    const next =
+      (slideIdx + (dx < 0 ? 1 : -1) + HERO_SLIDES.length) % HERO_SLIDES.length;
+    jumpToHeroSlide(next);
+  };
 
   return (
     <div className="overflow-x-clip bg-bg">
@@ -420,7 +547,7 @@ export function AboutExperience() {
             className="max-w-6xl text-center font-display font-bold leading-[0.98] tracking-[-0.04em] text-[#141414] md:text-left"
             style={{ fontSize: "clamp(2.1rem, 5.1vw, 4.75rem)" }}
           >
-            {SITE_CONFIG.name}, the annual cultural program of MCKV Institute of Engineering uniting campuses across two electric winter days.
+            {SITE_CONFIG.name}, the annual cultural program of MCKV Institute of Engineering uniting students across two electric winter days.
           </h1>
 
           <div className="mt-14 border-t border-[#141414]/15 pt-10" id="institutional-logos">
@@ -440,14 +567,14 @@ export function AboutExperience() {
 
             <div className="mt-8 flex flex-wrap items-start justify-center gap-x-10 gap-y-10 sm:gap-x-16 lg:gap-x-24">
               {[
-                { name: "MCKV Institute of Engineering", src: "/images/logos/mckvie.png", width: 2000, height: 1294, border: "border-[#2B4C7E]/55 hover:border-[#2B4C7E]", scale: "scale-[1.9]" },
-                { name: "AICTE Approved", src: "/images/logos/aicte.png", width: 2000, height: 1294, border: "border-[#C08A1E]/60 hover:border-[#C08A1E]", scale: "scale-[1.7]" },
-                { name: "NAAC Accredited", src: "/images/logos/naac.png", width: 250, height: 250, border: "border-[#A8322A]/55 hover:border-[#A8322A]", scale: "scale-[0.9]" },
+                { name: "MCKV Institute of Engineering", src: "/images/logos/mckvie.png", width: 256, height: 247, border: "border-[#2B4C7E]/55 hover:border-[#2B4C7E]" },
+                { name: "AICTE Approved", src: "/images/logos/aicte.png", width: 256, height: 256, border: "border-[#C08A1E]/60 hover:border-[#C08A1E]" },
+                { name: "NAAC Accredited", src: "/images/logos/naac.png", width: 236, height: 154, border: "border-[#A8322A]/55 hover:border-[#A8322A]" },
               ].map((logo, idx) => (
                 <div key={idx} className="flex flex-col items-center gap-2">
                   <div
                     className={cn(
-                      "flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-2 bg-surface-elevated shadow-[0_10px_30px_rgba(20,20,20,0.12)] ring-1 ring-[#141414]/10 transition-colors duration-300",
+                      "flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-2 bg-surface-elevated p-3 shadow-[0_10px_30px_rgba(20,20,20,0.12)] ring-1 ring-[#141414]/10 transition-colors duration-300",
                       logo.border
                     )}
                   >
@@ -456,7 +583,8 @@ export function AboutExperience() {
                       alt={logo.name}
                       width={logo.width}
                       height={logo.height}
-                      className={cn("h-full w-full object-contain", logo.scale)}
+                      sizes="200px"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <p className="max-w-[10rem] text-center font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -480,7 +608,7 @@ export function AboutExperience() {
                 Our conviction: an annual cultural program holds a rhythm of its own—built from morning processions, hand-painted banners, dusk performances, and floodlit stage showcases.
               </p>
               <p>
-                Across the two days, the program brings together four on-stage competitions — Octet (singing), Flight of Feet (dance), L&apos;Allure (fashion show) and the live band performance — and three off-stage competitions, Raw and Relish (non-fire cooking), Fandom Forge (cosplay) and Scrap Culture (art from waste), alongside three live performances.
+                Across the two days, the program brings together four on-stage competitions — Octet (singing), Flight of Feet (dance), L&apos;Allure (fashion show) and Band Performance — and three off-stage competitions, Raw and Relish (non-fire cooking), Fandom Forge (cosplay) and Scrap Culture (art from waste), alongside three live performances and a Group Dance showcase.
               </p>
             </div>
 
@@ -521,10 +649,13 @@ export function AboutExperience() {
         ref={heroWrapperRef}
         className={cn(
           "relative bg-bg",
-          noMotion ? "h-auto" : "h-[155svh]"
+          noMotion ? "h-auto" : "h-[300svh]"
         )}
       >
         <section
+          ref={heroStickyRef}
+          onTouchStart={onHeroTouchStart}
+          onTouchEnd={onHeroTouchEnd}
           className={cn(
             "flex w-full flex-col justify-between overflow-hidden bg-bg text-[#F5F4F0]",
             noMotion ? "relative h-auto" : "sticky top-0 h-[100svh] [@media(min-height:640px)]:min-h-[640px]"
@@ -583,7 +714,7 @@ export function AboutExperience() {
                           src={currentSlide.image}
                           alt={currentSlide.title}
                           fill
-                          priority
+                          priority={slideIdx === 0}
                           sizes="(max-width: 1024px) 100vw, 50vw"
                           className="object-cover"
                         />
@@ -626,38 +757,52 @@ export function AboutExperience() {
               </div>
             </motion.div>
 
-            {/* Bottom Bar: slide selectors + location */}
+            {/* Bottom Bar: slide selectors, counter, progress + location */}
             <motion.div
               style={
                 noMotion
                   ? undefined
                   : { opacity: heroContentOpacity, scale: heroContentScale }
               }
-              className="relative z-10 mx-auto flex w-full max-w-[1400px] shrink-0 items-center justify-between gap-4 px-4 pb-8 sm:px-8 sm:pb-10 lg:px-12"
+              className="relative z-10 mx-auto flex w-full max-w-[1400px] shrink-0 flex-col px-4 pb-8 sm:px-8 sm:pb-10 lg:px-12"
             >
-              <div className="flex items-center gap-2">
-                {HERO_SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => setSlideIdx(idx)}
-                    aria-label={`Show slide ${idx + 1}: ${slide.title}`}
-                    aria-pressed={idx === slideIdx}
-                    className={cn(
-                      "flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] transition-all",
-                      idx === slideIdx
-                        ? "border-[#F5F4F0] bg-[#F5F4F0] text-[#0B0B0C]"
-                        : "border-[#F5F4F0]/30 bg-[#0B0B0C]/40 text-[#F5F4F0]/75 hover:border-[#F5F4F0]/70"
-                    )}
-                  >
-                    <span>0{idx + 1}</span>
-                  </button>
-                ))}
+              <div className="mb-4 h-px w-full overflow-hidden bg-[#F5F4F0]/15">
+                <div
+                  className="h-full origin-left bg-highlight transition-transform duration-500 ease-out motion-reduce:transition-none"
+                  style={{
+                    transform: `scaleX(${(slideIdx + 1) / HERO_SLIDES.length})`,
+                  }}
+                />
               </div>
 
-              <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/70 sm:inline">
-                {currentSlide.location}
-              </span>
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  {HERO_SLIDES.map((slide, idx) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => jumpToHeroSlide(idx)}
+                      aria-label={`Show slide ${idx + 1}: ${slide.title}`}
+                      aria-pressed={idx === slideIdx}
+                      className={cn(
+                        "flex h-11 min-w-11 items-center justify-center rounded-full border px-3 font-mono text-[11px] uppercase tracking-[0.16em] transition-all",
+                        idx === slideIdx
+                          ? "border-[#F5F4F0] bg-[#F5F4F0] text-[#0B0B0C]"
+                          : "border-[#F5F4F0]/30 bg-[#0B0B0C]/40 text-[#F5F4F0]/75 hover:border-[#F5F4F0]/70"
+                      )}
+                    >
+                      <span>0{idx + 1}</span>
+                    </button>
+                  ))}
+                  <span className="ml-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/55 sm:text-[11px]">
+                    0{slideIdx + 1} / 0{HERO_SLIDES.length}
+                  </span>
+                </div>
+
+                <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/70 sm:inline">
+                  {currentSlide.location}
+                </span>
+              </div>
             </motion.div>
           </motion.div>
         </section>
@@ -666,7 +811,16 @@ export function AboutExperience() {
       {/* ================================================================= */}
       {/* 5. COMPACT FAQ SECTION AT END OF ABOUT PAGE                       */}
       {/* ================================================================= */}
-      <section aria-label="Frequently Asked Questions" className="border-t border-[#141414]/15 bg-bg py-14 text-[#141414] sm:py-20">
+      <section
+        aria-label="Frequently Asked Questions"
+        className={cn(
+          "border-t border-[#141414]/15 bg-bg py-14 text-[#141414] sm:py-20",
+          // Slide the FAQ sheet up over the tail of the pinned hero so it is
+          // already entering as the clip-path triangle finishes collapsing,
+          // instead of leaving a blank cream viewport to scroll through.
+          !noMotion && "relative z-10 -mt-[40svh]"
+        )}
+      >
         <div className="mx-auto grid max-w-[1400px] gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:px-12">
           <div className="text-center lg:col-span-4 lg:text-left">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
