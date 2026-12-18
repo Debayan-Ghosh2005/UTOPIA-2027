@@ -60,6 +60,7 @@ export function Logo({
             alt={BRAND_ASSETS.placeholderAriaLabel}
             width={40}
             height={40}
+            unoptimized
             className="h-full w-full rounded-lg object-cover object-center"
             priority
           />
@@ -84,6 +85,7 @@ export function Logo({
               alt={`${BRAND_ASSETS.wordmarkPrimary} ${BRAND_ASSETS.wordmarkYear} official emblem`}
               width={44}
               height={44}
+              unoptimized
               className="h-full w-full rounded-md object-cover object-center"
               priority
             />
@@ -115,6 +117,7 @@ export function Logo({
             alt={BRAND_ASSETS.placeholderAriaLabel}
             width={48}
             height={48}
+            unoptimized
             className="h-full w-full rounded-lg object-cover object-center"
             priority={variant !== "compact"}
           />

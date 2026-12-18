@@ -1,12 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { Logo } from "@/components/Logo";
 import { TransitionLink } from "@/components/ui";
-import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
-import { cn } from "@/lib/utils";
+import { BRAND_ASSETS, SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
+import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
 import styles from "./Navbar.module.css";
 
 export function Navbar() {
@@ -44,23 +44,61 @@ export function Navbar() {
       className={cn("fixed inset-x-0 top-0 z-[90]", styles.glass)}
       data-scrolled={scrolled}
     >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6 lg:h-[var(--nav-height)] lg:gap-4 lg:px-8 xl:px-10">
-        {/* Official Approved UTOPIA 2K27 Emblem & Wordmark */}
-        <TransitionLink
-          href="/"
-          className={cn("group flex min-w-0 shrink-0 items-center rounded-md py-1", styles.brand)}
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-6 lg:h-[var(--nav-height)] lg:gap-4 lg:px-8 xl:px-10">
+        {/* Header Brand Order: UTOPIA Emblem -> MCKVIE Crest -> "UTOPIA 2K27" Wordmark */}
+        <div
+          className={cn(
+            "flex min-w-0 shrink-0 items-center gap-1.5 min-[380px]:gap-2 sm:gap-2.5",
+            styles.brand
+          )}
         >
-          <Logo
-            variant="wordmark"
-            surface="paper"
-            className="min-w-0"
-          />
-        </TransitionLink>
+          <TransitionLink
+            href="/"
+            title={BRAND_ASSETS.placeholderAriaLabel}
+            aria-label="UTOPIA 2K27 Home"
+            className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#2E2320]/25 bg-[#2E2320] p-[2px] shadow-sm transition-transform duration-200 hover:scale-105 min-[380px]:h-9 min-[380px]:w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11"
+          >
+            <Image
+              src={BRAND_ASSETS.assets.officialLogoJpg}
+              alt={`${BRAND_ASSETS.wordmarkPrimary} ${BRAND_ASSETS.wordmarkYear} official emblem`}
+              width={44}
+              height={44}
+              unoptimized
+              className="h-full w-full rounded-md object-cover object-center"
+              priority
+            />
+          </TransitionLink>
+
+          <a
+            href={SITE_CONFIG.collegeWebsiteUrl}
+            {...EXTERNAL_LINK_PROPS}
+            title={SITE_CONFIG.hostInstitute}
+            aria-label={`${SITE_CONFIG.hostInstitute} official website`}
+            className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#2E2320]/20 bg-white p-0.5 shadow-sm transition-transform duration-200 hover:scale-105 min-[380px]:h-9 min-[380px]:w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11"
+          >
+            <Image
+              src="/images/logos/mckvie.png"
+              alt="MCKV Institute of Engineering crest"
+              width={44}
+              height={44}
+              className="h-full w-full object-contain"
+              priority
+            />
+          </a>
+
+          <TransitionLink
+            href="/"
+            className="ml-0.5 inline-flex items-baseline gap-1 whitespace-nowrap font-display text-base font-extrabold leading-none tracking-[-0.03em] transition-opacity hover:opacity-85 min-[380px]:ml-1 min-[380px]:gap-1.5 min-[380px]:text-lg sm:text-xl lg:text-2xl"
+          >
+            <span className="text-ink">{BRAND_ASSETS.wordmarkPrimary}</span>
+            <span className="text-accent">{BRAND_ASSETS.wordmarkYear}</span>
+          </TransitionLink>
+        </div>
 
         {/* Desktop Inline Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden flex-1 items-center justify-center gap-1 lg:flex xl:gap-2"
+          className="hidden flex-1 items-center justify-center gap-0.5 lg:flex xl:gap-1.5"
         >
           {SITE_CONFIG.navItems.map((item) => {
             return (
@@ -69,7 +107,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isCurrent(item.href) ? "page" : undefined}
                 className={cn(
-                  "whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold tracking-wide xl:px-4 xl:text-[15px]",
+                  "whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold tracking-wide xl:px-3.5 xl:text-[15px]",
                   styles.navLink
                 )}
               >

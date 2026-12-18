@@ -226,6 +226,7 @@ export function Preloader() {
               src={BRAND_ASSETS.assets.officialLogoJpg}
               alt=""
               fill
+              unoptimized
               priority
               sizes="360px"
               className="object-cover grayscale contrast-125 brightness-95"
@@ -242,6 +243,7 @@ export function Preloader() {
               src={BRAND_ASSETS.assets.officialLogoJpg}
               alt={SITE_CONFIG.name}
               fill
+              unoptimized
               priority
               sizes="360px"
               className="object-cover"
