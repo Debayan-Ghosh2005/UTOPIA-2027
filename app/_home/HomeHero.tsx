@@ -11,8 +11,7 @@ import { PRODUCTION_QUOTATION, SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const QUOTATION_NOTICE_TEXT =
-  "Interested in production? Contact us. The last date to submit the quotation is 11.59 PM on 20th December 2026.";
+const QUOTATION_NOTICE_TEXT = "Interested in event production? Contact us.";
 
 interface TimeLeft {
   days: number;
