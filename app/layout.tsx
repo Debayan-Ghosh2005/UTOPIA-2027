@@ -26,6 +26,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(ENV.siteUrl),
+  icons: {
+    icon: [{ url: "/brand/utopia.svg", type: "image/svg+xml" }],
+    shortcut: "/brand/utopia.svg",
+    apple: "/brand/utopia.svg",
+  },
   title: {
     default: `${SITE_CONFIG.name} — College Cultural, Music & Dance Festival`,
     template: `%s | ${SITE_CONFIG.name}`,
