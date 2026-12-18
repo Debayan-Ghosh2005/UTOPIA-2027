@@ -11,7 +11,7 @@ import { PRODUCTION_QUOTATION, SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const QUOTATION_NOTICE_TEXT = "Interested in event production? Contact us.";
+const QUOTATION_NOTICE_TEXT = "Intrested in event production? Contact us.";
 
 interface TimeLeft {
   days: number;
