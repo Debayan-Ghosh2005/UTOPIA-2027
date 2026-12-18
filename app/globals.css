@@ -445,6 +445,20 @@ html[data-layer-grain="off"] .paper-grain-overlay {
   animation-play-state: paused;
 }
 
+@keyframes utopia-ticker-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.utopia-ticker-blink {
+  animation: utopia-ticker-blink 1.4s ease-in-out infinite;
+}
+
 /* 3D mechanical split-flap countdown animations */
 @keyframes utopia-flip-top {
   0% {

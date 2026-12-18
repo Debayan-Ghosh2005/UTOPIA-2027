@@ -830,6 +830,46 @@ export const INQUIRY_TOPICS = [
   "General Question",
 ] as const;
 
+export interface FacultyCoordinator {
+  id: string;
+  name: string;
+  role: string;
+  phone: string;
+}
+
+export const FACULTY_COORDINATORS: FacultyCoordinator[] = [
+  {
+    id: "fc-1",
+    name: "Mr. Surojit Bhattacharyya",
+    role: "Faculty Coordinator",
+    phone: "+91 98747 34389",
+  },
+  {
+    id: "fc-2",
+    name: "Mr. Soham Goswami",
+    role: "Faculty Coordinator",
+    phone: "+91 93314 84398",
+  },
+];
+
+export const PRODUCTION_QUOTATION = {
+  badge: "Official Production Notice · UTOPIA 2K27",
+  title: "Production & Stage Quotation",
+  subtitle:
+    "Vendors and production partners interested in stage, sound, lighting, and event production for UTOPIA 2K27 at MCKV Institute of Engineering may review the quotation document and submit their proposal below.",
+  documentUrl:
+    "https://docs.google.com/document/d/1Oj5Bgsb1A9VRbUX5nRAWj6G8Gmdeo-Nn/edit?usp=sharing&ouid=114571292133829455519&rtpof=true&sd=true",
+  documentLabel: "Open Quotation Document (Google Docs)",
+  email: "utopia@mckvie.edu.in",
+  submissionDeadline: "11:59 PM on 20th December 2026",
+  instructions: [
+    "Open and review the official quotation Google Document carefully for complete production requirements and specifications.",
+    "Prepare an itemized quotation covering stage, sound, lighting, power/setup, taxes, and on-site technical support.",
+    "Submit your quotation before 11:59 PM on 20th December 2026, and email official correspondence or soft copies to utopia@mckvie.edu.in.",
+    "Reach out to the Faculty Coordinators below for any technical or site-visit queries.",
+  ],
+} as const;
+
 export const CONTACT_META = {
   responseTime: "Official Cultural Program Correspondence",
   officeHours: "MCKV Institute of Engineering, Liluah, Howrah",
